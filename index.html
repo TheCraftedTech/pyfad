@@ -1,64 +1,193 @@
 <!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pyfad – Python-Referenz zum Ausprobieren</title>
-  <meta name="description" content="Python-Befehle und -Konzepte nach Lektionen geordnet, mit Beispielen, die du direkt im Browser ändern und ausführen kannst.">
-  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Pyfad – Python-Referenz zum Ausprobieren">
-  <meta property="og:description" content="Python nach Lektionen nachschlagen und Beispiele direkt im Browser ausführen.">
-  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/">
+  <title>Python-Befehle nachschlagen mit Beispielen – Pyfad</title>
+  <meta name="description" content="Deutsche Python-Referenz nach Lektionen: Befehle kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ändern und ausführen kannst.">
+  <meta name="author" content="TheCraftedTech">
   <meta name="theme-color" content="#10232a">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python-Befehle nachschlagen mit Beispielen – Pyfad">
+  <meta property="og:description" content="Deutsche Python-Referenz nach Lektionen: Befehle kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ändern und ausführen kannst.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/start.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python-Befehle nachschlagen mit Beispielen – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python-Befehle nachschlagen mit Beispielen – Pyfad">
+  <meta name="twitter:description" content="Deutsche Python-Referenz nach Lektionen: Befehle kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ändern und ausführen kannst.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/start.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://thecraftedtech.github.io/pyfad/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "name": "Python-Befehle nachschlagen mit Beispielen – Pyfad",
+      "description": "Deutsche Python-Referenz nach Lektionen: Befehle kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ändern und ausführen kannst.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/start.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Variablen & Datentypen",
+            "url": "https://thecraftedtech.github.io/pyfad/python/variablen-datentypen/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Operatoren",
+            "url": "https://thecraftedtech.github.io/pyfad/python/operatoren/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Schleifen",
+            "url": "https://thecraftedtech.github.io/pyfad/python/schleifen/"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
-<body>
+<body data-wurzel="">
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="balken">
-    <a class="marke-name" href="#/"><img src="assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <a class="marke-name" href="./"><img src="assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
     <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
   </header>
 
   <div id="schleier" class="schleier" hidden></div>
 
   <nav id="leiste" class="leiste" aria-label="Lektionen">
-    <a class="marke-name" href="#/"><img src="assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+    <a class="marke-name" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
     <div>
       <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
       <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
     </div>
     <p id="treffer-status" class="treffer-status" role="status"></p>
     <ul id="treffer" class="treffer" hidden></ul>
-    <ol id="pfad" class="pfad"></ol>
+    <ol id="pfad" class="pfad">
+      <li class="station">
+        <a class="station-link" href="python/variablen-datentypen/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Variablen &amp; Datentypen</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="python/operatoren/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Operatoren</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="python/schleifen/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Schleifen</span></a>
+      </li>
+    </ol>
+    <a class="konsole-link" href="konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
   </nav>
 
   <div class="seite">
-    <div id="datenfehler" class="hinweis" role="alert" hidden><strong>Einige Einträge werden nicht angezeigt:</strong></div>
     <main id="inhalt" tabindex="-1">
-      <p class="lade-hinweis" id="start-hinweis">Pyfad wird geladen …</p>
-      <noscript><p class="hinweis">Pyfad braucht JavaScript.</p></noscript>
+      <header class="kopf">
+        <h1>Python nachschlagen, Lektion für Lektion.</h1>
+        <p class="vorspann">22 Einträge in 3 Lektionen, in der Reihenfolge, in der man sie lernt. Jedes Beispiel kannst du ändern und direkt hier ausführen.</p>
+        <div class="aktionen">
+          <a class="knopf knopf-start gross" href="python/variablen-datentypen/">Bei Lektion 1 anfangen</a>
+          <a class="knopf" href="konsole/">Freie Konsole öffnen</a>
+        </div>
+      </header>
+      <ol class="karte">
+        <li>
+          <span class="marke" aria-hidden="true">1</span>
+          <h2><a href="python/variablen-datentypen/">Variablen &amp; Datentypen</a></h2>
+          <p>Werte ausgeben, speichern, benennen und zwischen Typen umwandeln.</p>
+          <ul class="schilder">
+            <li><a href="python/variablen-datentypen/#print">print()</a></li>
+            <li><a href="python/variablen-datentypen/#kommentare">Kommentare</a></li>
+            <li><a href="python/variablen-datentypen/#variablen">Variablen</a></li>
+            <li><a href="python/variablen-datentypen/#zahlen">Zahlen: int und float</a></li>
+            <li><a href="python/variablen-datentypen/#strings">Zeichenketten (str)</a></li>
+            <li><a href="python/variablen-datentypen/#f-strings">f-Strings</a></li>
+            <li><a href="python/variablen-datentypen/#bool-none">bool und None</a></li>
+            <li><a href="python/variablen-datentypen/#typen">type() und Typumwandlung</a></li>
+            <li><a href="python/variablen-datentypen/#input">input()</a></li>
+          </ul>
+        </li>
+        <li>
+          <span class="marke" aria-hidden="true">2</span>
+          <h2><a href="python/operatoren/">Operatoren</a></h2>
+          <p>Rechnen, vergleichen, verknüpfen – und in welcher Reihenfolge Python das tut.</p>
+          <ul class="schilder">
+            <li><a href="python/operatoren/#arithmetik">Rechenoperatoren</a></li>
+            <li><a href="python/operatoren/#zuweisung">Zuweisungsoperatoren</a></li>
+            <li><a href="python/operatoren/#vergleiche">Vergleichsoperatoren</a></li>
+            <li><a href="python/operatoren/#logik">and, or, not</a></li>
+            <li><a href="python/operatoren/#in-is">in und is</a></li>
+            <li><a href="python/operatoren/#rangfolge">Rangfolge</a></li>
+          </ul>
+        </li>
+        <li>
+          <span class="marke" aria-hidden="true">3</span>
+          <h2><a href="python/schleifen/">Schleifen</a></h2>
+          <p>Code wiederholen: über Sammlungen laufen, zählen, abbrechen.</p>
+          <ul class="schilder">
+            <li><a href="python/schleifen/#for">for-Schleife</a></li>
+            <li><a href="python/schleifen/#range">range()</a></li>
+            <li><a href="python/schleifen/#while">while-Schleife</a></li>
+            <li><a href="python/schleifen/#break-continue">break und continue</a></li>
+            <li><a href="python/schleifen/#schleifen-else">else bei Schleifen</a></li>
+            <li><a href="python/schleifen/#enumerate-zip">enumerate() und zip()</a></li>
+            <li><a href="python/schleifen/#verschachtelt">Verschachtelte Schleifen</a></li>
+          </ul>
+        </li>
+      </ol>
     </main>
     <footer class="fuss">
       <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
-      <iframe src="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
     </footer>
   </div>
-
-  <script>
-    // Erklärt eine leere Seite, falls die Module nicht laden.
-    addEventListener('load', function () {
-      var hinweis = document.getElementById('start-hinweis');
-      if (!hinweis || document.documentElement.classList.contains('bereit')) return;
-      hinweis.className = 'hinweis';
-      hinweis.textContent = location.protocol === 'file:'
-        ? 'Direkt von der Festplatte geöffnet lädt der Browser die Seite nicht. Starte im Projektordner »python -m http.server 8000« und öffne http://localhost:8000.'
-        : 'Pyfad konnte nicht gestartet werden. Lade die Seite neu; die Browser-Konsole zeigt den Fehler.';
-    });
-  </script>
 </body>
 </html>

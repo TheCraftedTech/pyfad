@@ -127,6 +127,10 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .halte a[aria-current] { color: var(--tinte); background: var(--weg-hell); font-weight: 600; }
 .halte a[aria-current]::before { background: var(--tinte); }
 
+.konsole-link { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; color: var(--tinte); font-weight: 600; font-size: 15px; text-decoration: none; }
+.konsole-link span { font: 500 13px/1.8 var(--mono); padding: 0 6px; border-radius: 5px; background: var(--code-grund); color: var(--weg); }
+.konsole-link:hover, .konsole-link[aria-current] { border-color: var(--weg); background: var(--weg-hell); }
+
 /* ── Inhalt ─────────────────────────────────────────────────────────── */
 .seite { margin-left: var(--breite-leiste); padding: 0 clamp(18px, 5vw, 64px); }
 main { max-width: 800px; margin: 0 auto; min-height: 70vh; }
@@ -134,7 +138,9 @@ main { max-width: 800px; margin: 0 auto; min-height: 70vh; }
 .wegweiser { display: inline-block; margin-bottom: 14px; padding: 4px 26px 4px 12px; background: var(--weg); color: #14252a; font: 500 13px/1.6 var(--mono); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
 h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
 .vorspann { margin-top: 14px; max-width: 58ch; color: var(--leise); font-size: 18px; }
-.kopf .knopf { margin-top: 24px; }
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.aktionen .knopf:not(.gross) { min-height: 48px; padding-inline: 20px; font-size: 16px; }
+.vorspann code { font-size: .88em; }
 
 .eintrag { padding: 36px 0 44px; border-top: 1px solid var(--linie); scroll-margin-top: 8px; }
 .eintrag h2 { margin-bottom: 12px; font-size: 25px; font-weight: 750; line-height: 1.25; letter-spacing: -.015em; }
@@ -191,10 +197,18 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .status { padding: 9px 18px; color: var(--code-leise); font-size: 13.5px; }
 .ergebnis[data-zustand='fehler'] .status,
 .ergebnis[data-zustand='ladefehler'] .status,
-.ergebnis[data-zustand='zeitlimit'] .status { color: var(--fehler); }
+.ergebnis[data-zustand='absturz'] .status { color: var(--fehler); }
 .ausgabe { max-height: 340px; margin: 0; padding: 0 18px 14px; overflow: auto; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ausgabe [data-art='stderr'] { color: var(--fehler); }
 .ausgabe [data-art='eingabe'] { color: var(--weg); }
+.ergebnis[data-zustand='frage'] .status { color: var(--weg); }
+/* Eingabezeile direkt hinter der letzten Ausgabe */
+.konsole-zeile { display: inline-flex; width: min(100%, 32ch); vertical-align: top; }
+.konsole-feld { width: 100%; padding: 0 4px; border: 0; border-bottom: 2px solid var(--weg); border-radius: 0; background: rgb(242 194 0 / .1); color: var(--weg); caret-color: var(--weg); font: inherit; }
+.beispiel .konsole-feld:focus-visible { outline: none; background: rgb(242 194 0 / .18); }
+.spielplatz .editor-farbe { min-height: 16em; }
+.spielplatz .ausgabe { min-height: 6em; max-height: 480px; }
+.spielplatz { padding-bottom: 24px; }
 
 /* ── Übersicht ──────────────────────────────────────────────────────── */
 .karte > li { position: relative; padding: 0 0 38px 58px; }
@@ -213,9 +227,6 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .nachbar span { display: block; color: var(--leise); font-size: 13px; }
 .nachbar.vor { text-align: right; }
 
-.hinweis { max-width: 800px; margin: 24px auto; padding: 14px 18px; border: 2px solid var(--weg); border-radius: 10px; background: var(--weg-hell); }
-.hinweis ul { margin-top: 6px; }
-.lade-hinweis { padding: 56px 0; color: var(--leise); }
 .fuss { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 800px; margin: 40px auto 0; padding: 26px 0 36px; border-top: 1px solid var(--linie); color: var(--leise); font-size: 13.5px; text-align: center; }
 .fuss iframe { width: 100%; max-width: 344px; height: 72px; border: 0; color-scheme: normal; }
 
@@ -231,7 +242,9 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
   .seite { margin-left: 0; padding: 0 16px; }
   .kopf { padding: 34px 0 28px; }
   .eintrag { scroll-margin-top: 64px; }
-  .suche, .eingaben textarea { font-size: 16px; }
+  /* unter 16px zoomt iOS beim Antippen */
+  .suche, .eingaben textarea, .konsole-feld { font-size: 16px; }
+  .konsole-link { margin-top: 0; }
 }
 @media (max-width: 520px) {
   .weiter { grid-template-columns: 1fr; }

@@ -2,6 +2,11 @@ export default {
   id: 'variablen-datentypen',
   titel: 'Variablen & Datentypen',
   beschreibung: 'Werte ausgeben, speichern, benennen und zwischen Typen umwandeln.',
+  seo: {
+    titel: 'Python Variablen und Datentypen mit Beispielen – Pyfad',
+    beschreibung:
+      'Python-Grundlagen erklärt: print(), Variablen, int, float, str, f-Strings, bool, None, type() und input(). Mit Beispielen zum Ausführen im Browser.',
+  },
   eintraege: [
     {
       id: 'print',
@@ -185,7 +190,7 @@ print(isinstance(zahl, int))
       id: 'input',
       titel: 'input()',
       erklaerung:
-        '`input()` liest eine Zeile von der Tastatur. Das Ergebnis ist immer ein `str`; zum Rechnen musst du es umwandeln.\n\nAuf dieser Seite trägst du die Antworten vor dem Start im Feld „Eingaben“ ein, pro `input()` eine Zeile.',
+        '`input()` liest eine Zeile von der Tastatur. Das Ergebnis ist immer ein `str`; zum Rechnen musst du es umwandeln.\n\nDas Programm wartet an dieser Stelle: Tippe deine Antwort in die Konsole und drücke Enter.',
       stichworte: ['eingabe', 'eingeben', 'tastatur', 'lesen'],
       syntax: String.raw`
 antwort = input("Frage: ")

@@ -2,6 +2,11 @@ export default {
   id: 'operatoren',
   titel: 'Operatoren',
   beschreibung: 'Rechnen, vergleichen, verknüpfen – und in welcher Reihenfolge Python das tut.',
+  seo: {
+    titel: 'Python Operatoren erklärt: //, %, and, or, in – Pyfad',
+    beschreibung:
+      'Alle wichtigen Python-Operatoren: Rechnen mit //, % und **, Zuweisung, Vergleiche, and, or, not, in, is und die Rangfolge. Mit Beispielen zum Ausführen.',
+  },
   eintraege: [
     {
       id: 'arithmetik',

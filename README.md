@@ -2,11 +2,11 @@
 
 Python-Befehle und -Konzepte zum Nachschlagen und Ausprobieren, direkt im Browser. Geordnet nach Lektionen, in der Reihenfolge, in der man sie lernt.
 
-**Online:** <https://thecraftedtech.github.io/pyfad/>
+**Online:** <https://thecraftedtech.github.io/pyfad/> · [Freie Konsole](https://thecraftedtech.github.io/pyfad/konsole/)
 
-![Pyfad mit der Lektion »Variablen & Datentypen« und einem ausgeführten Beispiel](assets/screenshot.png)
+![Pyfad mit der Lektion »Variablen & Datentypen« und einem ausgeführten Beispiel](assets/screenshots/lektion.png)
 
-Reines HTML, CSS und JavaScript ohne Build-Schritt und ohne Backend. Python läuft mit [Pyodide](https://pyodide.org/) im Browser.
+Reines HTML, CSS und JavaScript ohne Abhängigkeiten und ohne Backend. Python läuft mit [Pyodide](https://pyodide.org/) im Browser.
 
 ## Anleitung
 
@@ -16,25 +16,29 @@ Reines HTML, CSS und JavaScript ohne Build-Schritt und ohne Backend. Python läu
 | etwas finden | `/` drücken und tippen; `Enter` öffnet den ersten Treffer, `Esc` leert die Suche |
 | ein Beispiel starten | **Ausführen** oder `Strg` + `Enter` (Mac: `Cmd` + `Enter`) |
 | den Code ändern | direkt in das dunkle Feld schreiben; **Zurücksetzen** stellt das Original wieder her |
-| `input()` benutzen | vor dem Start unter **Eingaben** je Aufruf eine Zeile eintragen |
-| ein hängendes Programm beenden | **Stoppen** (spätestens nach 15 Sekunden bricht Pyfad selbst ab) |
+| auf `input()` antworten | in der Konsole tippen und `Enter` drücken; `Strg` + `D` beendet die Eingabe |
+| ein Programm beenden | **Stoppen** |
+| eigenen Code schreiben | [**Freie Konsole**](https://thecraftedtech.github.io/pyfad/konsole/) unten in der Seitenleiste |
 | einen Eintrag weitergeben | auf seine Überschrift klicken und die Adresse kopieren |
 | das Code-Feld mit der Tastatur verlassen | `Esc`, dann `Tab` |
 
 Gut zu wissen:
 
-- Beim ersten **Ausführen** wird Python vom Server jsDelivr geladen (mehrere Megabyte). Dafür ist eine Internetverbindung nötig.
+- Beim ersten Ausführen wird Python vom Server jsDelivr geladen (mehrere Megabyte). Dafür ist eine Internetverbindung nötig.
+- Die Konsole arbeitet live: `input()` wartet auf dich, `time.sleep()` wartet wirklich, `\r` überschreibt die aktuelle Zeile.
+- **Live-Eingabe** braucht Chrome oder Edge ab Version 137, Firefox ab 153 oder Safari ab 27. Ältere Browser zeigen stattdessen ein Feld, in das man die Antworten vor dem Start einträgt.
 - Jeder Start beginnt mit leeren Variablen. Es läuft immer nur ein Beispiel.
-- Eigene Änderungen bleiben erhalten, bis die Seite neu geladen oder geschlossen wird.
-- Nach 50 000 Zeichen Ausgabe wird ein Programm abgebrochen.
+- Eigene Änderungen an Beispielen bleiben erhalten, bis der Tab geschlossen wird. Der Code der freien Konsole bleibt im Browser gespeichert.
+- Nach 200 000 Zeichen Ausgabe wird ein Programm abgebrochen.
+- Fenster, Dateien auf dem eigenen Rechner und Netzwerkzugriffe wie in einem installierten Python gibt es im Browser nicht oder nur eingeschränkt (zum Beispiel kein `tkinter`).
 
 ## Veröffentlichen mit GitHub Pages
 
-Die Seite läuft direkt aus dem Stammverzeichnis, GitHub baut nichts.
+Die Seite läuft direkt aus dem Stammverzeichnis. Die erzeugten Seiten sind eingecheckt, GitHub baut nichts.
 
-1. Änderungen committen und nach `main` pushen.
-2. Einmalig auf GitHub: **Settings → Pages → Build and deployment**, Quelle **Deploy from a branch**, Branch `main`, Ordner `/ (root)`, speichern.
-3. Nach kurzer Zeit ist die Seite unter <https://thecraftedtech.github.io/pyfad/> erreichbar.
+1. `npm run build` und `npm test` ausführen.
+2. Änderungen committen und nach `main` pushen.
+3. Einmalig auf GitHub: **Settings → Pages → Build and deployment**, Quelle **Deploy from a branch**, Branch `main`, Ordner `/ (root)`.
 
 ## Lokal starten
 
@@ -44,11 +48,25 @@ Die Seite nutzt JavaScript-Module. Diese lädt der Browser nicht direkt von der 
 python -m http.server 8000
 ```
 
-Danach <http://localhost:8000> öffnen.
+Danach <http://localhost:8000> öffnen. Für die Befehle mit `npm` braucht es Node.js 22 oder neuer, eine Installation von Paketen ist nicht nötig.
+
+## Ändern und bauen
+
+`index.html`, `404.html`, alles in `python/` und `konsole/`, `sitemap.xml` und `site.webmanifest` werden **erzeugt**. Nicht von Hand ändern, sondern:
+
+| Was ändern | Wo | Danach |
+|---|---|---|
+| Lektionen und Einträge | `lektionen/` | `npm run build` |
+| Aufbau der Seiten, Texte außerhalb der Lektionen | `tools/vorlage.mjs` | `npm run build` |
+| Adresse, Datum der Sitemap | `tools/site.config.mjs` | `npm run build` |
+| Logo | `assets/favicon.svg` | `npm run bilder` |
+| Icons, Vorschaubilder, Screenshots | `tools/bilder.mjs` | `npm run bilder` |
+
+`npm run bilder` braucht Edge oder Chrome und eine Internetverbindung.
 
 ## Inhalte erweitern
 
-Alle Inhalte stehen im Ordner `lektionen/`. An der Oberfläche muss nichts geändert werden: Navigation, Übersicht und Suche entstehen aus diesen Daten.
+Alle Inhalte stehen im Ordner `lektionen/`. Navigation, Übersicht, Suche, die einzelnen Seiten und die Sitemap entstehen aus diesen Daten.
 
 ### Neuer Eintrag
 
@@ -63,6 +81,11 @@ In der passenden Lektionsdatei ein Objekt in `eintraege` ergänzen. Die Reihenfo
      id: 'bedingungen',
      titel: 'Bedingungen',
      beschreibung: 'Code nur unter bestimmten Voraussetzungen ausführen.',
+     seo: {
+       titel: 'Python if, elif, else mit Beispielen – Pyfad',
+       beschreibung:
+         'Bedingungen in Python verstehen: if, elif und else kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ausführen kannst.',
+     },
      eintraege: [
        {
          id: 'if',
@@ -78,7 +101,7 @@ In der passenden Lektionsdatei ein Objekt in `eintraege` ergänzen. Die Reihenfo
        anweisung
    `,
          beispiel: String.raw`
-   punkte = 72
+   punkte = int(input("Punkte: "))
 
    if punkte >= 90:
        print("sehr gut")
@@ -87,34 +110,54 @@ In der passenden Lektionsdatei ein Objekt in `eintraege` ergänzen. Die Reihenfo
    else:
        print("nicht bestanden")
    `,
+         eingabe: '72',
        },
      ],
    };
    ```
 
 2. In [`lektionen/index.js`](lektionen/index.js) importieren und in die Liste eintragen. Die Liste bestimmt die Reihenfolge und damit die Lektionsnummern.
-3. `npm test` ausführen, lokal ansehen, committen und pushen.
+3. `npm run bilder` (erzeugt auch das Vorschaubild der neuen Lektion und baut die Seiten).
+4. `npm test`, lokal ansehen, in `tools/site.config.mjs` das Datum anpassen, `npm run build`, committen und pushen.
 
-### Felder eines Eintrags
+### Felder
 
 | Feld | Pflicht | Inhalt |
 |---|---|---|
-| `id` | ja | Teil der Adresse: `a–z`, `0–9`, Bindestrich; je Lektion eindeutig |
+| `id` | ja | Teil der Adresse: `a–z`, `0–9`, Bindestrich; eindeutig |
 | `titel` | ja | Überschrift und Name in der Navigation |
 | `erklaerung` | ja | kurzer Text; `` `Code` `` in Backticks, Absätze mit `\n\n` |
 | `syntax` | ja | allgemeine Schreibweise (wird nicht ausgeführt) |
 | `beispiel` | ja | lauffähiger Python-Code |
 | `stichworte` | nein | zusätzliche Suchbegriffe |
-| `eingabe` | nein | vorausgefüllte Antworten für `input()`, getrennt mit `\n` |
+| `eingabe` | nein | Beispielantworten für `input()`, getrennt mit `\n`; nötig, damit `npm test` das Beispiel ausführen kann |
+| `seo` (Lektion) | empfohlen | `titel` (höchstens 65 Zeichen) und `beschreibung` (80 bis 200 Zeichen) für Suchmaschinen |
 
 Beim Schreiben von Code beachten:
 
 - Code immer in ``String.raw`…` `` setzen, damit `\n` so bei Python ankommt.
 - Den Code ohne zusätzliche Einrückung an den linken Rand schreiben. Leerzeilen am Anfang und Ende werden entfernt.
 - Ein Backtick oder die Zeichenfolge `${` darf in diesen Blöcken nicht vorkommen.
-- Die `id` einer Lektion oder eines Eintrags später nicht ändern, sonst funktionieren gespeicherte Links nicht mehr.
+- Die `id` einer Lektion oder eines Eintrags später nicht ändern: Sie steht in der Adresse, die Suchmaschinen und gespeicherte Links kennen.
 
-Fehlt ein Pflichtfeld, zeigt die Seite oben einen Hinweis und lässt den Eintrag aus.
+## Suchmaschinen
+
+Vorhanden: eine eigene Seite je Lektion und für die Konsole, mit eigenem Titel, Beschreibung, Vorschaubild und strukturierten Daten (`WebSite`, `LearningResource`, `BreadcrumbList`). Erklärungen und Code stehen direkt im HTML. Dazu Sitemap mit Bildern und Favicons.
+
+Einmalig von Hand zu erledigen:
+
+1. In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** `pyfad/sitemap.xml` einreichen.
+2. `robots.txt` gilt nur im Stammverzeichnis einer Domain. Deshalb liegt hier keine. Im Repository der Hauptseite diese Zeile ergänzen:
+   `Sitemap: https://thecraftedtech.github.io/pyfad/sitemap.xml`
+3. Von der Hauptseite (z. B. der Projektübersicht) auf Pyfad verlinken.
+
+## Bilder zum Weiterverwenden
+
+| Ordner | Inhalt |
+|---|---|
+| `assets/screenshots/` | Übersicht, Lektion, Konsole, dunkles Design (je 1920 × 1200), Handy (780 × 1600) |
+| `assets/social/` | Vorschaubilder 1200 × 630, je Seite eines |
+| `assets/icons/`, `assets/favicon.svg` | Logo als SVG und in PNG-Größen bis 512 |
 
 ## Testen
 
@@ -122,30 +165,32 @@ Fehlt ein Pflichtfeld, zeigt die Seite oben einen Hinweis und lässt den Eintrag
 npm test
 ```
 
-Benötigt Node.js 22 oder neuer, keine Installation von Paketen. Geprüft werden die Lektionsdaten, Suche, Highlighting und Einrückung. Ist Python installiert, werden außerdem **alle Beispiele ausgeführt**; ein Beispiel muss fehlerfrei laufen und etwas ausgeben.
+Geprüft werden die Lektionsdaten, Suche, Highlighting, Einrückung und Konsolen-Steuerzeichen, außerdem ob die erzeugten Seiten aktuell sind, Titel und Beschreibungen haben und kein interner Link ins Leere führt. Ist Python installiert, werden **alle Beispiele ausgeführt**; ein Beispiel muss fehlerfrei laufen und etwas ausgeben.
 
 ## Aufbau
 
 ```
-index.html            Grundgerüst der Seite
 lektionen/            Inhalte, eine Datei je Lektion, Reihenfolge in index.js
+python/, konsole/     erzeugte Seiten
 css/style.css         Gestaltung (hell und dunkel nach Systemeinstellung)
 js/
-  app.js              Navigation, Suche, Ansichten
-  inhalte.js          Prüfung der Lektionsdaten
+  app.js              Beispiele, Suche, Menü
+  inhalte.js          Prüfung der Lektionsdaten, Adressen
   suche.js            Volltextsuche
   highlight.js        Syntax-Highlighting
   editor.js           Code-Feld (Tastenlogik in einruecken.js)
-  beispiel.js         ausführbares Beispiel mit Ausgabe
-  python.js           Start, Stopp und Zeitlimit
+  beispiel.js         ausführbares Beispiel
+  konsole.js          Ausgabe und Live-Eingabe (Steuerzeichen in steuerzeichen.js)
+  speicher.js         merkt eigene Änderungen
+  python.js           Start, Eingabe und Stopp
   py-worker.js        lädt Pyodide in einem eigenen Thread
   runner.py           führt den Code aus, leitet Ein- und Ausgabe weiter
-  dom.js              kleine Helfer
-assets/               Icon, Screenshot, Schriften
+tools/                Erzeugen von Seiten und Bildern
+assets/               Logo, Icons, Bilder, Schriften
 tests/
 ```
 
-Die Pyodide-Version (und damit die Python-Version) steht oben in [`js/py-worker.js`](js/py-worker.js). Zeitlimit und Ausgabegrenze stehen in `js/python.js` und `js/runner.py`.
+Die Live-Eingabe nutzt „JavaScript Promise Integration“ (WebAssembly JSPI): Python hält mitten im Programm an, bis die Seite die Antwort liefert. Dafür sind weder ein Server noch besondere HTTP-Header nötig. Die Pyodide-Version (und damit die Python-Version) steht oben in [`js/py-worker.js`](js/py-worker.js).
 
 ## Lizenz
 

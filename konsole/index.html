@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python online ausführen: Konsole im Browser – Pyfad</title>
+  <meta name="description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/konsole/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python online ausführen: Konsole im Browser – Pyfad">
+  <meta property="og:description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/konsole/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/konsole.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python online ausführen: Konsole im Browser – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python online ausführen: Konsole im Browser – Pyfad">
+  <meta name="twitter:description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/konsole.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecraftedtech.github.io/pyfad/konsole/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/konsole/",
+      "name": "Python online ausführen: Konsole im Browser – Pyfad",
+      "description": "Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/konsole.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Konsole",
+          "item": "https://thecraftedtech.github.io/pyfad/konsole/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-wurzel="../">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+    <div>
+      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
+      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
+    </div>
+    <p id="treffer-status" class="treffer-status" role="status"></p>
+    <ul id="treffer" class="treffer" hidden></ul>
+    <ol id="pfad" class="pfad">
+      <li class="station">
+        <a class="station-link" href="../python/variablen-datentypen/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Variablen &amp; Datentypen</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../python/operatoren/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Operatoren</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../python/schleifen/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Schleifen</span></a>
+      </li>
+    </ol>
+    <a class="konsole-link" href="../konsole/" aria-current="page"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <h1>Python-Konsole im Browser</h1>
+        <p class="vorspann">Schreib dein eigenes Programm und führe es aus. <code>input()</code> fragt dich live, <code>time.sleep()</code> wartet wirklich. Dein Code bleibt in diesem Browser gespeichert.</p>
+      </header>
+      <div class="spielplatz">
+        <div class="beispiel" data-konsole>
+          <div class="beispiel-kopf"><h3>Dein Programm</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> time
+
+name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Wie heißt du? &quot;</span>)
+
+<span class="t-schluessel">for</span> sekunde <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>, <span class="t-zahl">0</span>, <span class="t-operator">-</span><span class="t-zahl">1</span>):
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;\rStart in </span><span class="t-feld">{sekunde}</span><span class="t-text"> …&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+    time.sleep(<span class="t-zahl">1</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;\rLos geht's, </span><span class="t-feld">{name}</span><span class="t-text">!&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </div>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+</body>
+</html>

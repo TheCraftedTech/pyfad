@@ -1,6 +1,7 @@
 // Verbindung zum Python-Worker. Es läuft immer höchstens ein Beispiel.
 
-export const ZEITLIMIT_SEKUNDEN = 15;
+/** Kann dieser Browser mitten im Programm auf Eingaben warten? */
+export const LIVE = typeof WebAssembly === 'object' && 'Suspending' in WebAssembly;
 
 let worker = null;
 let geladen = false;
@@ -24,38 +25,39 @@ function verwerfen() {
 
 function abschliessen(grund) {
   if (!aktiv) return;
-  const { fertig, uhr } = aktiv;
-  clearTimeout(uhr);
+  const { fertig } = aktiv;
   aktiv = null;
   melden();
   fertig(grund);
 }
 
 function empfangen({ data }) {
+  if (data.typ === 'bereit') geladen = true;
+  else if (data.typ === 'ladefehler') gescheitert(data.text);
   if (!aktiv) return;
+
   if (data.typ === 'ausgabe') {
     aktiv.beiAusgabe(data.art, data.text);
   } else if (data.typ === 'start') {
-    geladen = true;
+    aktiv.gestartet = true;
     aktiv.beiStatus('laeuft');
-    // Die Zeit zählt erst ab hier, damit langsames Laden nicht abbricht.
-    aktiv.uhr = setTimeout(() => {
-      verwerfen();
-      abschliessen('zeitlimit');
-    }, ZEITLIMIT_SEKUNDEN * 1000);
+  } else if (data.typ === 'frage') {
+    aktiv.beiStatus('frage');
+    aktiv.beiFrage();
   } else if (data.typ === 'ende') {
     abschliessen(data.ok ? 'ok' : 'fehler');
-  } else if (data.typ === 'ladefehler') {
-    ladenGescheitert(data.text);
   }
 }
 
-/** Ein kurzer Netzwerkaussetzer soll nicht sofort als Fehler erscheinen. */
-function ladenGescheitert(meldung) {
+function gescheitert(meldung) {
   console.warn(meldung);
   verwerfen();
-  if (!aktiv) return;
-  if (aktiv.neuerVersuch) {
+  if (!aktiv) return; // nur das Vorladen ist gescheitert
+  if (aktiv.gestartet) {
+    // Ein laufendes Programm nie von selbst wiederholen.
+    abschliessen('absturz');
+  } else if (aktiv.neuerVersuch) {
+    // Ein kurzer Netzwerkaussetzer soll nicht sofort als Fehler erscheinen.
     aktiv.neuerVersuch = false;
     senden(aktiv.auftrag);
   } else {
@@ -63,9 +65,9 @@ function ladenGescheitert(meldung) {
   }
 }
 
-function senden(auftrag) {
+function senden(nachricht) {
   worker ??= workerStarten();
-  worker.postMessage(auftrag);
+  worker.postMessage(nachricht);
 }
 
 function workerStarten() {
@@ -74,23 +76,35 @@ function workerStarten() {
     if (neu === worker) empfangen(ereignis);
   });
   neu.addEventListener('error', (ereignis) => {
-    if (neu === worker) ladenGescheitert(ereignis.message);
+    if (neu === worker) gescheitert(ereignis.message);
   });
   return neu;
 }
 
+/** Lädt Python schon im Voraus, sobald jemand ein Beispiel anfasst. */
+export function vorbereiten() {
+  if (!worker) senden({ typ: 'laden' });
+}
+
 /**
- * @returns {Promise<'ok'|'fehler'|'gestoppt'|'zeitlimit'|'ladefehler'|'belegt'>}
+ * @returns {Promise<'ok'|'fehler'|'gestoppt'|'absturz'|'ladefehler'|'belegt'>}
  */
-export function ausfuehren({ code, eingabe, beiAusgabe, beiStatus }) {
+export function ausfuehren({ code, eingabe, beiAusgabe, beiStatus, beiFrage }) {
   if (aktiv) return Promise.resolve('belegt');
   return new Promise((fertig) => {
-    const auftrag = { code, eingabe };
-    aktiv = { auftrag, neuerVersuch: true, beiAusgabe, beiStatus, fertig, uhr: undefined };
+    const auftrag = { typ: 'lauf', code, eingabe };
+    aktiv = { auftrag, neuerVersuch: true, gestartet: false, beiAusgabe, beiStatus, beiFrage, fertig };
     melden();
     beiStatus(geladen ? 'laeuft' : 'laedt');
     senden(auftrag);
   });
+}
+
+/** Antwort auf input(). `null` beendet die Eingabe (Strg+D). */
+export function antworten(text) {
+  if (!aktiv) return;
+  aktiv.beiStatus('laeuft');
+  worker?.postMessage({ typ: 'antwort', text });
 }
 
 export function stoppen() {

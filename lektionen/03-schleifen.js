@@ -2,6 +2,11 @@ export default {
   id: 'schleifen',
   titel: 'Schleifen',
   beschreibung: 'Code wiederholen: über Sammlungen laufen, zählen, abbrechen.',
+  seo: {
+    titel: 'Python Schleifen: for, while, range, break – Pyfad',
+    beschreibung:
+      'Python-Schleifen verstehen: for, while, range(), break, continue, else, enumerate(), zip() und verschachtelte Schleifen. Mit Beispielen zum Ausführen.',
+  },
   eintraege: [
     {
       id: 'for',

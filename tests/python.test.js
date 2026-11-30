@@ -4,18 +4,22 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import rohdaten from '../lektionen/index.js';
-import { aufbereiten } from '../js/inhalte.js';
+import { aufbereiten, KONSOLE } from '../js/inhalte.js';
 
 const runner = fileURLToPath(new URL('../js/runner.py', import.meta.url));
 const python = ['python3', 'python'].find((name) => spawnSync(name, ['-c', '']).status === 0);
 
+// `antworten` simuliert die Live-Eingabe: jede Frage nimmt die nächste Zeile, null ist Strg+D.
 const HILFE = `
-import asyncio, json, runpy, sys
+import asyncio, json, runpy, sys, time
 modul = runpy.run_path(sys.argv[1])
+time.sleep = lambda sekunden: None
 ergebnisse = []
 for auftrag in json.load(sys.stdin):
     teile = []
-    ok = asyncio.run(modul["ausfuehren"](auftrag["code"], auftrag["eingabe"], lambda art, text: teile.append([art, text])))
+    antworten = auftrag.get("antworten")
+    lesen = None if antworten is None else (lambda: antworten.pop(0))
+    ok = asyncio.run(modul["ausfuehren"](auftrag["code"], auftrag["eingabe"], lambda art, text: teile.append([art, text]), lesen))
     ergebnisse.append({"ok": ok, "teile": teile})
 json.dump(ergebnisse, sys.stdout)
 `;
@@ -42,16 +46,18 @@ test('alle Beispiele laufen fehlerfrei', ohne, () => {
   const alle = aufbereiten(rohdaten).lektionen.flatMap((l) =>
     l.eintraege.map((e) => ({ name: `${l.id}/${e.id}`, code: e.beispiel, eingabe: e.eingabe })),
   );
+  alle.push({ name: 'konsole', code: KONSOLE.beispiel, eingabe: KONSOLE.eingabe });
   laufen(alle).forEach((ergebnis, i) => {
     assert.ok(ergebnis.ok, `${alle[i].name}\n${text(ergebnis, 'stderr')}`);
     assert.ok(text(ergebnis, 'stdout'), `${alle[i].name} gibt nichts aus`);
   });
 });
 
-test('Eingaben, Fehlermeldungen und Grenzen', ohne, () => {
-  const [eingabe, leer, fehler, syntax, flut, wartet, ende] = laufen([
+test('Vorab-Eingaben, Fehlermeldungen und Grenzen', ohne, () => {
+  const [eingabe, leer, alles, fehler, syntax, flut, wartet, ende] = laufen([
     { code: 'print("Hallo", input("Name? "))', eingabe: 'Ada' },
     { code: 'input()', eingabe: '' },
+    { code: 'import sys\nfor z in sys.stdin:\n    print(z.strip())\nprint(repr(sys.stdin.read()))', eingabe: 'a\nb' },
     { code: 'a = 1\nb = a / 0', eingabe: '' },
     { code: 'if True\n    pass', eingabe: '' },
     { code: 'while True:\n    print("x" * 100)', eingabe: '' },
@@ -62,12 +68,31 @@ test('Eingaben, Fehlermeldungen und Grenzen', ohne, () => {
   assert.equal(text(eingabe, 'stdout'), 'Name? Hallo Ada\n');
   assert.equal(text(eingabe, 'eingabe'), 'Ada\n');
   assert.match(text(leer, 'stderr'), /EOFError: Keine Eingabe mehr/);
+  assert.equal(text(alles, 'stdout'), "a\nb\n''\n");
   assert.match(text(fehler, 'stderr'), /line 2[\s\S]*b = a \/ 0[\s\S]*ZeroDivisionError/);
   assert.doesNotMatch(text(fehler, 'stderr'), /runner\.py/);
   assert.match(text(syntax, 'stderr'), /SyntaxError/);
   assert.equal(flut.ok, false);
-  assert.equal(text(flut, 'stdout').length, 50_000);
+  assert.equal(text(flut, 'stdout').length, 200_000);
   assert.match(text(flut, 'stderr'), /Abgebrochen/);
   assert.equal(text(wartet, 'stdout'), 'da\n');
   assert.equal(ende.ok, true);
+});
+
+test('Live-Eingabe fragt erst, wenn das Programm liest', ohne, () => {
+  const [dialog, strgD, schleife] = laufen([
+    {
+      code: 'a = input("A? ")\nprint("erst", a)\nb = input("B? ")\nprint(a + b)',
+      eingabe: 'wird ignoriert',
+      antworten: ['x', ''],
+    },
+    { code: 'input()', eingabe: '', antworten: [null] },
+    { code: 'import sys\nprint(sum(int(z) for z in sys.stdin))', eingabe: '', antworten: ['2', '3', null] },
+  ]);
+
+  assert.equal(text(dialog, 'stdout'), 'A? erst x\nB? x\n');
+  // Im Browser zeigt die Konsole das Getippte selbst an.
+  assert.equal(text(dialog, 'eingabe'), '');
+  assert.match(text(strgD, 'stderr'), /EOFError/);
+  assert.equal(text(schleife, 'stdout'), '5\n');
 });
