@@ -1,1 +1,64 @@
-Hello World!
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pyfad – Python-Referenz zum Ausprobieren</title>
+  <meta name="description" content="Python-Befehle und -Konzepte nach Lektionen geordnet, mit Beispielen, die du direkt im Browser ändern und ausführen kannst.">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pyfad – Python-Referenz zum Ausprobieren">
+  <meta property="og:description" content="Python nach Lektionen nachschlagen und Beispiele direkt im Browser ausführen.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/">
+  <meta name="theme-color" content="#10232a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="#/"><img src="assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <a class="marke-name" href="#/"><img src="assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+    <div>
+      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
+      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
+    </div>
+    <p id="treffer-status" class="treffer-status" role="status"></p>
+    <ul id="treffer" class="treffer" hidden></ul>
+    <ol id="pfad" class="pfad"></ol>
+  </nav>
+
+  <div class="seite">
+    <div id="datenfehler" class="hinweis" role="alert" hidden><strong>Einige Einträge werden nicht angezeigt:</strong></div>
+    <main id="inhalt" tabindex="-1">
+      <p class="lade-hinweis" id="start-hinweis">Pyfad wird geladen …</p>
+      <noscript><p class="hinweis">Pyfad braucht JavaScript.</p></noscript>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe src="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+    </footer>
+  </div>
+
+  <script>
+    // Erklärt eine leere Seite, falls die Module nicht laden.
+    addEventListener('load', function () {
+      var hinweis = document.getElementById('start-hinweis');
+      if (!hinweis || document.documentElement.classList.contains('bereit')) return;
+      hinweis.className = 'hinweis';
+      hinweis.textContent = location.protocol === 'file:'
+        ? 'Direkt von der Festplatte geöffnet lädt der Browser die Seite nicht. Starte im Projektordner »python -m http.server 8000« und öffne http://localhost:8000.'
+        : 'Pyfad konnte nicht gestartet werden. Lade die Seite neu; die Browser-Konsole zeigt den Fehler.';
+    });
+  </script>
+</body>
+</html>
