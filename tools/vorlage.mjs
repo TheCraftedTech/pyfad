@@ -1,6 +1,7 @@
 // Baut aus den Lektionsdaten fertige HTML-Seiten, damit Suchmaschinen jede Seite vollständig lesen.
 import { adresse, KONSOLE } from '../js/inhalte.js';
 import { zerlegen } from '../js/highlight.js';
+import { GEHT_NICHT, MOEGLICH } from '../js/moeglichkeiten.js';
 import config from './site.config.mjs';
 
 const MARKE = '<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->';
@@ -26,6 +27,29 @@ const ohneBackticks = (text) => text.replaceAll('`', '');
 const alsJson = (daten) => JSON.stringify(daten, null, 2).replaceAll('<', '\\u003c');
 
 const voll = (pfad = '') => new URL(pfad, config.adresse).href;
+
+/** Setzt das Design, bevor die Seite gezeichnet wird (Gegenstück: js/thema.js). */
+const THEMA_SKRIPT = `<script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>`;
+
+const THEMA_KNOPF = `<button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>`;
+
+/** Screenshots, die auf Seiten zu sehen sind; sie gehören auch in die Sitemap. */
+const SCREENSHOTS = {
+  konsole: {
+    datei: 'assets/screenshots/konsole.png',
+    alt: 'Die freie Python-Konsole von Pyfad: Ein Programm fragt nach dem Namen und wartet auf die Eingabe',
+  },
+};
+
+const screenshot = (wurzel, { datei, alt }) =>
+  `<img class="bild" src="${wurzel}${datei}" width="1920" height="1200" loading="lazy" alt="${sicher(alt)}">`;
 
 function strukturierteDaten(seite) {
   const website = { '@id': `${voll()}#website` };
@@ -55,10 +79,12 @@ function strukturierteDaten(seite) {
   if (seite.pfad) {
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: NAME, item: voll() },
-        { '@type': 'ListItem', position: 2, name: seite.kurz, item: voll(seite.pfad) },
-      ],
+      itemListElement: [[NAME, ''], ...(seite.ueber ?? []), [seite.kurz, seite.pfad]].map(([name, pfad], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        item: voll(pfad),
+      })),
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
@@ -100,6 +126,7 @@ ${alsJson(strukturierteDaten(seite))}
   <meta name="description" content="${sicher(seite.beschreibung)}">
   <meta name="author" content="${config.autor.name}">${verifikation}
   <meta name="theme-color" content="#10232a">
+  ${THEMA_SKRIPT}
   ${suchmaschine}
 
   <link rel="icon" href="${wurzel}assets/icons/favicon.ico" sizes="48x48">
@@ -130,7 +157,10 @@ ${lektion.eintraege.map((e) => `          <li><a href="#${e.id}" data-ziel="${e.
     .join('\n');
 
   return `  <nav id="leiste" class="leiste" aria-label="Lektionen">
-    <a class="marke-name" href="${wurzel || './'}"><img src="${wurzel}assets/favicon.svg" alt="" width="36" height="36">${NAME}</a>
+    <div class="leiste-kopf">
+      <a class="marke-name" href="${wurzel || './'}"><img src="${wurzel}assets/favicon.svg" alt="" width="36" height="36">${NAME}</a>
+      ${THEMA_KNOPF}
+    </div>
     <div>
       <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
       <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
@@ -140,7 +170,10 @@ ${lektion.eintraege.map((e) => `          <li><a href="#${e.id}" data-ziel="${e.
     <ol id="pfad" class="pfad">
 ${stationen}
     </ol>
-    <a class="konsole-link" href="${wurzel}konsole/"${seite.pfad === 'konsole/' ? ' aria-current="page"' : ''}><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="${wurzel}konsole/"${seite.pfad === 'konsole/' ? ' aria-current="page"' : ''}><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="${wurzel}konsole/moeglichkeiten/"${seite.pfad === 'konsole/moeglichkeiten/' ? ' aria-current="page"' : ''}>Was geht in der Konsole?</a>
+    </div>
   </nav>`;
 }
 
@@ -149,12 +182,15 @@ function geruest(lektionen, seite, wurzel, inhalt) {
 ${MARKE}
 <html lang="de">
 ${kopf(seite, wurzel)}
-<body data-wurzel="${wurzel}"${seite.lektion ? ` data-lektion="${seite.lektion}"` : ''}>
+<body data-wurzel="${wurzel}"${seite.lektion ? ` data-lektion="${seite.lektion}"` : ''}${seite.name ? ` data-seite="${seite.name}"` : ''}>
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="balken">
     <a class="marke-name" href="${wurzel || './'}"><img src="${wurzel}assets/favicon.svg" alt="" width="32" height="32">${NAME}</a>
-    <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    <div class="balken-knoepfe">
+      ${THEMA_KNOPF}
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    </div>
   </header>
 
   <div id="schleier" class="schleier" hidden></div>
@@ -190,9 +226,9 @@ ${eintrag.erklaerung
   .split(/\n{2,}/)
   .map((absatz) => `        <p>${mitCode(absatz)}</p>`)
   .join('\n')}
-        <h3>Syntax</h3>
+${eintrag.syntax ? `        <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code>${gefaerbt(eintrag.syntax)}</code></pre>
-        ${beispielPlatz(`data-eintrag="${eintrag.id}"`, 'Ausprobieren', eintrag.beispiel)}
+` : ''}        ${beispielPlatz(`data-eintrag="${eintrag.id}"`, 'Ausprobieren', eintrag.beispiel)}
       </section>`;
 }
 
@@ -291,17 +327,23 @@ ${l.eintraege.map((e) => `            <li><a href="${adresse(l.id, e.id)}">${sic
       </header>
       <ol class="karte">
 ${karte}
-      </ol>`,
+      </ol>
+      <section class="teaser">
+        <h2>Eigener Code in der freien Konsole</h2>
+        <p>Python ohne Installation: Programme schreiben, als <code>.py</code> importieren und herunterladen, mit Live-Eingabe. <a href="konsole/moeglichkeiten/">Was geht in der Konsole?</a></p>
+        <a href="konsole/">${screenshot('', SCREENSHOTS.konsole)}</a>
+      </section>`,
   );
 }
 
 function konsolenSeite(lektionen, bild) {
   const seite = {
     pfad: 'konsole/',
+    name: 'konsole',
     kurz: 'Konsole',
     titel: 'Python online ausführen: Konsole im Browser – Pyfad',
     beschreibung:
-      'Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.',
+      'Python direkt im Browser ausführen, ohne Installation: .py-Dateien importieren, starten und herunterladen. Mit Live-Eingabe über input() und time.sleep().',
     bild,
     art: 'WebApplication',
     zusatz: {
@@ -316,11 +358,50 @@ function konsolenSeite(lektionen, bild) {
     '../',
     `      <header class="kopf">
         <h1>Python-Konsole im Browser</h1>
-        <p class="vorspann">Schreib dein eigenes Programm und führe es aus. <code>input()</code> fragt dich live, <code>time.sleep()</code> wartet wirklich. Dein Code bleibt in diesem Browser gespeichert.</p>
+        <p class="vorspann">Schreib dein Programm oder importiere eine <code>.py</code>-Datei und führe sie aus. Dein Code bleibt in diesem Browser gespeichert. <a href="moeglichkeiten/">Was geht in der Konsole?</a></p>
       </header>
       <div class="spielplatz">
         ${beispielPlatz('data-konsole', 'Dein Programm', KONSOLE.beispiel)}
       </div>`,
+  );
+}
+
+function moeglichkeitenSeite(lektionen, bild) {
+  const wurzel = '../../';
+  const seite = {
+    pfad: 'konsole/moeglichkeiten/',
+    name: 'moeglichkeiten',
+    kurz: 'Was geht in der Konsole?',
+    ueber: [['Konsole', 'konsole/']],
+    titel: 'Python im Browser: Was geht in der Konsole? – Pyfad',
+    beschreibung:
+      'Was kann die Python-Konsole im Browser? input(), time.sleep(), Dateien, sqlite3, numpy und micropip mit Beispielen zum Ausführen – und was nicht geht.',
+    bild,
+    art: 'TechArticle',
+    zusatz: { headline: 'Was geht in der Python-Konsole im Browser?' },
+  };
+  return geruest(
+    lektionen,
+    seite,
+    wurzel,
+    `      <header class="kopf">
+        <h1>Was geht in der Konsole?</h1>
+        <p class="vorspann">Hier läuft echtes Python, übersetzt für den Browser. Dein Code wird auf deinem Gerät ausgeführt. Jedes Beispiel kannst du direkt starten.</p>
+        <div class="aktionen"><a class="knopf knopf-start gross" href="${wurzel}konsole/">Zur freien Konsole</a></div>
+      </header>
+      ${screenshot(wurzel, SCREENSHOTS.konsole)}
+${MOEGLICH.map(eintragHtml).join('\n')}
+      <section class="eintrag" id="dateien-laden">
+        <h2><a href="#dateien-laden">Programme importieren und herunterladen</a></h2>
+        <p>In der <a href="${wurzel}konsole/">freien Konsole</a> holst du mit <strong>Importieren</strong> eine <code>.py</code>-Datei von deinem Rechner. <strong>Herunterladen</strong> oder <code>Strg</code> + <code>S</code> speichert dein Programm unter dem Namen im Feld <strong>Datei</strong>. Importiert wird immer eine einzelne Datei.</p>
+      </section>
+      <section class="eintrag" id="geht-nicht">
+        <h2><a href="#geht-nicht">Das geht im Browser nicht</a></h2>
+        <ul class="liste-nicht">
+${GEHT_NICHT.map((g) => `          <li><strong>${sicher(g.titel)}</strong>${mitCode(g.text)}</li>`).join('\n')}
+        </ul>
+        <p>Außerdem rechnet Python im Browser langsamer als ein installiertes Python.</p>
+      </section>`,
   );
 }
 
@@ -343,10 +424,10 @@ function nichtGefunden(lektionen) {
 function sitemap(seiten) {
   const eintraege = seiten
     .map(
-      ({ pfad, bild }) => `  <url>
+      ({ pfad, bilder }) => `  <url>
     <loc>${voll(pfad)}</loc>
     <lastmod>${config.stand}</lastmod>
-    <image:image><image:loc>${bild}</image:loc></image:image>
+${bilder.map((bild) => `    <image:image><image:loc>${bild}</image:loc></image:image>`).join('\n')}
   </url>`,
     )
     .join('\n');
@@ -386,13 +467,15 @@ export function alleDateien(lektionen, bildVorhanden) {
     ['index.html', startSeite(lektionen, bild('start'))],
     ...lektionen.map((l) => [`${adresse(l.id)}index.html`, lektionsSeite(lektionen, l, bild(l.id))]),
     ['konsole/index.html', konsolenSeite(lektionen, bild('konsole'))],
+    ['konsole/moeglichkeiten/index.html', moeglichkeitenSeite(lektionen, bild('moeglichkeiten'))],
     ['404.html', nichtGefunden(lektionen)],
     [
       'sitemap.xml',
       sitemap([
-        { pfad: '', bild: bild('start') },
-        ...lektionen.map((l) => ({ pfad: adresse(l.id), bild: bild(l.id) })),
-        { pfad: 'konsole/', bild: bild('konsole') },
+        { pfad: '', bilder: [bild('start'), voll(SCREENSHOTS.konsole.datei)] },
+        ...lektionen.map((l) => ({ pfad: adresse(l.id), bilder: [bild(l.id)] })),
+        { pfad: 'konsole/', bilder: [bild('konsole')] },
+        { pfad: 'konsole/moeglichkeiten/', bilder: [bild('moeglichkeiten'), voll(SCREENSHOTS.konsole.datei)] },
       ]),
     ],
     ['site.webmanifest', manifest()],

@@ -5,22 +5,57 @@ import contextlib
 import inspect
 import io
 import linecache
+import os
 import sys
+import time
 import traceback
 
 DATEI = "<beispiel>"
-MAX_ZEICHEN = 200_000
+# Mehr zeigt die Konsole ohnehin nicht an; von riesigen Ausgaben zählt das Ende.
+MAX_JE_AUSGABE = 150_000
+
+# Diagramme kann die Seite nicht anzeigen; so bricht matplotlib wenigstens nicht ab.
+os.environ.setdefault("MPLBACKEND", "Agg")
+
+# Eigene Referenzen: Ein Programm darf time.sleep ersetzen, ohne die Bremse zu verändern.
+_schlafen = time.sleep
+_uhr = time.monotonic
 
 
-class AusgabeZuLang(BaseException):
-    """Bricht Beispiele ab, die endlos ausgeben (absichtlich keine Exception)."""
+class Bremse:
+    """Begrenzt, wie schnell Ausgaben bei der Seite ankommen.
+
+    Ohne sie würde eine Endlosschleife mit print() die Seite mit Nachrichten überschwemmen.
+    So läuft das Programm beliebig lange weiter, und »Stoppen« reagiert sofort.
+    """
+
+    FENSTER = 0.05  # Sekunden
+    VORGAENGE = 200
+    ZEICHEN = 50_000
+
+    def __init__(self):
+        self._neu()
+
+    def _neu(self):
+        self.beginn = _uhr()
+        self.vorgaenge = 0
+        self.zeichen = 0
+
+    def zaehlen(self, zeichen):
+        if _uhr() - self.beginn >= self.FENSTER:
+            self._neu()
+        self.vorgaenge += 1
+        self.zeichen += zeichen
+        if self.vorgaenge >= self.VORGAENGE or self.zeichen >= self.ZEICHEN:
+            _schlafen(max(0, self.FENSTER - (_uhr() - self.beginn)))
+            self._neu()
 
 
 class Ausgabe(io.TextIOBase):
-    def __init__(self, art, senden, rest):
+    def __init__(self, art, senden, bremse):
         self.art = art
         self.senden = senden
-        self.rest = rest  # [noch erlaubte Zeichen], von beiden Strömen geteilt
+        self.bremse = bremse  # von beiden Strömen geteilt
 
     def writable(self):
         return True
@@ -29,12 +64,8 @@ class Ausgabe(io.TextIOBase):
         if not isinstance(text, str):
             raise TypeError(f"write() argument must be str, not {type(text).__name__}")
         if text:
-            erlaubt = text[: self.rest[0]]
-            self.rest[0] -= len(erlaubt)
-            if erlaubt:
-                self.senden(self.art, erlaubt)
-            if len(erlaubt) < len(text):
-                raise AusgabeZuLang
+            self.senden(self.art, text[-MAX_JE_AUSGABE:])
+            self.bremse.zaehlen(len(text))
         return len(text)
 
 
@@ -95,9 +126,9 @@ def _abwarten(wert):
 
 async def ausfuehren(code, eingabe, senden, lesen=None):
     """Gibt True zurück, wenn der Code ohne Fehler durchgelaufen ist."""
-    rest = [MAX_ZEICHEN]
-    ausgabe = Ausgabe("stdout", senden, rest)
-    fehlerausgabe = Ausgabe("stderr", senden, rest)
+    bremse = Bremse()
+    ausgabe = Ausgabe("stdout", senden, bremse)
+    fehlerausgabe = Ausgabe("stderr", senden, bremse)
 
     # Damit Fehlermeldungen die betroffene Zeile zeigen.
     linecache.cache[DATEI] = (len(code), None, code.splitlines(True), DATEI)
@@ -111,9 +142,6 @@ async def ausfuehren(code, eingabe, senden, lesen=None):
             if inspect.iscoroutine(ergebnis):
                 await ergebnis
         return True
-    except AusgabeZuLang:
-        senden("stderr", f"\nAbgebrochen: mehr als {MAX_ZEICHEN} Zeichen Ausgabe.\n")
-        return False
     except SystemExit as ende:
         if ende.code is None or isinstance(ende.code, int):
             return not ende.code

@@ -2,7 +2,7 @@
 
 Python-Befehle und -Konzepte zum Nachschlagen und Ausprobieren, direkt im Browser. Geordnet nach Lektionen, in der Reihenfolge, in der man sie lernt.
 
-**Online:** <https://thecraftedtech.github.io/pyfad/> · [Freie Konsole](https://thecraftedtech.github.io/pyfad/konsole/)
+**Online:** <https://thecraftedtech.github.io/pyfad/> · [Freie Konsole](https://thecraftedtech.github.io/pyfad/konsole/) · [Was geht in der Konsole?](https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/)
 
 ![Pyfad mit der Lektion »Variablen & Datentypen« und einem ausgeführten Beispiel](assets/screenshots/lektion.png)
 
@@ -15,10 +15,13 @@ Reines HTML, CSS und JavaScript ohne Abhängigkeiten und ohne Backend. Python l�
 | eine Lektion öffnen | links auf die Station im Pfad klicken (am Handy: **Lektionen & Suche**) |
 | etwas finden | `/` drücken und tippen; `Enter` öffnet den ersten Treffer, `Esc` leert die Suche |
 | ein Beispiel starten | **Ausführen** oder `Strg` + `Enter` (Mac: `Cmd` + `Enter`) |
-| den Code ändern | direkt in das dunkle Feld schreiben; **Zurücksetzen** stellt das Original wieder her |
+| den Code ändern | direkt in das Code-Feld schreiben; **Zurücksetzen** stellt das Original wieder her |
 | auf `input()` antworten | in der Konsole tippen und `Enter` drücken; `Strg` + `D` beendet die Eingabe |
 | ein Programm beenden | **Stoppen** |
 | eigenen Code schreiben | [**Freie Konsole**](https://thecraftedtech.github.io/pyfad/konsole/) unten in der Seitenleiste |
+| ein Programm vom Rechner öffnen | in der freien Konsole **Importieren** (`.py`, `.pyw` oder `.txt`, höchstens 200 000 Zeichen) |
+| dein Programm speichern | **Herunterladen** oder `Strg` + `S`; der Name steht im Feld **Datei** |
+| zwischen hell und dunkel wechseln | Mond bzw. Sonne neben dem Logo; ohne eigene Wahl gilt die Systemeinstellung |
 | einen Eintrag weitergeben | auf seine Überschrift klicken und die Adresse kopieren |
 | das Code-Feld mit der Tastatur verlassen | `Esc`, dann `Tab` |
 
@@ -29,8 +32,9 @@ Gut zu wissen:
 - **Live-Eingabe** braucht Chrome oder Edge ab Version 137, Firefox ab 153 oder Safari ab 27. Ältere Browser zeigen stattdessen ein Feld, in das man die Antworten vor dem Start einträgt.
 - Jeder Start beginnt mit leeren Variablen. Es läuft immer nur ein Beispiel.
 - Eigene Änderungen an Beispielen bleiben erhalten, bis der Tab geschlossen wird. Der Code der freien Konsole bleibt im Browser gespeichert.
-- Nach 200 000 Zeichen Ausgabe wird ein Programm abgebrochen.
-- Fenster, Dateien auf dem eigenen Rechner und Netzwerkzugriffe wie in einem installierten Python gibt es im Browser nicht oder nur eingeschränkt (zum Beispiel kein `tkinter`).
+- Die Konsole zeigt die letzten 2000 Zeilen (höchstens 100 000 Zeichen). Ältere Ausgabe fällt heraus, das Programm läuft weiter; sehr schnelle Ausgabe wird gebremst, damit **Stoppen** sofort reagiert.
+- In der freien Konsole wachsen Code-Feld und Konsole mit dem Inhalt, und die Seite scrollt mit. Wer hochscrollt, bleibt dort, bis er wieder unten ist.
+- Was im Browser geht und was nicht (zum Beispiel kein `tkinter`), steht mit Beispielen unter [Was geht in der Konsole?](https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/)
 
 ## Veröffentlichen mit GitHub Pages
 
@@ -57,6 +61,7 @@ Danach <http://localhost:8000> öffnen. Für die Befehle mit `npm` braucht es No
 | Was ändern | Wo | Danach |
 |---|---|---|
 | Lektionen und Einträge | `lektionen/` | `npm run build` |
+| Seite »Was geht in der Konsole?« | `js/moeglichkeiten.js` | `npm run build` |
 | Aufbau der Seiten, Texte außerhalb der Lektionen | `tools/vorlage.mjs` | `npm run build` |
 | Adresse, Datum der Sitemap | `tools/site.config.mjs` | `npm run build` |
 | Logo | `assets/favicon.svg` | `npm run bilder` |
@@ -142,14 +147,18 @@ Beim Schreiben von Code beachten:
 
 ## Suchmaschinen
 
-Vorhanden: eine eigene Seite je Lektion und für die Konsole, mit eigenem Titel, Beschreibung, Vorschaubild und strukturierten Daten (`WebSite`, `LearningResource`, `BreadcrumbList`). Erklärungen und Code stehen direkt im HTML. Dazu Sitemap mit Bildern und Favicons.
+Vorhanden: eine eigene Seite je Lektion, für die Konsole und für »Was geht in der Konsole?«, jeweils mit eigenem Titel, Beschreibung, Vorschaubild und strukturierten Daten. Erklärungen und Code stehen direkt im HTML. Dazu Sitemap mit Bildern und Favicons.
 
 Einmalig von Hand zu erledigen:
 
-1. In der [Google Search Console](https://search.google.com/search-console) unter **Sitemaps** `pyfad/sitemap.xml` einreichen.
-2. `robots.txt` gilt nur im Stammverzeichnis einer Domain. Deshalb liegt hier keine. Im Repository der Hauptseite diese Zeile ergänzen:
+1. In der [Google Search Console](https://search.google.com/search-console) die Property `https://thecraftedtech.github.io/` öffnen. Ist sie als URL-Präfix bestätigt, gehört `pyfad/` bereits dazu.
+2. Unter **Sitemaps** `pyfad/sitemap.xml` eintragen.
+3. Optional die Startadresse oben in die **URL-Prüfung** einfügen und **Indexierung beantragen**.
+4. `robots.txt` gilt nur im Stammverzeichnis einer Domain. Deshalb liegt hier keine. Im Repository der Hauptseite diese Zeile ergänzen:
    `Sitemap: https://thecraftedtech.github.io/pyfad/sitemap.xml`
-3. Von der Hauptseite (z. B. der Projektübersicht) auf Pyfad verlinken.
+5. Von der Hauptseite (z. B. der Projektübersicht) auf Pyfad verlinken.
+
+Wird Pyfad als eigene Property angelegt, den Bestätigungs-Code in `tools/site.config.mjs` unter `googleVerifikation` eintragen und neu bauen.
 
 ## Bilder zum Weiterverwenden
 
@@ -165,16 +174,19 @@ Einmalig von Hand zu erledigen:
 npm test
 ```
 
-Geprüft werden die Lektionsdaten, Suche, Highlighting, Einrückung und Konsolen-Steuerzeichen, außerdem ob die erzeugten Seiten aktuell sind, Titel und Beschreibungen haben und kein interner Link ins Leere führt. Ist Python installiert, werden **alle Beispiele ausgeführt**; ein Beispiel muss fehlerfrei laufen und etwas ausgeben.
+Geprüft werden die Lektionsdaten, Suche, Highlighting, Einrückung, Konsolen-Steuerzeichen und Datei-Import, außerdem ob die erzeugten Seiten aktuell sind, Titel und Beschreibungen haben und kein interner Link ins Leere führt. Ist Python installiert, werden **die Beispiele ausgeführt**; ein Beispiel muss fehlerfrei laufen und etwas ausgeben. Ausgenommen sind die mit `nurBrowser` markierten, die Pakete oder das Netz brauchen.
 
 ## Aufbau
 
 ```
 lektionen/            Inhalte, eine Datei je Lektion, Reihenfolge in index.js
 python/, konsole/     erzeugte Seiten
-css/style.css         Gestaltung (hell und dunkel nach Systemeinstellung)
+css/style.css         Gestaltung, hell und dunkel
 js/
   app.js              Beispiele, Suche, Menü
+  thema.js            Umschalten zwischen hell und dunkel
+  moeglichkeiten.js   Inhalte von »Was geht in der Konsole?«
+  dateien.js          Import und Download in der freien Konsole
   inhalte.js          Prüfung der Lektionsdaten, Adressen
   suche.js            Volltextsuche
   highlight.js        Syntax-Highlighting

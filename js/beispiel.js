@@ -2,6 +2,7 @@
 import { el } from './dom.js';
 import { editorErstellen } from './editor.js';
 import { konsoleErstellen } from './konsole.js';
+import { dateiWerkzeuge } from './dateien.js';
 import { antworten, ausfuehren, beiBelegung, stoppen, vorbereiten, LIVE } from './python.js';
 
 const BRAUCHT_EINGABE = /\binput\s*\(|\bsys\.stdin\b/;
@@ -23,9 +24,9 @@ const STATUS = {
  * @param {object} optionen
  * @param {{ titel: string, beispiel: string, eingabe: string }} optionen.eintrag Ausgangszustand
  * @param {{ laden: () => ({ code: string, eingabe: string } | null), sichern: (stand: object | null) => void }} optionen.speicher
- * @param {string} [optionen.ueberschrift]
+ * @param {boolean} [optionen.frei] freie Konsole: mit Dateien, und alles wächst mit dem Inhalt
  */
-export function beispielErstellen({ eintrag, speicher, ueberschrift = 'Ausprobieren' }) {
+export function beispielErstellen({ eintrag, speicher, frei = false }) {
   const original = { code: eintrag.beispiel, eingabe: eintrag.eingabe };
   const stand = { ...original, ...speicher.laden() };
   const merken = () =>
@@ -65,7 +66,7 @@ export function beispielErstellen({ eintrag, speicher, ueberschrift = 'Ausprobie
   eingabePruefen();
 
   const status = el('p', { class: 'status', role: 'status' });
-  const konsole = konsoleErstellen();
+  const konsole = konsoleErstellen({ seiteMitfuehren: frei });
   const ergebnis = el('div', { class: 'ergebnis', hidden: true }, status, konsole.element);
 
   const zeigen = (zustand, text = STATUS[zustand]) => {
@@ -74,6 +75,21 @@ export function beispielErstellen({ eintrag, speicher, ueberschrift = 'Ausprobie
     clearTimeout(uhr);
     if (zustand === 'laeuft') uhr = setTimeout(() => (status.textContent = STATUS.lange), HINWEIS_NACH_MS);
   };
+
+  const dateien =
+    frei &&
+    dateiWerkzeuge({
+      holen: () => editor.wert(),
+      geaendert: () => stand.code !== original.code,
+      ersetzen: (code) => {
+        if (laeuft) stoppen();
+        stand.code = code;
+        merken();
+        editor.setzen(code);
+        eingabePruefen();
+        queueMicrotask(() => (ergebnis.hidden = true));
+      },
+    });
 
   async function starten() {
     if (laeuft || startKnopf.disabled) return;
@@ -102,10 +118,16 @@ export function beispielErstellen({ eintrag, speicher, ueberschrift = 'Ausprobie
     startKnopf.disabled = false;
     if (stoppHatteFokus) startKnopf.focus();
     zeigen(grund, grund === 'ok' && konsole.istLeer() ? 'Fertig. Das Programm hat nichts ausgegeben.' : STATUS[grund]);
+    konsole.nachfuehren();
   }
 
   function zuruecksetzen() {
+    // In der freien Konsole steckt eigene Arbeit: erst nachfragen.
+    if (frei && stand.code !== original.code) {
+      if (!window.confirm('Dein Programm durch das Startbeispiel ersetzen?')) return;
+    }
     if (laeuft) stoppen();
+    if (dateien) dateien.zuruecksetzen();
     Object.assign(stand, original);
     merken();
     editor.setzen(stand.code);
@@ -126,9 +148,10 @@ export function beispielErstellen({ eintrag, speicher, ueberschrift = 'Ausprobie
     el(
       'div',
       { class: 'beispiel-kopf' },
-      el('h3', {}, ueberschrift),
-      el('div', { class: 'knoepfe' }, zurueckKnopf, stoppKnopf, startKnopf),
+      dateien ? dateien.titel : el('h3', {}, 'Ausprobieren'),
+      el('div', { class: 'knoepfe' }, dateien ? dateien.knoepfe : null, zurueckKnopf, stoppKnopf, startKnopf),
     ),
+    dateien ? dateien.meldung : null,
     editor.element,
     eingabeBlock,
     ergebnis,

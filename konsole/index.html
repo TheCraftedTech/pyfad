@@ -5,9 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Python online ausführen: Konsole im Browser – Pyfad</title>
-  <meta name="description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta name="description" content="Python direkt im Browser ausführen, ohne Installation: .py-Dateien importieren, starten und herunterladen. Mit Live-Eingabe über input() und time.sleep().">
   <meta name="author" content="TheCraftedTech">
   <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/konsole/">
 
@@ -15,7 +23,7 @@
   <meta property="og:site_name" content="Pyfad">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Python online ausführen: Konsole im Browser – Pyfad">
-  <meta property="og:description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta property="og:description" content="Python direkt im Browser ausführen, ohne Installation: .py-Dateien importieren, starten und herunterladen. Mit Live-Eingabe über input() und time.sleep().">
   <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/konsole/">
   <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/konsole.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +31,7 @@
   <meta property="og:image:alt" content="Python online ausführen: Konsole im Browser – Pyfad">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Python online ausführen: Konsole im Browser – Pyfad">
-  <meta name="twitter:description" content="Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.">
+  <meta name="twitter:description" content="Python direkt im Browser ausführen, ohne Installation: .py-Dateien importieren, starten und herunterladen. Mit Live-Eingabe über input() und time.sleep().">
   <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/konsole.png">
 
   <script type="application/ld+json">
@@ -47,7 +55,7 @@
       "@id": "https://thecraftedtech.github.io/pyfad/konsole/#seite",
       "url": "https://thecraftedtech.github.io/pyfad/konsole/",
       "name": "Python online ausführen: Konsole im Browser – Pyfad",
-      "description": "Python direkt im Browser ausführen, ohne Installation und Anmeldung: Code schreiben, starten und in der Live-Konsole mit input() und time.sleep() arbeiten.",
+      "description": "Python direkt im Browser ausführen, ohne Installation: .py-Dateien importieren, starten und herunterladen. Mit Live-Eingabe über input() und time.sleep().",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://thecraftedtech.github.io/pyfad/#website"
@@ -96,18 +104,24 @@
   <link rel="stylesheet" href="../css/style.css">
   <script type="module" src="../js/app.js"></script>
 </head>
-<body data-wurzel="../">
+<body data-wurzel="../" data-seite="konsole">
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="balken">
     <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
-    <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    <div class="balken-knoepfe">
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    </div>
   </header>
 
   <div id="schleier" class="schleier" hidden></div>
 
   <nav id="leiste" class="leiste" aria-label="Lektionen">
-    <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
     <div>
       <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
       <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
@@ -125,14 +139,17 @@
         <a class="station-link" href="../python/schleifen/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Schleifen</span></a>
       </li>
     </ol>
-    <a class="konsole-link" href="../konsole/" aria-current="page"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../konsole/" aria-current="page"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+    </div>
   </nav>
 
   <div class="seite">
     <main id="inhalt" tabindex="-1">
       <header class="kopf">
         <h1>Python-Konsole im Browser</h1>
-        <p class="vorspann">Schreib dein eigenes Programm und führe es aus. <code>input()</code> fragt dich live, <code>time.sleep()</code> wartet wirklich. Dein Code bleibt in diesem Browser gespeichert.</p>
+        <p class="vorspann">Schreib dein Programm oder importiere eine <code>.py</code>-Datei und führe sie aus. Dein Code bleibt in diesem Browser gespeichert. <a href="moeglichkeiten/">Was geht in der Konsole?</a></p>
       </header>
       <div class="spielplatz">
         <div class="beispiel" data-konsole>

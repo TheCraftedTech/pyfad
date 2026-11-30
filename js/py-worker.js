@@ -51,6 +51,10 @@ self.addEventListener('message', async ({ data }) => {
   try {
     // Lädt Pakete aus der Pyodide-Distribution nach, die der Code importiert.
     await python.pyodide.loadPackagesFromImports(data.code, { messageCallback: () => {} }).catch(() => {});
+    // zoneinfo braucht die Zeitzonen-Daten, die kein import verrät.
+    if (/\bzoneinfo\b/.test(data.code)) {
+      await python.pyodide.loadPackage('tzdata', { messageCallback: () => {} }).catch(() => {});
+    }
     self.postMessage({ typ: 'start' });
     ok = await python.ausfuehren(data.code, data.eingabe, senden, LIVE ? lesen : undefined);
   } catch (fehler) {

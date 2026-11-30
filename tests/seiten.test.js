@@ -71,3 +71,25 @@ test('Beispielcode steht auch ohne JavaScript in der Seite', () => {
   assert.ok(html.includes('countdown'));
   assert.ok(html.includes('<span class="t-schluessel">while</span>'));
 });
+
+test('jede Seite setzt das Design vor dem Zeichnen und hat den Umschalter', () => {
+  for (const [pfad, html] of dateien) {
+    if (!pfad.endsWith('.html')) continue;
+    assert.ok(html.indexOf('data-thema') < html.indexOf('rel="stylesheet"'), pfad);
+    assert.ok(html.includes('class="thema-knopf"'), pfad);
+  }
+});
+
+test('Bilder haben Beschreibung und Größe', () => {
+  const bilder = [...dateien.values()].flatMap((html) => html.match(/<img class="bild"[^>]*>/g) ?? []);
+  assert.ok(bilder.length);
+  for (const bild of bilder) {
+    assert.match(bild, /alt="[^"]{20,}"/);
+    assert.match(bild, /width="[0-9]+" height="[0-9]+"/);
+  }
+});
+
+test('auf der Konsolen-Seite ist jede Kennung eindeutig', () => {
+  const ids = [...dateien.get('konsole/moeglichkeiten/index.html').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+});

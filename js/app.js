@@ -5,10 +5,12 @@ import { indexBauen, suchen } from './suche.js';
 import { el } from './dom.js';
 import { beispielErstellen } from './beispiel.js';
 import { speicherFuer } from './speicher.js';
+import { themaEinrichten } from './thema.js';
+import { MOEGLICH } from './moeglichkeiten.js';
 
 const { lektionen } = aufbereiten(rohdaten);
 const suchIndex = indexBauen(lektionen);
-const { wurzel, lektion: lektionsId } = document.body.dataset;
+const { wurzel, lektion: lektionsId, seite: seitenArt } = document.body.dataset;
 
 const seite = document.querySelector('.seite');
 const pfad = document.querySelector('#pfad');
@@ -32,10 +34,13 @@ if (location.hash.startsWith('#/')) {
 
 const lektion = lektionen.find((l) => l.id === lektionsId);
 
+const eintraege = seitenArt === 'moeglichkeiten' ? MOEGLICH : (lektion?.eintraege ?? []);
+const bereich = lektion?.id ?? seitenArt;
+
 for (const platz of document.querySelectorAll('.beispiel[data-eintrag]')) {
-  const eintrag = lektion?.eintraege.find((e) => e.id === platz.dataset.eintrag);
+  const eintrag = eintraege.find((e) => e.id === platz.dataset.eintrag);
   if (eintrag) {
-    platz.replaceWith(beispielErstellen({ eintrag, speicher: speicherFuer(`${lektion.id}/${eintrag.id}`) }));
+    platz.replaceWith(beispielErstellen({ eintrag, speicher: speicherFuer(`${bereich}/${eintrag.id}`) }));
   }
 }
 
@@ -46,7 +51,7 @@ if (konsolenPlatz) {
       eintrag: KONSOLE,
       // Der eigene Code der Konsole bleibt auch beim nächsten Besuch erhalten.
       speicher: speicherFuer('konsole', () => localStorage),
-      ueberschrift: 'Dein Programm',
+      frei: true,
     }),
   );
 }
@@ -173,12 +178,12 @@ document.addEventListener('keydown', (ereignis) => {
   }
 });
 
-/* ── Footer-Karte passend zu hell oder dunkel ───────────────────────── */
+/* ── Hell und dunkel, Footer-Karte passend dazu ─────────────────────── */
 
 const karte = document.querySelector('iframe[data-karte]');
-const dunkel = window.matchMedia('(prefers-color-scheme: dark)');
-const karteSetzen = () => (karte.src = `${karte.dataset.karte}&theme=${dunkel.matches ? 'dark' : 'light'}`);
-dunkel.addEventListener('change', karteSetzen);
-karteSetzen();
+themaEinrichten((thema) => {
+  const adresseKarte = `${karte.dataset.karte}&theme=${thema === 'dunkel' ? 'dark' : 'light'}`;
+  if (karte.getAttribute('src') !== adresseKarte) karte.src = adresseKarte;
+});
 
 document.documentElement.classList.add('bereit');

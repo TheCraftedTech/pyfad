@@ -3,8 +3,9 @@
 @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url(../assets/fonts/plex-mono-400.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url(../assets/fonts/plex-mono-500.woff2) format('woff2'); }
 
+/* Das Design wählt js/thema.js über data-thema; ohne JavaScript gilt das helle. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --grund: #eef2f0;
   --flaeche: #ffffff;
   --tinte: #14252a;
@@ -13,13 +14,16 @@
   --weg: #f2c200;
   --weg-hell: #fdf0b4;
   --link: #0a6862;
-  --fehler: #ff9d8f;
 
-  --code-grund: #10232a;
-  --code-tief: #0a181d;
-  --code-tinte: #e4eeeb;
-  --code-leise: #93aaaf;
-  --code-linie: #27444c;
+  --code-grund: #ffffff;
+  --code-tief: #f5f8f7;
+  --code-tinte: #14252a;
+  --code-leise: #4b5f64;
+  --code-linie: #d3deda;
+  --code-fokus: #0a6862;
+  --code-markiert: rgb(242 194 0 / .35);
+  --eingabe: #875800;
+  --fehler: #b3261e;
 
   --syn-schluessel: #96400a;
   --syn-text: #0b6a42;
@@ -34,25 +38,33 @@
   --breite-leiste: 304px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --grund: #0b1417;
-    --flaeche: #122025;
-    --tinte: #e6efec;
-    --leise: #97acb0;
-    --linie: #243b41;
-    --weg-hell: #3d350f;
-    --link: #63d3c6;
-    --code-grund: #08161b;
-    --code-tief: #050f12;
-    --syn-schluessel: #ffc857;
-    --syn-text: #8fdba8;
-    --syn-zahl: #8cc4ff;
-    --syn-kommentar: #849da2;
-    --syn-eingebaut: #6fd8cc;
-    --syn-name: #e0a8f0;
-    --syn-operator: #a9c0c4;
-  }
+:root[data-thema='dunkel'] {
+  color-scheme: dark;
+  --grund: #0b1417;
+  --flaeche: #122025;
+  --tinte: #e6efec;
+  --leise: #97acb0;
+  --linie: #243b41;
+  --weg-hell: #3d350f;
+  --link: #63d3c6;
+
+  --code-grund: #08161b;
+  --code-tief: #050f12;
+  --code-tinte: #e4eeeb;
+  --code-leise: #93aaaf;
+  --code-linie: #27444c;
+  --code-fokus: #f2c200;
+  --code-markiert: rgb(242 194 0 / .28);
+  --eingabe: #f2c200;
+  --fehler: #ff9d8f;
+
+  --syn-schluessel: #ffc857;
+  --syn-text: #8fdba8;
+  --syn-zahl: #8cc4ff;
+  --syn-kommentar: #849da2;
+  --syn-eingebaut: #6fd8cc;
+  --syn-name: #e0a8f0;
+  --syn-operator: #a9c0c4;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -127,9 +139,22 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .halte a[aria-current] { color: var(--tinte); background: var(--weg-hell); font-weight: 600; }
 .halte a[aria-current]::before { background: var(--tinte); }
 
-.konsole-link { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; color: var(--tinte); font-weight: 600; font-size: 15px; text-decoration: none; }
-.konsole-link span { font: 500 13px/1.8 var(--mono); padding: 0 6px; border-radius: 5px; background: var(--code-grund); color: var(--weg); }
+.leiste-fuss { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.hilfe-link { padding: 2px 12px; color: var(--leise); font-size: 14px; }
+.hilfe-link[aria-current] { color: var(--tinte); font-weight: 600; }
+.konsole-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; color: var(--tinte); font-weight: 600; font-size: 15px; text-decoration: none; }
+.konsole-link span { font: 500 13px/1.8 var(--mono); padding: 0 6px; border-radius: 5px; background: #10232a; color: var(--weg); }
 .konsole-link:hover, .konsole-link[aria-current] { border-color: var(--weg); background: var(--weg-hell); }
+
+.leiste-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.balken-knoepfe { display: flex; align-items: center; gap: 8px; }
+.thema-knopf { display: grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); color: var(--tinte); cursor: pointer; }
+.thema-knopf:hover { border-color: var(--leise); }
+.thema-knopf svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Im Hellen zeigt der Knopf den Mond, im Dunklen die Sonne. */
+.thema-knopf .sonne, [data-thema='dunkel'] .thema-knopf .mond { display: none; }
+[data-thema='dunkel'] .thema-knopf .sonne { display: block; }
+html:not(.bereit) .thema-knopf { visibility: hidden; }
 
 /* ── Inhalt ─────────────────────────────────────────────────────────── */
 .seite { margin-left: var(--breite-leiste); padding: 0 clamp(18px, 5vw, 64px); }
@@ -163,20 +188,17 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .t-name, .t-dekorator { color: var(--syn-name); }
 .t-operator { color: var(--syn-operator); }
 
-/* ── Ausführbares Beispiel (immer dunkel) ───────────────────────────── */
-.beispiel {
-  --syn-schluessel: #ffc857; --syn-text: #8fdba8; --syn-zahl: #8cc4ff; --syn-kommentar: #849da2;
-  --syn-eingebaut: #6fd8cc; --syn-name: #e0a8f0; --syn-operator: #a9c0c4;
-  margin-top: 22px; overflow: hidden; border: 1px solid var(--code-linie); border-radius: 12px; background: var(--code-grund); color: var(--code-tinte); color-scheme: dark;
-}
-.beispiel-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--code-linie); }
+/* ── Ausführbares Beispiel ──────────────────────────────────────────── */
+/* »clip« statt »hidden«, damit die Knopfleiste der Konsole oben haften kann. */
+.beispiel { margin-top: 22px; overflow: clip; border: 1px solid var(--code-linie); border-radius: 12px; background: var(--code-grund); color: var(--code-tinte); }
+.beispiel-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--code-linie); background: var(--code-tief); }
 .beispiel .beispiel-kopf h3 { margin: 0; color: var(--code-tinte); }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
 .beispiel .knopf { border-color: var(--code-linie); background: transparent; color: var(--code-tinte); }
 .beispiel .knopf:hover:not(:disabled) { border-color: var(--code-leise); }
 .beispiel .knopf-start { min-width: 108px; border-color: var(--weg); background: var(--weg); color: #14252a; }
-.beispiel .knopf-start:hover:not(:disabled) { border-color: #fff; }
-.beispiel :focus-visible { outline-color: var(--weg); }
+.beispiel .knopf-start:hover:not(:disabled) { border-color: var(--code-tinte); }
+.beispiel :focus-visible { outline-color: var(--code-fokus); }
 
 .editor { overflow-x: auto; }
 .editor:focus-within { box-shadow: inset 0 0 0 2px var(--weg); }
@@ -186,8 +208,8 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .editor-farbe { min-height: 3.5em; padding-right: 40px; pointer-events: none; }
 .editor-farbe code { font: inherit; }
 .editor-feld { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; resize: none; background: transparent; color: transparent; caret-color: var(--code-tinte); }
-.beispiel .editor-feld:focus-visible { outline: none; }
-.editor-feld::selection { background: rgb(242 194 0 / .28); color: transparent; }
+.beispiel .editor-feld:focus-visible, .beispiel .ausgabe[data-still]:focus-visible { outline: none; }
+.editor-feld::selection { background: var(--code-markiert); color: transparent; }
 
 .eingaben { display: block; padding: 10px 18px 14px; border-top: 1px solid var(--code-linie); }
 .eingaben span { display: block; margin-bottom: 6px; color: var(--code-leise); font-size: 13.5px; }
@@ -200,15 +222,37 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .ergebnis[data-zustand='absturz'] .status { color: var(--fehler); }
 .ausgabe { max-height: 340px; margin: 0; padding: 0 18px 14px; overflow: auto; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ausgabe [data-art='stderr'] { color: var(--fehler); }
-.ausgabe [data-art='eingabe'] { color: var(--weg); }
-.ergebnis[data-zustand='frage'] .status { color: var(--weg); }
+.ausgabe [data-art='eingabe'] { color: var(--eingabe); }
+.konsole-hinweis { color: var(--code-leise); font-style: italic; }
+.ergebnis[data-zustand='frage'] .status { color: var(--eingabe); font-weight: 600; }
 /* Eingabezeile direkt hinter der letzten Ausgabe */
 .konsole-zeile { display: inline-flex; width: min(100%, 32ch); vertical-align: top; }
-.konsole-feld { width: 100%; padding: 0 4px; border: 0; border-bottom: 2px solid var(--weg); border-radius: 0; background: rgb(242 194 0 / .1); color: var(--weg); caret-color: var(--weg); font: inherit; }
-.beispiel .konsole-feld:focus-visible { outline: none; background: rgb(242 194 0 / .18); }
-.spielplatz .editor-farbe { min-height: 16em; }
-.spielplatz .ausgabe { min-height: 6em; max-height: 480px; }
-.spielplatz { padding-bottom: 24px; }
+.konsole-feld { width: 100%; padding: 0 4px; border: 0; border-bottom: 2px solid var(--weg); border-radius: 0; background: rgb(242 194 0 / .12); color: var(--eingabe); caret-color: var(--eingabe); font: inherit; }
+.beispiel .konsole-feld:focus-visible { outline: none; background: rgb(242 194 0 / .24); }
+
+/* ── Freie Konsole: breiter, und alles wächst mit dem Inhalt ────────── */
+[data-seite='konsole'] main { max-width: 1280px; }
+[data-seite='konsole'] .kopf { padding: 36px 0 8px; }
+.spielplatz { padding-bottom: 8px; }
+.spielplatz .beispiel-kopf { position: sticky; top: 0; z-index: 5; }
+.spielplatz .editor-farbe { min-height: 18em; }
+.spielplatz .ausgabe { min-height: 8em; max-height: none; padding-top: 14px; overflow: visible; overflow-anchor: none; }
+/* Der Status steht unter der Ausgabe, also dort, wo man gerade liest. */
+.spielplatz .ergebnis { display: flex; flex-direction: column-reverse; }
+.spielplatz .status { border-top: 1px solid var(--code-linie); }
+.dateiname { display: flex; align-items: center; gap: 8px; color: var(--code-leise); font-size: 13.5px; }
+.dateiname input { width: min(22ch, 46vw); padding: 7px 10px; border: 1px solid var(--code-linie); border-radius: 8px; background: var(--code-grund); color: var(--code-tinte); font: 400 14px var(--mono); }
+.datei-meldung { padding: 8px 18px; border-bottom: 1px solid var(--code-linie); color: var(--fehler); font-size: 14px; }
+
+/* ── »Was geht in der Konsole?« und das Bild auf der Startseite ─────── */
+.liste-nicht { display: grid; gap: 12px; margin-top: 14px; }
+.liste-nicht li { padding: 12px 16px; border: 1px solid var(--linie); border-radius: 10px; background: var(--flaeche); }
+.liste-nicht strong { display: block; }
+.liste-nicht code { font-size: .9em; }
+.bild { display: block; max-width: 100%; height: auto; border: 1px solid var(--linie); border-radius: 12px; }
+.teaser { padding: 36px 0 8px; border-top: 1px solid var(--linie); }
+.teaser h2 { font-size: 25px; font-weight: 750; line-height: 1.25; }
+.teaser p { margin: 8px 0 16px; max-width: 66ch; color: var(--leise); }
 
 /* ── Übersicht ──────────────────────────────────────────────────────── */
 .karte > li { position: relative; padding: 0 0 38px 58px; }
@@ -235,7 +279,8 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
   .balken { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; padding: 0 16px; border-bottom: 1px solid var(--linie); background: var(--flaeche); }
   /* visibility nimmt die verdeckte Leiste auch aus der Tab-Reihenfolge */
   .leiste { top: 58px; width: min(var(--breite-leiste), 88vw); transform: translateX(-105%); visibility: hidden; transition: transform .2s ease, visibility .2s; }
-  .leiste > .marke-name { display: none; }
+  .leiste > .leiste-kopf { display: none; }
+  .spielplatz .beispiel-kopf { top: 58px; }
   .leiste-offen { overflow: hidden; }
   .leiste-offen .leiste { transform: none; visibility: visible; }
   .schleier { position: fixed; inset: 58px 0 0; z-index: 25; background: rgb(4 14 18 / .55); }
@@ -243,10 +288,12 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
   .kopf { padding: 34px 0 28px; }
   .eintrag { scroll-margin-top: 64px; }
   /* unter 16px zoomt iOS beim Antippen */
-  .suche, .eingaben textarea, .konsole-feld { font-size: 16px; }
-  .konsole-link { margin-top: 0; }
+  .suche, .eingaben textarea, .konsole-feld, .dateiname input { font-size: 16px; }
+  .leiste-fuss { margin-top: 0; }
 }
 @media (max-width: 520px) {
+  /* Auf kleinen Bildschirmen würde die haftende Leiste zu viel verdecken. */
+  .spielplatz .beispiel-kopf { position: static; }
   .weiter { grid-template-columns: 1fr; }
   .weiter > span { display: none; }
   .karte > li { padding-left: 48px; }

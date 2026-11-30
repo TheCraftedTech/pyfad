@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python im Browser: Was geht in der Konsole? – Pyfad</title>
+  <meta name="description" content="Was kann die Python-Konsole im Browser? input(), time.sleep(), Dateien, sqlite3, numpy und micropip mit Beispielen zum Ausführen – und was nicht geht.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python im Browser: Was geht in der Konsole? – Pyfad">
+  <meta property="og:description" content="Was kann die Python-Konsole im Browser? input(), time.sleep(), Dateien, sqlite3, numpy und micropip mit Beispielen zum Ausführen – und was nicht geht.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/moeglichkeiten.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python im Browser: Was geht in der Konsole? – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python im Browser: Was geht in der Konsole? – Pyfad">
+  <meta name="twitter:description" content="Was kann die Python-Konsole im Browser? input(), time.sleep(), Dateien, sqlite3, numpy und micropip mit Beispielen zum Ausführen – und was nicht geht.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/moeglichkeiten.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/",
+      "name": "Python im Browser: Was geht in der Konsole? – Pyfad",
+      "description": "Was kann die Python-Konsole im Browser? input(), time.sleep(), Dateien, sqlite3, numpy und micropip mit Beispielen zum Ausführen – und was nicht geht.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/moeglichkeiten.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "headline": "Was geht in der Python-Konsole im Browser?"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Konsole",
+          "item": "https://thecraftedtech.github.io/pyfad/konsole/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Was geht in der Konsole?",
+          "item": "https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-seite="moeglichkeiten">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <div>
+      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
+      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
+    </div>
+    <p id="treffer-status" class="treffer-status" role="status"></p>
+    <ul id="treffer" class="treffer" hidden></ul>
+    <ol id="pfad" class="pfad">
+      <li class="station">
+        <a class="station-link" href="../../python/variablen-datentypen/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Variablen &amp; Datentypen</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../../python/operatoren/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Operatoren</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../../python/schleifen/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Schleifen</span></a>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/" aria-current="page">Was geht in der Konsole?</a>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <h1>Was geht in der Konsole?</h1>
+        <p class="vorspann">Hier läuft echtes Python, übersetzt für den Browser. Dein Code wird auf deinem Gerät ausgeführt. Jedes Beispiel kannst du direkt starten.</p>
+        <div class="aktionen"><a class="knopf knopf-start gross" href="../../konsole/">Zur freien Konsole</a></div>
+      </header>
+      <img class="bild" src="../../assets/screenshots/konsole.png" width="1920" height="1200" loading="lazy" alt="Die freie Python-Konsole von Pyfad: Ein Programm fragt nach dem Namen und wartet auf die Eingabe">
+      <section class="eintrag" id="eingabe" aria-labelledby="titel-eingabe">
+        <h2 id="titel-eingabe"><a href="#eingabe">Eingaben mit input()</a></h2>
+        <p>Das Programm hält bei <code>input()</code> an und wartet, bis du in der Konsole geantwortet hast. <code>Strg</code> + <code>D</code> beendet die Eingabe.</p>
+        <div class="beispiel" data-eintrag="eingabe">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>summe <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+<span class="t-schluessel">while</span> <span class="t-schluessel">True</span>:
+    zahl <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Zahl (leer = fertig): &quot;</span>)
+    <span class="t-schluessel">if</span> zahl <span class="t-operator">==</span> <span class="t-text">&quot;&quot;</span>:
+        <span class="t-schluessel">break</span>
+    summe <span class="t-operator">+=</span> <span class="t-eingebaut">int</span>(zahl)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Summe:&quot;</span>, summe)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="warten" aria-labelledby="titel-warten">
+        <h2 id="titel-warten"><a href="#warten">Warten und animieren</a></h2>
+        <p><code>time.sleep()</code> wartet wirklich. Mit <code>\r</code> überschreibst du die aktuelle Zeile, <code>print(&quot;\033[2J&quot;, end=&quot;&quot;)</code> leert die Konsole.</p>
+        <div class="beispiel" data-eintrag="warten">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> time
+
+<span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">21</span>):
+    balken <span class="t-operator">=</span> <span class="t-text">&quot;#&quot;</span> <span class="t-operator">*</span> i <span class="t-operator">+</span> <span class="t-text">&quot;.&quot;</span> <span class="t-operator">*</span> (<span class="t-zahl">20</span> <span class="t-operator">-</span> i)
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;\r[</span><span class="t-feld">{balken}</span><span class="t-text">] </span><span class="t-feld">{i * 5}</span><span class="t-text"> %&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+    time.sleep(<span class="t-zahl">0.15</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;\nFertig!&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="standardbibliothek" aria-labelledby="titel-standardbibliothek">
+        <h2 id="titel-standardbibliothek"><a href="#standardbibliothek">Die Standardbibliothek</a></h2>
+        <p>Module wie <code>random</code>, <code>math</code>, <code>datetime</code>, <code>json</code>, <code>re</code>, <code>collections</code>, <code>itertools</code>, <code>statistics</code> oder <code>dataclasses</code> sind dabei.</p>
+        <div class="beispiel" data-eintrag="standardbibliothek">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> datetime
+<span class="t-schluessel">import</span> random
+<span class="t-schluessel">from</span> collections <span class="t-schluessel">import</span> Counter
+
+wuerfe <span class="t-operator">=</span> [random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">6</span>) <span class="t-schluessel">for</span> _ <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">60</span>)]
+<span class="t-schluessel">for</span> zahl, anzahl <span class="t-schluessel">in</span> <span class="t-eingebaut">sorted</span>(Counter(wuerfe).items()):
+    <span class="t-eingebaut">print</span>(zahl, <span class="t-text">&quot;#&quot;</span> <span class="t-operator">*</span> anzahl)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Heute:&quot;</span>, datetime.date.today().strftime(<span class="t-text">&quot;%d.%m.%Y&quot;</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="dateien" aria-labelledby="titel-dateien">
+        <h2 id="titel-dateien"><a href="#dateien">Dateien lesen und schreiben</a></h2>
+        <p>Dein Programm hat ein eigenes Dateisystem im Browser. Die Dateien darin verschwinden, wenn du ein Programm stoppst oder die Seite verlässt. Auf Dateien deines Rechners hat es keinen Zugriff.</p>
+        <div class="beispiel" data-eintrag="dateien">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">from</span> pathlib <span class="t-schluessel">import</span> Path
+
+notizen <span class="t-operator">=</span> Path(<span class="t-text">&quot;notizen.txt&quot;</span>)
+notizen.write_text(<span class="t-text">&quot;Milch\nBrot\n&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)
+
+<span class="t-schluessel">with</span> notizen.open(encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    <span class="t-schluessel">for</span> nummer, zeile <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(datei, start<span class="t-operator">=</span><span class="t-zahl">1</span>):
+        <span class="t-eingebaut">print</span>(nummer, zeile.strip())</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="datenbank" aria-labelledby="titel-datenbank">
+        <h2 id="titel-datenbank"><a href="#datenbank">Datenbanken mit sqlite3</a></h2>
+        <p>Mit <code>sqlite3</code> übst du SQL, ohne etwas zu installieren.</p>
+        <div class="beispiel" data-eintrag="datenbank">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> sqlite3
+
+db <span class="t-operator">=</span> sqlite3.connect(<span class="t-text">&quot;:memory:&quot;</span>)
+db.execute(<span class="t-text">&quot;CREATE TABLE tiere (name TEXT, beine INTEGER)&quot;</span>)
+db.executemany(<span class="t-text">&quot;INSERT INTO tiere VALUES (?, ?)&quot;</span>, [(<span class="t-text">&quot;Amsel&quot;</span>, <span class="t-zahl">2</span>), (<span class="t-text">&quot;Fuchs&quot;</span>, <span class="t-zahl">4</span>), (<span class="t-text">&quot;Spinne&quot;</span>, <span class="t-zahl">8</span>)])
+
+<span class="t-schluessel">for</span> name, beine <span class="t-schluessel">in</span> db.execute(<span class="t-text">&quot;SELECT * FROM tiere WHERE beine &gt; 2&quot;</span>):
+    <span class="t-eingebaut">print</span>(name, beine)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="asynchron" aria-labelledby="titel-asynchron">
+        <h2 id="titel-asynchron"><a href="#asynchron">Asynchroner Code</a></h2>
+        <p><code>asyncio</code> funktioniert, und <code>await</code> darf auch direkt im Programm stehen.</p>
+        <div class="beispiel" data-eintrag="asynchron">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> asyncio
+
+<span class="t-schluessel">async</span> <span class="t-schluessel">def</span> <span class="t-name">aufgabe</span>(name, dauer):
+    <span class="t-schluessel">await</span> asyncio.sleep(dauer)
+    <span class="t-eingebaut">print</span>(name, <span class="t-text">&quot;ist fertig&quot;</span>)
+
+<span class="t-schluessel">await</span> asyncio.gather(aufgabe(<span class="t-text">&quot;langsam&quot;</span>, <span class="t-zahl">1.0</span>), aufgabe(<span class="t-text">&quot;schnell&quot;</span>, <span class="t-zahl">0.3</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="pakete" aria-labelledby="titel-pakete">
+        <h2 id="titel-pakete"><a href="#pakete">Wissenschaftliche Pakete</a></h2>
+        <p>Viele Pakete wie <code>numpy</code>, <code>pandas</code> oder <code>sympy</code> werden beim <code>import</code> automatisch nachgeladen. Beim ersten Mal dauert das etwas länger.</p>
+        <div class="beispiel" data-eintrag="pakete">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> numpy <span class="t-schluessel">as</span> np
+
+werte <span class="t-operator">=</span> np.arange(<span class="t-zahl">1</span>, <span class="t-zahl">13</span>).reshape(<span class="t-zahl">3</span>, <span class="t-zahl">4</span>)
+<span class="t-eingebaut">print</span>(werte)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Spaltensummen:&quot;</span>, werte.sum(axis<span class="t-operator">=</span><span class="t-zahl">0</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="micropip" aria-labelledby="titel-micropip">
+        <h2 id="titel-micropip"><a href="#micropip">Weitere Pakete mit micropip</a></h2>
+        <p>Pakete, die nur aus Python bestehen, installierst du mit <code>micropip</code> von PyPI. Sie bleiben, bis du ein Programm stoppst oder die Seite verlässt.</p>
+        <div class="beispiel" data-eintrag="micropip">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> micropip
+
+<span class="t-schluessel">await</span> micropip.install(<span class="t-text">&quot;snowballstemmer&quot;</span>)
+
+<span class="t-schluessel">import</span> snowballstemmer
+
+stemmer <span class="t-operator">=</span> snowballstemmer.stemmer(<span class="t-text">&quot;german&quot;</span>)
+<span class="t-eingebaut">print</span>(stemmer.stemWords([<span class="t-text">&quot;Häuser&quot;</span>, <span class="t-text">&quot;laufen&quot;</span>, <span class="t-text">&quot;schönsten&quot;</span>]))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="internet" aria-labelledby="titel-internet">
+        <h2 id="titel-internet"><a href="#internet">Daten aus dem Internet</a></h2>
+        <p><code>requests</code> funktioniert bei Servern, die Zugriffe aus dem Browser erlauben (CORS). Viele Webseiten tun das nicht.</p>
+        <div class="beispiel" data-eintrag="internet">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> requests
+
+antwort <span class="t-operator">=</span> requests.get(<span class="t-text">&quot;https://cdn.jsdelivr.net/npm/pyodide@314.0.8/package.json&quot;</span>, timeout<span class="t-operator">=</span><span class="t-zahl">10</span>)
+<span class="t-eingebaut">print</span>(antwort.status_code)
+<span class="t-eingebaut">print</span>(antwort.json()[<span class="t-text">&quot;description&quot;</span>])</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="dateien-laden">
+        <h2><a href="#dateien-laden">Programme importieren und herunterladen</a></h2>
+        <p>In der <a href="../../konsole/">freien Konsole</a> holst du mit <strong>Importieren</strong> eine <code>.py</code>-Datei von deinem Rechner. <strong>Herunterladen</strong> oder <code>Strg</code> + <code>S</code> speichert dein Programm unter dem Namen im Feld <strong>Datei</strong>. Importiert wird immer eine einzelne Datei.</p>
+      </section>
+      <section class="eintrag" id="geht-nicht">
+        <h2><a href="#geht-nicht">Das geht im Browser nicht</a></h2>
+        <ul class="liste-nicht">
+          <li><strong>Fenster und Grafik</strong><code>tkinter</code>, <code>turtle</code> und <code>pygame</code> brauchen ein eigenes Fenster.</li>
+          <li><strong>Diagramme anzeigen</strong><code>matplotlib</code> lässt sich importieren, <code>plt.show()</code> zeigt aber nichts an.</li>
+          <li><strong>Threads und Prozesse</strong><code>threading</code>, <code>multiprocessing</code>, <code>subprocess</code> und <code>os.system()</code> funktionieren nicht. Nimm für gleichzeitige Abläufe <code>asyncio</code>.</li>
+          <li><strong>Eigene Netzwerkverbindungen</strong><code>socket</code> und <code>urllib.request</code> mit <code>https</code> funktionieren nicht. Nimm <code>requests</code>.</li>
+          <li><strong>Verdeckte Eingaben</strong><code>getpass</code> funktioniert nicht. <code>input()</code> zeigt das Getippte an.</li>
+          <li><strong>Dein Rechner</strong>Das Programm sieht weder deine Dateien noch installierte Programme. Eigenen Code holst du mit »Importieren« in die Konsole.</li>
+        </ul>
+        <p>Außerdem rechnet Python im Browser langsamer als ein installiertes Python.</p>
+      </section>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+</body>
+</html>

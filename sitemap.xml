@@ -4,6 +4,7 @@
     <loc>https://thecraftedtech.github.io/pyfad/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/start.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/screenshots/konsole.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://thecraftedtech.github.io/pyfad/python/variablen-datentypen/</loc>
@@ -24,5 +25,11 @@
     <loc>https://thecraftedtech.github.io/pyfad/konsole/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/konsole.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/moeglichkeiten.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/screenshots/konsole.png</image:loc></image:image>
   </url>
 </urlset>

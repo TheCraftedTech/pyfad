@@ -101,6 +101,11 @@ try {
       titel: 'Python-Konsole im Browser',
       schilder: ['input()', 'time.sleep()', 'print()', 'live ausführen'],
     },
+    moeglichkeiten: {
+      zeile: 'Python im Browser',
+      titel: 'Was geht in der Konsole?',
+      schilder: ['input()', 'time.sleep()', 'Dateien', 'sqlite3', 'numpy', 'micropip', 'requests'],
+    },
     ...Object.fromEntries(
       lektionen.map((l) => [
         l.id,
@@ -144,6 +149,8 @@ try {
   await browser.js(`document.querySelector('.knopf-start').click()`);
   await fertig('frage');
   await browser.senden('Input.insertText', { text: 'Ada' });
+  // Ohne den Footer ist kein Teil angeschnitten.
+  await browser.js(`document.querySelector('.fuss').hidden = true`);
   await foto('konsole');
 
   await browser.schema('dark');

@@ -1,10 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { zerlegerErstellen } from '../js/steuerzeichen.js';
+import { aufteilen, zerlegerErstellen, GRENZEN } from '../js/steuerzeichen.js';
 import { speicherFuer } from '../js/speicher.js';
+import { dateiname, dateiPruefen, MAX_DATEI } from '../js/dateien.js';
 
 const text = (t) => ({ op: 'text', text: t });
 const zeile = { op: 'zeile' };
+
+test('lange Ausgaben werden verlustfrei in Blöcke geteilt', () => {
+  assert.deepEqual(aufteilen(''), []);
+  for (const probe of ['a', 'x'.repeat(10_001), 'z\n'.repeat(1234), `a\n${'b'.repeat(5000)}\n`]) {
+    const teile = aufteilen(probe);
+    assert.equal(teile.map((t) => t.text).join(''), probe);
+    for (const t of teile) {
+      assert.ok(t.text.length <= GRENZEN.blockZeichen && t.zeilen <= GRENZEN.blockZeilen);
+      assert.equal(t.zeilen, t.text.split('\n').length - 1);
+    }
+  }
+});
+
+test('Dateinamen werden brauchbar gemacht', () => {
+  assert.equal(dateiname('spiel'), 'spiel.py');
+  assert.equal(dateiname(' Mein Spiel.PY '), 'Mein Spiel.PY');
+  assert.equal(dateiname('../../etc/passwd'), 'etc-passwd.py');
+  assert.equal(dateiname('a:b?.txt'), 'a-b-.txt');
+  assert.equal(dateiname('   '), 'programm.py');
+  assert.equal(dateiname('x'.repeat(300)).length, 100);
+  assert.ok(dateiname('x'.repeat(300)).endsWith('.py'));
+});
+
+test('importierte Dateien werden geprüft und vereinheitlicht', () => {
+  assert.deepEqual(dateiPruefen('﻿a = 1\r\nprint(a)\r\n'), { code: 'a = 1\nprint(a)' });
+  assert.match(dateiPruefen('MZ\u0000\u0001').fehler, /keine Textdatei/);
+  assert.match(dateiPruefen('x'.repeat(MAX_DATEI + 1)).fehler, /zu groß/);
+});
 
 test('normale Ausgabe bleibt ein Stück', () => {
   assert.deepEqual(zerlegerErstellen()('a\nb\n'), [text('a\nb\n')]);
