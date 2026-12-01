@@ -1,7 +1,8 @@
-// Verbindung zum Python-Worker. Es läuft immer höchstens ein Beispiel.
+// Verbindung zum Python-Worker. Es läuft immer höchstens ein Programm.
 
-/** Kann dieser Browser mitten im Programm auf Eingaben warten? */
+/** Kann dieser Browser mitten im Programm auf Eingaben und Klicks warten? */
 export const LIVE = typeof WebAssembly === 'object' && 'Suspending' in WebAssembly;
+const PRUEFZEIT_MS = 8000;
 
 let worker = null;
 let geladen = false;
@@ -25,7 +26,8 @@ function verwerfen() {
 
 function abschliessen(grund) {
   if (!aktiv) return;
-  const { fertig } = aktiv;
+  const { fertig, uhr } = aktiv;
+  clearTimeout(uhr);
   aktiv = null;
   melden();
   fertig(grund);
@@ -40,10 +42,21 @@ function empfangen({ data }) {
     aktiv.beiAusgabe(data.art, data.text);
   } else if (data.typ === 'start') {
     aktiv.gestartet = true;
-    aktiv.beiStatus('laeuft');
+    aktiv.beiStatus?.('laeuft');
+    if (aktiv.auftrag.probe !== undefined) {
+      // Beim Prüfen darf eine Endlosschleife nicht ewig laufen.
+      aktiv.uhr = setTimeout(() => {
+        verwerfen();
+        abschliessen('zeitlimit');
+      }, PRUEFZEIT_MS);
+    }
   } else if (data.typ === 'frage') {
-    aktiv.beiStatus('frage');
-    aktiv.beiFrage();
+    aktiv.beiStatus?.('frage');
+    aktiv.beiFrage?.();
+  } else if (data.typ === 'fenster') {
+    aktiv.beiFenster?.(JSON.parse(data.text));
+  } else if (data.typ === 'fenster-wartet') {
+    aktiv.beiStatus?.('fenster');
   } else if (data.typ === 'ende') {
     abschliessen(data.ok ? 'ok' : 'fehler');
   }
@@ -87,24 +100,49 @@ export function vorbereiten() {
 }
 
 /**
- * @returns {Promise<'ok'|'fehler'|'gestoppt'|'absturz'|'ladefehler'|'belegt'>}
+ * @returns {Promise<'ok'|'fehler'|'gestoppt'|'zeitlimit'|'absturz'|'ladefehler'|'belegt'>}
  */
-export function ausfuehren({ code, eingabe, beiAusgabe, beiStatus, beiFrage }) {
+export function ausfuehren({ code, eingabe, probe, beiAusgabe, beiStatus, beiFrage, beiFenster }) {
   if (aktiv) return Promise.resolve('belegt');
   return new Promise((fertig) => {
-    const auftrag = { typ: 'lauf', code, eingabe };
-    aktiv = { auftrag, neuerVersuch: true, gestartet: false, beiAusgabe, beiStatus, beiFrage, fertig };
+    const auftrag = { typ: 'lauf', code, eingabe, probe };
+    aktiv = { auftrag, neuerVersuch: true, gestartet: false, beiAusgabe, beiStatus, beiFrage, beiFenster, fertig };
     melden();
-    beiStatus(geladen ? 'laeuft' : 'laedt');
+    beiStatus?.(geladen ? 'laeuft' : 'laedt');
     senden(auftrag);
   });
+}
+
+/** Ein Prüflauf mit festen Eingaben, festem Zufall und festen Klicks. */
+export async function probelauf(code, fall) {
+  let ausgabe = '';
+  let fehler = '';
+  let pausen = 0;
+  const grund = await ausfuehren({
+    code,
+    eingabe: (fall.eingaben ?? []).map((zeile) => `${zeile}\n`).join(''),
+    probe: JSON.stringify({ zufall: fall.zufall ?? [], ereignisse: fall.ereignisse ?? [] }),
+    beiAusgabe: (art, text) => {
+      if (ausgabe.length > 50_000) return;
+      if (art === 'stdout' || art === 'fenster') ausgabe += text;
+      else if (art === 'stderr') fehler += text;
+      else if (art === 'pause') pausen += Number(text);
+    },
+  });
+  // Fehler in einem Fenster-Befehl beenden das Programm nicht, zählen aber trotzdem.
+  return { grund: grund === 'ok' && /Traceback/.test(fehler) ? 'fehler' : grund, ausgabe, fehler, pausen };
 }
 
 /** Antwort auf input(). `null` beendet die Eingabe (Strg+D). */
 export function antworten(text) {
   if (!aktiv) return;
-  aktiv.beiStatus('laeuft');
+  aktiv.beiStatus?.('laeuft');
   worker?.postMessage({ typ: 'antwort', text });
+}
+
+/** Ein Klick oder Tastendruck in einem Fenster. */
+export function fensterEreignis(ereignis) {
+  if (aktiv) worker?.postMessage({ typ: 'ereignis', text: JSON.stringify(ereignis) });
 }
 
 export function stoppen() {

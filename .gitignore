@@ -1,0 +1,3 @@
+# Zwischenspeicher von Python
+__pycache__/
+*.pyc

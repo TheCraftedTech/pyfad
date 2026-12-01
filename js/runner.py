@@ -4,11 +4,14 @@ import ast
 import contextlib
 import inspect
 import io
+import json
 import linecache
 import os
+import random
 import sys
 import time
 import traceback
+import types
 
 DATEI = "<beispiel>"
 # Mehr zeigt die Konsole ohnehin nicht an; von riesigen Ausgaben zählt das Ende.
@@ -73,7 +76,7 @@ class Eingabe(io.TextIOBase):
     """Ersetzt sys.stdin, sodass input() und sys.stdin auf die Seite zugreifen.
 
     Mit `lesen` wird live gefragt: Das Programm wartet, bis eine Zeile getippt ist.
-    Ohne `lesen` (ältere Browser) kommen die Zeilen aus den vorab ausgefüllten Eingaben.
+    Ohne `lesen` (ältere Browser, Prüfungen) kommen die Zeilen aus vorab festgelegten Eingaben.
     """
 
     def __init__(self, vorgaben, senden, lesen):
@@ -115,6 +118,53 @@ class Eingabe(io.TextIOBase):
         return zeile
 
 
+class Probebruecke:
+    """Spielt beim Prüfen festgelegte Klicks in ein Fenster ein, mit einer gedachten Uhr."""
+
+    probe = True
+
+    def __init__(self, ereignisse, senden):
+        self.ereignisse = list(ereignisse)
+        self.senden = senden
+        self.zeit = 0.0
+        self.runden = 0
+
+    def zeigen(self, baum):
+        texte = []
+
+        def sammeln(knoten):
+            opt = knoten.get("opt", {})
+            if "text" in opt:
+                texte.append(str(opt["text"]))
+            if knoten.get("typ") == "Entry" and knoten.get("wert"):
+                texte.append(str(knoten["wert"]))
+            for figur in knoten.get("figuren", []):
+                if "text" in figur["opt"]:
+                    texte.append(str(figur["opt"]["text"]))
+            for kind in knoten.get("kinder", []):
+                sammeln(kind)
+
+        daten = json.loads(baum)
+        if daten:
+            texte.append(daten["titel"])
+            sammeln(daten)
+            if daten.get("dialog"):
+                texte += [daten["dialog"]["titel"], daten["dialog"]["text"]]
+            self.senden("fenster", " | ".join(texte) + "\n")
+
+    def warten(self, dauer):
+        if self.ereignisse:
+            return json.dumps(self.ereignisse.pop(0))
+        self.runden += 1
+        if dauer >= 0 and self.runden < 200:
+            self.zeit += dauer
+            return None
+        return json.dumps({"art": "schliessen"})
+
+    def jetzt(self):
+        return self.zeit
+
+
 def _abwarten(wert):
     """Hält Python an, bis ein JavaScript-Promise erfüllt ist (WebAssembly JSPI)."""
     if inspect.isawaitable(wert):
@@ -124,23 +174,68 @@ def _abwarten(wert):
     return wert
 
 
-async def ausfuehren(code, eingabe, senden, lesen=None):
-    """Gibt True zurück, wenn der Code ohne Fehler durchgelaufen ist."""
+@contextlib.contextmanager
+def _pruefbedingungen(probe, senden):
+    """Macht Zufall vorhersagbar und überspringt Wartezeiten, damit Lösungen prüfbar sind."""
+    if probe is None:
+        yield
+        return
+    folge = list(probe.get("zufall", []))
+    original = random.randint, time.sleep
+
+    def randint(a, b):
+        if not folge:
+            return a
+        return folge.pop(0) if len(folge) > 1 else folge[0]
+
+    def sleep(sekunden):
+        senden("pause", str(float(sekunden)))
+
+    random.randint, time.sleep = randint, sleep
+    random.seed(1)
+    try:
+        yield
+    finally:
+        random.randint, time.sleep = original
+        random.seed()
+
+
+def _tkinter_vergessen():
+    """Jeder Lauf beginnt mit einem frischen Nachbau, ohne Fenster vom letzten Mal."""
+    for name in [n for n in sys.modules if n == "tkinter" or n.startswith("tkinter.")]:
+        if getattr(sys.modules.get("tkinter"), "PYFAD", False):
+            del sys.modules[name]
+
+
+async def ausfuehren(code, eingabe, senden, lesen=None, probe=None, bruecke=None):
+    """Gibt True zurück, wenn der Code ohne Fehler durchgelaufen ist.
+
+    `probe` ist beim Prüfen einer Lösung ein JSON-Text mit »zufall« und »ereignisse«.
+    """
     bremse = Bremse()
     ausgabe = Ausgabe("stdout", senden, bremse)
     fehlerausgabe = Ausgabe("stderr", senden, bremse)
+    probe = None if probe is None else json.loads(probe)
+    if probe is not None:
+        bruecke = Probebruecke(probe.get("ereignisse", []), senden)
 
     # Damit Fehlermeldungen die betroffene Zeile zeigen.
     linecache.cache[DATEI] = (len(code), None, code.splitlines(True), DATEI)
 
+    _tkinter_vergessen()
+    sys.modules["_pyfad_fenster"] = types.SimpleNamespace(bruecke=bruecke)
     original_stdin = sys.stdin
     sys.stdin = Eingabe(eingabe, senden, lesen)
     try:
         with contextlib.redirect_stdout(ausgabe), contextlib.redirect_stderr(fehlerausgabe):
-            programm = compile(code, DATEI, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
-            ergebnis = eval(programm, {"__name__": "__main__"})
-            if inspect.iscoroutine(ergebnis):
-                await ergebnis
+            with _pruefbedingungen(probe, senden):
+                programm = compile(code, DATEI, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+                ergebnis = eval(programm, {"__name__": "__main__"})
+                if inspect.iscoroutine(ergebnis):
+                    await ergebnis
+                tkinter = sys.modules.get("tkinter")
+                if getattr(tkinter, "PYFAD", False):
+                    tkinter._nach_dem_programm()
         return True
     except SystemExit as ende:
         if ende.code is None or isinstance(ende.code, int):
@@ -154,3 +249,4 @@ async def ausfuehren(code, eingabe, senden, lesen=None):
         return False
     finally:
         sys.stdin = original_stdin
+        sys.modules.pop("_pyfad_fenster", None)

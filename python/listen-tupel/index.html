@@ -1,0 +1,508 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Listen: sort, pop, Comprehension, Tupel – Pyfad</title>
+  <meta name="description" content="Listen in Python meistern: insert, pop, sort, sorted, Slicing, min, max, sum, List Comprehension, verschachtelte Listen und Tupel. Mit Aufgaben.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/listen-tupel/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Listen: sort, pop, Comprehension, Tupel – Pyfad">
+  <meta property="og:description" content="Listen in Python meistern: insert, pop, sort, sorted, Slicing, min, max, sum, List Comprehension, verschachtelte Listen und Tupel. Mit Aufgaben.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/listen-tupel/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-tupel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Listen: sort, pop, Comprehension, Tupel – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Listen: sort, pop, Comprehension, Tupel – Pyfad">
+  <meta name="twitter:description" content="Listen in Python meistern: insert, pop, sort, sorted, Slicing, min, max, sum, List Comprehension, verschachtelte Listen und Tupel. Mit Aufgaben.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-tupel.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/",
+      "name": "Python Listen: sort, pop, Comprehension, Tupel – Pyfad",
+      "description": "Listen in Python meistern: insert, pop, sort, sorted, Slicing, min, max, sum, List Comprehension, verschachtelte Listen und Tupel. Mit Aufgaben.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/listen-tupel.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 5,
+      "teaches": [
+        "insert(), pop(), index(), count()",
+        "Sortieren: sort() und sorted()",
+        "min(), max() und sum()",
+        "Listen ausschneiden und kopieren",
+        "List Comprehension",
+        "Listen in Listen",
+        "Tupel und Entpacken"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "insert(), pop(), index(), count()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#methoden",
+          "description": "Neben append() gibt es weitere Werkzeuge, um Listen zu verändern und zu durchsuchen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Sortieren: sort() und sorted()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#sortieren",
+          "description": "sort() sortiert die Liste selbst. sorted() lässt sie in Ruhe und liefert eine sortierte Kopie. Mit reverse=True wird absteigend sortiert, mit key bestimmst du, wonach."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "min(), max() und sum()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#min-max-sum",
+          "description": "Für Listen mit Zahlen liefern diese Funktionen den kleinsten Wert, den größten und die Summe. Zusammen mit len() berechnest du den Durchschnitt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Listen ausschneiden und kopieren",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#listen-slicing",
+          "description": "Slicing funktioniert bei Listen wie bei Texten. Wichtig: b = a macht keine Kopie, beide Namen zeigen auf dieselbe Liste. Eine Kopie erhältst du mit a.copy() oder a[:]."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "List Comprehension",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#comprehension",
+          "description": "Eine List Comprehension baut eine neue Liste in einer Zeile: erst der Ausdruck, dann for, optional ein if zum Filtern."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Listen in Listen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#verschachtelte-listen",
+          "description": "Listen können selbst Listen enthalten, etwa für ein Spielfeld. Der erste Index wählt die Zeile, der zweite die Spalte."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Tupel und Entpacken",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/#tupel",
+          "description": "Ein Tupel ist wie eine Liste, aber unveränderlich. Es steht in runden Klammern. Beim Entpacken verteilst du die Werte auf mehrere Variablen."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Listen meistern & Tupel",
+          "item": "https://thecraftedtech.github.io/pyfad/python/listen-tupel/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="listen-tupel">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/" aria-current="page"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+          <ul class="halte">
+            <li><a href="#methoden" data-ziel="methoden">insert(), pop(), index(), count()</a></li>
+            <li><a href="#sortieren" data-ziel="sortieren">Sortieren: sort() und sorted()</a></li>
+            <li><a href="#min-max-sum" data-ziel="min-max-sum">min(), max() und sum()</a></li>
+            <li><a href="#listen-slicing" data-ziel="listen-slicing">Listen ausschneiden und kopieren</a></li>
+            <li class="frage"><a href="#frage-kopie" data-ziel="frage-kopie" data-ziel-schluessel="listen-tupel/frage-kopie">Frage 1: Kopie oder nicht?</a></li>
+            <li><a href="#comprehension" data-ziel="comprehension">List Comprehension</a></li>
+            <li><a href="#verschachtelte-listen" data-ziel="verschachtelte-listen">Listen in Listen</a></li>
+            <li><a href="#tupel" data-ziel="tupel">Tupel und Entpacken</a></li>
+            <li class="aufgabe"><a href="#aufgabe-noten" data-ziel="aufgabe-noten" data-ziel-schluessel="listen-tupel/aufgabe-noten">Aufgabe 12: Noten auswerten</a></li>
+            <li class="aufgabe"><a href="#aufgabe-gerade" data-ziel="aufgabe-gerade" data-ziel-schluessel="listen-tupel/aufgabe-gerade">Aufgabe 13: Gerade Zahlen filtern</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 5 von 13</p>
+        <h1>Listen meistern &amp; Tupel</h1>
+        <p class="vorspann">Sortieren, ausschneiden, auswerten, Listen in einer Zeile bauen und feste Gruppen mit Tupeln.</p>
+        <p class="umfang">7 Themen · 2 Aufgaben · 1 Frage <span class="fortschritt nur-mit-js"><progress data-balken="listen-tupel" max="3" value="0" aria-label="Fortschritt in Lektion 5"></progress><span data-stand="listen-tupel"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="methoden" aria-labelledby="titel-methoden">
+        <h2 id="titel-methoden" tabindex="-1"><a href="#methoden">insert(), pop(), index(), count()</a></h2>
+        <p>Neben <code>append()</code> gibt es weitere Werkzeuge, um Listen zu verändern und zu durchsuchen.</p>
+        <div class="tabelle"><table>
+          <thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th></tr></thead>
+          <tbody>
+            <tr><td><code>liste.insert(i, x)</code></td><td>x an Position i einfügen</td></tr>
+            <tr><td><code>liste.pop()</code></td><td>letztes Element entfernen und zurückgeben</td></tr>
+            <tr><td><code>liste.pop(i)</code></td><td>Element an Position i entfernen</td></tr>
+            <tr><td><code>del liste[i]</code></td><td>Element löschen</td></tr>
+            <tr><td><code>liste.index(x)</code></td><td>Position von x</td></tr>
+            <tr><td><code>liste.count(x)</code></td><td>wie oft x vorkommt</td></tr>
+            <tr><td><code>liste.extend(andere)</code></td><td>andere Liste anhängen</td></tr>
+            <tr><td><code>liste.clear()</code></td><td>alles löschen</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>liste.insert(<span class="t-zahl">0</span>, wert)
+letzter <span class="t-operator">=</span> liste.pop()
+position <span class="t-operator">=</span> liste.index(wert)</code></pre>
+        <div class="beispiel" data-eintrag="methoden">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>reihe <span class="t-operator">=</span> [<span class="t-text">&quot;Ben&quot;</span>, <span class="t-text">&quot;Cem&quot;</span>, <span class="t-text">&quot;Dia&quot;</span>]
+reihe.insert(<span class="t-zahl">0</span>, <span class="t-text">&quot;Ada&quot;</span>)
+<span class="t-eingebaut">print</span>(reihe)
+
+dran <span class="t-operator">=</span> reihe.pop(<span class="t-zahl">0</span>)
+<span class="t-eingebaut">print</span>(dran, <span class="t-text">&quot;ist dran. Es warten:&quot;</span>, reihe)
+
+<span class="t-eingebaut">print</span>(reihe.index(<span class="t-text">&quot;Dia&quot;</span>), reihe.count(<span class="t-text">&quot;Ben&quot;</span>))
+reihe.extend([<span class="t-text">&quot;Eva&quot;</span>, <span class="t-text">&quot;Finn&quot;</span>])
+<span class="t-eingebaut">print</span>(reihe)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>remove()</code> und <code>index()</code> geben einen <code>ValueError</code>, wenn der Wert nicht vorkommt. Prüfe vorher mit <code>in</code>.</p>
+      </section>
+      <section class="eintrag" id="sortieren" aria-labelledby="titel-sortieren">
+        <h2 id="titel-sortieren" tabindex="-1"><a href="#sortieren">Sortieren: sort() und sorted()</a></h2>
+        <p><code>sort()</code> sortiert die Liste selbst. <code>sorted()</code> lässt sie in Ruhe und liefert eine sortierte Kopie. Mit <code>reverse=True</code> wird absteigend sortiert, mit <code>key</code> bestimmst du, wonach.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>liste.sort()
+neu <span class="t-operator">=</span> <span class="t-eingebaut">sorted</span>(liste, reverse<span class="t-operator">=</span><span class="t-schluessel">True</span>)
+<span class="t-eingebaut">sorted</span>(liste, key<span class="t-operator">=</span><span class="t-eingebaut">len</span>)</code></pre>
+        <div class="beispiel" data-eintrag="sortieren">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>zahlen <span class="t-operator">=</span> [<span class="t-zahl">5</span>, <span class="t-zahl">2</span>, <span class="t-zahl">9</span>, <span class="t-zahl">1</span>]
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(zahlen))
+<span class="t-eingebaut">print</span>(zahlen)
+
+zahlen.sort(reverse<span class="t-operator">=</span><span class="t-schluessel">True</span>)
+<span class="t-eingebaut">print</span>(zahlen)
+
+namen <span class="t-operator">=</span> [<span class="t-text">&quot;Maximilian&quot;</span>, <span class="t-text">&quot;Bo&quot;</span>, <span class="t-text">&quot;Clara&quot;</span>]
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(namen))
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(namen, key<span class="t-operator">=</span><span class="t-eingebaut">len</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>x = liste.sort()</code> speichert <code>None</code>. Nimm <code>x = sorted(liste)</code>.</p>
+      </section>
+      <section class="eintrag" id="min-max-sum" aria-labelledby="titel-min-max-sum">
+        <h2 id="titel-min-max-sum" tabindex="-1"><a href="#min-max-sum">min(), max() und sum()</a></h2>
+        <p>Für Listen mit Zahlen liefern diese Funktionen den kleinsten Wert, den größten und die Summe. Zusammen mit <code>len()</code> berechnest du den Durchschnitt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">min</span>(liste)
+<span class="t-eingebaut">max</span>(liste)
+<span class="t-eingebaut">sum</span>(liste) <span class="t-operator">/</span> <span class="t-eingebaut">len</span>(liste)</code></pre>
+        <div class="beispiel" data-eintrag="min-max-sum">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>temperaturen <span class="t-operator">=</span> [<span class="t-zahl">14.5</span>, <span class="t-zahl">17.0</span>, <span class="t-zahl">12.2</span>, <span class="t-zahl">19.8</span>]
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Min:&quot;</span>, <span class="t-eingebaut">min</span>(temperaturen))
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Max:&quot;</span>, <span class="t-eingebaut">max</span>(temperaturen))
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;Schnitt: </span><span class="t-feld">{sum(temperaturen) / len(temperaturen):.1f}</span><span class="t-text">&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Bei einer leeren Liste teilt <code>sum(l) / len(l)</code> durch null. Prüfe vorher <code>if liste:</code>.</p>
+      </section>
+      <section class="eintrag" id="listen-slicing" aria-labelledby="titel-listen-slicing">
+        <h2 id="titel-listen-slicing" tabindex="-1"><a href="#listen-slicing">Listen ausschneiden und kopieren</a></h2>
+        <p>Slicing funktioniert bei Listen wie bei Texten. Wichtig: <code>b = a</code> macht keine Kopie, beide Namen zeigen auf dieselbe Liste. Eine Kopie erhältst du mit <code>a.copy()</code> oder <code>a[:]</code>.</p>
+        <p class="merke"><strong>Merke:</strong> Ändert sich eine Liste „von selbst“, zeigen meist zwei Namen auf dasselbe Objekt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>teil <span class="t-operator">=</span> liste[<span class="t-zahl">1</span>:<span class="t-zahl">4</span>]
+kopie <span class="t-operator">=</span> liste.copy()</code></pre>
+        <div class="beispiel" data-eintrag="listen-slicing">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>a <span class="t-operator">=</span> [<span class="t-zahl">1</span>, <span class="t-zahl">2</span>, <span class="t-zahl">3</span>, <span class="t-zahl">4</span>, <span class="t-zahl">5</span>]
+<span class="t-eingebaut">print</span>(a[<span class="t-zahl">1</span>:<span class="t-zahl">3</span>], a[:<span class="t-zahl">2</span>], a[<span class="t-operator">-</span><span class="t-zahl">2</span>:])
+
+b <span class="t-operator">=</span> a
+c <span class="t-operator">=</span> a.copy()
+a.append(<span class="t-zahl">6</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;a:&quot;</span>, a)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;b:&quot;</span>, b)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;c:&quot;</span>, c)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-kopie" aria-labelledby="titel-frage-kopie">
+        <h2 id="titel-frage-kopie" tabindex="-1"><a href="#frage-kopie">Frage 1: Kopie oder nicht?</a></h2>
+        <div class="quiz" data-eintrag="frage-kopie">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>x <span class="t-operator">=</span> [<span class="t-zahl">1</span>, <span class="t-zahl">2</span>]
+y <span class="t-operator">=</span> x
+y.append(<span class="t-zahl">3</span>)
+<span class="t-eingebaut">print</span>(x)</code></pre>
+          <ul class="punkte"><li><code>[1, 2]</code></li><li><code>[1, 2, 3]</code></li><li><code>[3]</code></li><li>Eine Fehlermeldung</li></ul>
+        </div>
+      </section>
+      <section class="eintrag" id="comprehension" aria-labelledby="titel-comprehension">
+        <h2 id="titel-comprehension" tabindex="-1"><a href="#comprehension">List Comprehension</a></h2>
+        <p>Eine List Comprehension baut eine neue Liste in einer Zeile: erst der Ausdruck, dann <code>for</code>, optional ein <code>if</code> zum Filtern.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>[ausdruck <span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung]
+[ausdruck <span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung <span class="t-schluessel">if</span> bedingung]</code></pre>
+        <div class="beispiel" data-eintrag="comprehension">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>quadrate <span class="t-operator">=</span> [n <span class="t-operator">*</span> n <span class="t-schluessel">for</span> n <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">1</span>, <span class="t-zahl">8</span>)]
+<span class="t-eingebaut">print</span>(quadrate)
+
+gerade <span class="t-operator">=</span> [n <span class="t-schluessel">for</span> n <span class="t-schluessel">in</span> quadrate <span class="t-schluessel">if</span> n <span class="t-operator">%</span> <span class="t-zahl">2</span> <span class="t-operator">==</span> <span class="t-zahl">0</span>]
+<span class="t-eingebaut">print</span>(gerade)
+
+namen <span class="t-operator">=</span> [<span class="t-text">&quot;ada&quot;</span>, <span class="t-text">&quot;alan&quot;</span>]
+<span class="t-eingebaut">print</span>([name.title() <span class="t-schluessel">for</span> name <span class="t-schluessel">in</span> namen])</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>[n <span class="t-operator">*</span> n <span class="t-schluessel">for</span> n <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">1</span>, <span class="t-zahl">8</span>)]</code></dt><dd>Für jedes n von 1 bis 7 kommt n·n in die neue Liste.</dd></div>
+            <div><dt><code><span class="t-schluessel">if</span> n <span class="t-operator">%</span> <span class="t-zahl">2</span> <span class="t-operator">==</span> <span class="t-zahl">0</span></code></dt><dd>Nur Elemente mit Rest 0 beim Teilen durch 2 werden übernommen.</dd></div>
+          </dl>
+        </details>
+        <p class="probier"><strong>Probier mal:</strong> Schreibe eine Comprehension für alle Zahlen von 1 bis 30, die durch 5 teilbar sind.</p>
+      </section>
+      <section class="eintrag" id="verschachtelte-listen" aria-labelledby="titel-verschachtelte-listen">
+        <h2 id="titel-verschachtelte-listen" tabindex="-1"><a href="#verschachtelte-listen">Listen in Listen</a></h2>
+        <p>Listen können selbst Listen enthalten, etwa für ein Spielfeld. Der erste Index wählt die Zeile, der zweite die Spalte.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>feld <span class="t-operator">=</span> [[<span class="t-zahl">1</span>, <span class="t-zahl">2</span>], [<span class="t-zahl">3</span>, <span class="t-zahl">4</span>]]
+feld[zeile][spalte]</code></pre>
+        <div class="beispiel" data-eintrag="verschachtelte-listen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>feld <span class="t-operator">=</span> [[<span class="t-text">&quot;-&quot;</span>] <span class="t-operator">*</span> <span class="t-zahl">3</span> <span class="t-schluessel">for</span> _ <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>)]
+feld[<span class="t-zahl">1</span>][<span class="t-zahl">1</span>] <span class="t-operator">=</span> <span class="t-text">&quot;X&quot;</span>
+feld[<span class="t-zahl">0</span>][<span class="t-zahl">2</span>] <span class="t-operator">=</span> <span class="t-text">&quot;O&quot;</span>
+
+<span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> feld:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot; &quot;</span>.join(zeile))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>[[&quot;-&quot;] * 3] * 3</code> erzeugt dreimal dieselbe Zeile. Nutze eine Comprehension.</p>
+      </section>
+      <section class="eintrag" id="tupel" aria-labelledby="titel-tupel">
+        <h2 id="titel-tupel" tabindex="-1"><a href="#tupel">Tupel und Entpacken</a></h2>
+        <p>Ein Tupel ist wie eine Liste, aber unveränderlich. Es steht in runden Klammern. Beim Entpacken verteilst du die Werte auf mehrere Variablen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>punkt <span class="t-operator">=</span> (<span class="t-zahl">3</span>, <span class="t-zahl">5</span>)
+x, y <span class="t-operator">=</span> punkt
+a, b <span class="t-operator">=</span> b, a</code></pre>
+        <div class="beispiel" data-eintrag="tupel">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>punkt <span class="t-operator">=</span> (<span class="t-zahl">3</span>, <span class="t-zahl">5</span>)
+x, y <span class="t-operator">=</span> punkt
+<span class="t-eingebaut">print</span>(x, y)
+
+a, b <span class="t-operator">=</span> <span class="t-zahl">1</span>, <span class="t-zahl">2</span>
+a, b <span class="t-operator">=</span> b, a
+<span class="t-eingebaut">print</span>(a, b)
+
+kopf, <span class="t-operator">*</span>rest <span class="t-operator">=</span> [<span class="t-zahl">10</span>, <span class="t-zahl">20</span>, <span class="t-zahl">30</span>, <span class="t-zahl">40</span>]
+<span class="t-eingebaut">print</span>(kopf, rest)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-noten" aria-labelledby="titel-aufgabe-noten">
+        <h2 id="titel-aufgabe-noten" tabindex="-1"><a href="#aufgabe-noten">Aufgabe 12: Noten auswerten</a></h2>
+        <p>Lies Noten ein, bis eine leere Eingabe kommt. Gib dann die beste Note, die schlechteste Note und den Durchschnitt mit zwei Nachkommastellen aus.</p>
+        <ul class="punkte">
+          <li>Noten sind ganze Zahlen von 1 (beste) bis 6.</li>
+          <li>Beispiel für die Ausgabe: <code>Beste: 1</code>, <code>Schlechteste: 4</code>, <code>Schnitt: 2.33</code></li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-noten">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-gerade" aria-labelledby="titel-aufgabe-gerade">
+        <h2 id="titel-aufgabe-gerade" tabindex="-1"><a href="#aufgabe-gerade">Aufgabe 13: Gerade Zahlen filtern</a></h2>
+        <p>Lies eine Zeile mit Zahlen ein, die durch Leerzeichen getrennt sind. Gib eine Liste aus, die nur die geraden Zahlen enthält.</p>
+        <ul class="punkte">
+          <li>Beispiel: Aus <code>3 8 11 4</code> wird <code>[8, 4]</code>.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-gerade">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/texte/"><span>Vorherige Lektion</span><strong>4. Texte bearbeiten</strong></a>
+        <a class="nachbar vor" href="../../python/funktionen/"><span>Nächste Lektion</span><strong>6. Eigene Funktionen</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

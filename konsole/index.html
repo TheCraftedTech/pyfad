@@ -110,8 +110,9 @@
   <header class="balken">
     <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
     <div class="balken-knoepfe">
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
-      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
     </div>
   </header>
 
@@ -120,28 +121,71 @@
   <nav id="leiste" class="leiste" aria-label="Lektionen">
     <div class="leiste-kopf">
       <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
     </div>
-    <div>
-      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
-      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
-    </div>
-    <p id="treffer-status" class="treffer-status" role="status"></p>
-    <ul id="treffer" class="treffer" hidden></ul>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
     <ol id="pfad" class="pfad">
-      <li class="station">
-        <a class="station-link" href="../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
       </li>
     </ol>
     <div class="leiste-fuss">
       <a class="konsole-link" href="../konsole/" aria-current="page"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../spickzettel/">Spickzettel: alle Befehle</a>
       <a class="hilfe-link" href="../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
     </div>
   </nav>
 
@@ -173,5 +217,38 @@ name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<s
       <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
     </footer>
   </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
 </body>
 </html>

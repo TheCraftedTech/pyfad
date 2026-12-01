@@ -1,0 +1,532 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Klassen und Objekte: class, self, init – Pyfad</title>
+  <meta name="description" content="Objektorientierung in Python: class, __init__, self, Attribute, Methoden, __str__, Vererbung, super() und dataclass. Mit Beispielen und Aufgaben.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/klassen/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Klassen und Objekte: class, self, init – Pyfad">
+  <meta property="og:description" content="Objektorientierung in Python: class, __init__, self, Attribute, Methoden, __str__, Vererbung, super() und dataclass. Mit Beispielen und Aufgaben.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/klassen/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/klassen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Klassen und Objekte: class, self, init – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Klassen und Objekte: class, self, init – Pyfad">
+  <meta name="twitter:description" content="Objektorientierung in Python: class, __init__, self, Attribute, Methoden, __str__, Vererbung, super() und dataclass. Mit Beispielen und Aufgaben.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/klassen.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/klassen/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/klassen/",
+      "name": "Python Klassen und Objekte: class, self, init – Pyfad",
+      "description": "Objektorientierung in Python: class, __init__, self, Attribute, Methoden, __str__, Vererbung, super() und dataclass. Mit Beispielen und Aufgaben.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/klassen.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 11,
+      "teaches": [
+        "Klasse und Objekt",
+        "__init__ und self",
+        "Methoden",
+        "__str__: lesbar ausgeben",
+        "Klassenattribute",
+        "Vererbung und super()",
+        "dataclass: weniger Schreibarbeit"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Klasse und Objekt",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#class",
+          "description": "Eine Klasse ist ein Bauplan, ein Objekt ein danach gebautes Exemplar. Mit class legst du die Klasse an, mit dem Klassennamen und Klammern erzeugst du Objekte."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "__init__ und self",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#init",
+          "description": "__init__ läuft automatisch, wenn ein Objekt entsteht, und richtet seine Attribute ein. self steht für genau dieses Objekt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Methoden",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#methoden",
+          "description": "Methoden sind Funktionen innerhalb einer Klasse. Ihr erster Parameter ist self, so greifen sie auf das Objekt zu."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "__str__: lesbar ausgeben",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#str",
+          "description": "Ohne eigene Methode zeigt print(objekt) nur eine technische Adresse. __str__ legt fest, welcher Text erscheint."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Klassenattribute",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#klassenattribute",
+          "description": "Ein Attribut direkt in der Klasse teilen sich alle Objekte. Attribute mit self. gehören zum einzelnen Objekt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Vererbung und super()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#vererbung",
+          "description": "Eine Klasse kann von einer anderen erben: Sie übernimmt deren Attribute und Methoden und kann sie ergänzen oder ersetzen. super() ruft die Elternklasse auf."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "dataclass: weniger Schreibarbeit",
+          "url": "https://thecraftedtech.github.io/pyfad/python/klassen/#dataclass",
+          "description": "@dataclass erzeugt __init__, eine lesbare Ausgabe und den Vergleich automatisch aus den Feldern."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Klassen & Objekte",
+          "item": "https://thecraftedtech.github.io/pyfad/python/klassen/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="klassen">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/" aria-current="page"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+          <ul class="halte">
+            <li><a href="#class" data-ziel="class">Klasse und Objekt</a></li>
+            <li><a href="#init" data-ziel="init">__init__ und self</a></li>
+            <li><a href="#methoden" data-ziel="methoden">Methoden</a></li>
+            <li><a href="#str" data-ziel="str">__str__: lesbar ausgeben</a></li>
+            <li class="frage"><a href="#frage-klasse" data-ziel="frage-klasse" data-ziel-schluessel="klassen/frage-klasse">Frage 1: Zwei Objekte</a></li>
+            <li><a href="#klassenattribute" data-ziel="klassenattribute">Klassenattribute</a></li>
+            <li><a href="#vererbung" data-ziel="vererbung">Vererbung und super()</a></li>
+            <li><a href="#dataclass" data-ziel="dataclass">dataclass: weniger Schreibarbeit</a></li>
+            <li class="aufgabe"><a href="#aufgabe-konto" data-ziel="aufgabe-konto" data-ziel-schluessel="klassen/aufgabe-konto">Aufgabe 22: Bankkonto</a></li>
+          </ul>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 11 von 13</p>
+        <h1>Klassen &amp; Objekte</h1>
+        <p class="vorspann">Eigene Datentypen bauen, die Werte und Funktionen zusammenfassen.</p>
+        <p class="umfang">7 Themen · 1 Aufgabe · 1 Frage <span class="fortschritt nur-mit-js"><progress data-balken="klassen" max="2" value="0" aria-label="Fortschritt in Lektion 11"></progress><span data-stand="klassen"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="class" aria-labelledby="titel-class">
+        <h2 id="titel-class" tabindex="-1"><a href="#class">Klasse und Objekt</a></h2>
+        <p>Eine Klasse ist ein Bauplan, ein Objekt ein danach gebautes Exemplar. Mit <code>class</code> legst du die Klasse an, mit dem Klassennamen und Klammern erzeugst du Objekte.</p>
+        <p class="merke"><strong>Merke:</strong> Klassennamen beginnen üblicherweise mit einem Großbuchstaben.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">pass</span>
+
+objekt <span class="t-operator">=</span> Name()</code></pre>
+        <div class="beispiel" data-eintrag="class">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Hund</span>:
+    <span class="t-schluessel">pass</span>
+
+rex <span class="t-operator">=</span> Hund()
+bella <span class="t-operator">=</span> Hund()
+rex.name <span class="t-operator">=</span> <span class="t-text">&quot;Rex&quot;</span>
+bella.name <span class="t-operator">=</span> <span class="t-text">&quot;Bella&quot;</span>
+
+<span class="t-eingebaut">print</span>(rex.name, bella.name)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">type</span>(rex).__name__, rex <span class="t-schluessel">is</span> bella)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="init" aria-labelledby="titel-init">
+        <h2 id="titel-init" tabindex="-1"><a href="#init">__init__ und self</a></h2>
+        <p><code>__init__</code> läuft automatisch, wenn ein Objekt entsteht, und richtet seine Attribute ein. <code>self</code> steht für genau dieses Objekt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, wert):
+        self.wert <span class="t-operator">=</span> wert</code></pre>
+        <div class="beispiel" data-eintrag="init">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Hund</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, name, alter):
+        self.name <span class="t-operator">=</span> name
+        self.alter <span class="t-operator">=</span> alter
+
+rex <span class="t-operator">=</span> Hund(<span class="t-text">&quot;Rex&quot;</span>, <span class="t-zahl">4</span>)
+bella <span class="t-operator">=</span> Hund(<span class="t-text">&quot;Bella&quot;</span>, <span class="t-zahl">2</span>)
+
+<span class="t-schluessel">for</span> hund <span class="t-schluessel">in</span> [rex, bella]:
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{hund.name}</span><span class="t-text"> ist </span><span class="t-feld">{hund.alter}</span><span class="t-text">&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code><span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, name, alter):</code></dt><dd><code>self</code> bekommt Python automatisch, <code>name</code> und <code>alter</code> übergibst du.</dd></div>
+            <div><dt><code>self.name <span class="t-operator">=</span> name</code></dt><dd>Der Wert wird am Objekt gespeichert.</dd></div>
+            <div><dt><code>Hund(<span class="t-text">&quot;Rex&quot;</span>, <span class="t-zahl">4</span>)</code></dt><dd>Erzeugt das Objekt und ruft <code>__init__</code> auf.</dd></div>
+          </dl>
+        </details>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Vergisst du <code>self</code> in der Parameterliste, kommt ein <code>TypeError</code> über ein Argument zu viel.</p>
+      </section>
+      <section class="eintrag" id="methoden" aria-labelledby="titel-methoden">
+        <h2 id="titel-methoden" tabindex="-1"><a href="#methoden">Methoden</a></h2>
+        <p>Methoden sind Funktionen innerhalb einer Klasse. Ihr erster Parameter ist <code>self</code>, so greifen sie auf das Objekt zu.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">methode</span>(self):
+        <span class="t-schluessel">return</span> self.wert
+
+objekt.methode()</code></pre>
+        <div class="beispiel" data-eintrag="methoden">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Zaehler</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self):
+        self.stand <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">klick</span>(self):
+        self.stand <span class="t-operator">+=</span> <span class="t-zahl">1</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">anzeigen</span>(self):
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Stand:&quot;</span>, self.stand)
+
+z <span class="t-operator">=</span> Zaehler()
+z.klick()
+z.klick()
+z.anzeigen()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="str" aria-labelledby="titel-str">
+        <h2 id="titel-str" tabindex="-1"><a href="#str">__str__: lesbar ausgeben</a></h2>
+        <p>Ohne eigene Methode zeigt <code>print(objekt)</code> nur eine technische Adresse. <code>__str__</code> legt fest, welcher Text erscheint.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">__str__</span>(self):
+    <span class="t-schluessel">return</span> <span class="t-text">f&quot;...&quot;</span></code></pre>
+        <div class="beispiel" data-eintrag="str">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Buch</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, titel, seiten):
+        self.titel <span class="t-operator">=</span> titel
+        self.seiten <span class="t-operator">=</span> seiten
+
+    <span class="t-schluessel">def</span> <span class="t-name">__str__</span>(self):
+        <span class="t-schluessel">return</span> <span class="t-text">f&quot;</span><span class="t-feld">{self.titel}</span><span class="t-text"> (</span><span class="t-feld">{self.seiten}</span><span class="t-text"> Seiten)&quot;</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">__len__</span>(self):
+        <span class="t-schluessel">return</span> self.seiten
+
+b <span class="t-operator">=</span> Buch(<span class="t-text">&quot;Momo&quot;</span>, <span class="t-zahl">304</span>)
+<span class="t-eingebaut">print</span>(b)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">len</span>(b))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-klasse" aria-labelledby="titel-frage-klasse">
+        <h2 id="titel-frage-klasse" tabindex="-1"><a href="#frage-klasse">Frage 1: Zwei Objekte</a></h2>
+        <div class="quiz" data-eintrag="frage-klasse">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">K</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self):
+        self.n <span class="t-operator">=</span> <span class="t-zahl">1</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">plus</span>(self, x<span class="t-operator">=</span><span class="t-zahl">1</span>):
+        self.n <span class="t-operator">+=</span> x
+
+a <span class="t-operator">=</span> K()
+b <span class="t-operator">=</span> K()
+a.plus()
+a.plus(<span class="t-zahl">5</span>)
+<span class="t-eingebaut">print</span>(a.n, b.n)</code></pre>
+        </div>
+      </section>
+      <section class="eintrag" id="klassenattribute" aria-labelledby="titel-klassenattribute">
+        <h2 id="titel-klassenattribute" tabindex="-1"><a href="#klassenattribute">Klassenattribute</a></h2>
+        <p>Ein Attribut direkt in der Klasse teilen sich alle Objekte. Attribute mit <code>self.</code> gehören zum einzelnen Objekt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    gemeinsam <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self):
+        Name.gemeinsam <span class="t-operator">+=</span> <span class="t-zahl">1</span></code></pre>
+        <div class="beispiel" data-eintrag="klassenattribute">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Spieler</span>:
+    anzahl <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, name):
+        self.name <span class="t-operator">=</span> name
+        Spieler.anzahl <span class="t-operator">+=</span> <span class="t-zahl">1</span>
+
+Spieler(<span class="t-text">&quot;Ada&quot;</span>)
+Spieler(<span class="t-text">&quot;Bo&quot;</span>)
+<span class="t-eingebaut">print</span>(Spieler.anzahl)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Eine Liste als Klassenattribut teilen sich alle Objekte. Lege Listen in <code>__init__</code> an.</p>
+      </section>
+      <section class="eintrag" id="vererbung" aria-labelledby="titel-vererbung">
+        <h2 id="titel-vererbung" tabindex="-1"><a href="#vererbung">Vererbung und super()</a></h2>
+        <p>Eine Klasse kann von einer anderen erben: Sie übernimmt deren Attribute und Methoden und kann sie ergänzen oder ersetzen. <code>super()</code> ruft die Elternklasse auf.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Kind</span>(Eltern):
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, a, b):
+        <span class="t-eingebaut">super</span>().__init__(a)
+        self.b <span class="t-operator">=</span> b</code></pre>
+        <div class="beispiel" data-eintrag="vererbung">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">Tier</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, name):
+        self.name <span class="t-operator">=</span> name
+
+    <span class="t-schluessel">def</span> <span class="t-name">laut</span>(self):
+        <span class="t-schluessel">return</span> <span class="t-text">&quot;...&quot;</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">vorstellen</span>(self):
+        <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{self.name}</span><span class="t-text"> macht </span><span class="t-feld">{self.laut()}</span><span class="t-text">&quot;</span>)
+
+<span class="t-schluessel">class</span> <span class="t-name">Katze</span>(Tier):
+    <span class="t-schluessel">def</span> <span class="t-name">laut</span>(self):
+        <span class="t-schluessel">return</span> <span class="t-text">&quot;Miau&quot;</span>
+
+<span class="t-schluessel">class</span> <span class="t-name">Hund</span>(Tier):
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, name, trick):
+        <span class="t-eingebaut">super</span>().__init__(name)
+        self.trick <span class="t-operator">=</span> trick
+
+    <span class="t-schluessel">def</span> <span class="t-name">laut</span>(self):
+        <span class="t-schluessel">return</span> <span class="t-text">&quot;Wuff&quot;</span>
+
+<span class="t-schluessel">for</span> tier <span class="t-schluessel">in</span> [Katze(<span class="t-text">&quot;Mia&quot;</span>), Hund(<span class="t-text">&quot;Rex&quot;</span>, <span class="t-text">&quot;Sitz&quot;</span>)]:
+    tier.vorstellen()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="dataclass" aria-labelledby="titel-dataclass">
+        <h2 id="titel-dataclass" tabindex="-1"><a href="#dataclass">dataclass: weniger Schreibarbeit</a></h2>
+        <p><code>@dataclass</code> erzeugt <code>__init__</code>, eine lesbare Ausgabe und den Vergleich automatisch aus den Feldern.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-dekorator">@dataclass</span>
+<span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    feld: <span class="t-eingebaut">str</span>
+    zahl: <span class="t-eingebaut">int</span> <span class="t-operator">=</span> <span class="t-zahl">0</span></code></pre>
+        <div class="beispiel" data-eintrag="dataclass">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">from</span> dataclasses <span class="t-schluessel">import</span> dataclass
+
+<span class="t-dekorator">@dataclass</span>
+<span class="t-schluessel">class</span> <span class="t-name">Punkt</span>:
+    x: <span class="t-eingebaut">int</span>
+    y: <span class="t-eingebaut">int</span> <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+a <span class="t-operator">=</span> Punkt(<span class="t-zahl">2</span>, <span class="t-zahl">3</span>)
+<span class="t-eingebaut">print</span>(a)
+<span class="t-eingebaut">print</span>(a <span class="t-operator">==</span> Punkt(<span class="t-zahl">2</span>, <span class="t-zahl">3</span>))
+<span class="t-eingebaut">print</span>(Punkt(<span class="t-zahl">5</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-konto" aria-labelledby="titel-aufgabe-konto">
+        <h2 id="titel-aufgabe-konto" tabindex="-1"><a href="#aufgabe-konto">Aufgabe 22: Bankkonto</a></h2>
+        <p>Schreibe eine Klasse <code>Konto</code>.</p>
+        <ul class="punkte">
+          <li><code>Konto(inhaber)</code> startet mit dem Stand 0.</li>
+          <li><code>einzahlen(betrag)</code> erhöht den Stand.</li>
+          <li><code>abheben(betrag)</code> verringert ihn nur, wenn genug Geld da ist, sonst erscheint „Nicht genug Geld“.</li>
+          <li>Lege danach ein Konto an, zahle 100 ein, hebe 30 und dann 200 ab und gib den Stand mit <code>print(konto.stand)</code> aus.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-konto">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/dateien/"><span>Vorherige Lektion</span><strong>10. Dateien lesen &amp; schreiben</strong></a>
+        <a class="nachbar vor" href="../../python/gui-fenster/"><span>Nächste Lektion</span><strong>12. Erste Fenster mit tkinter</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

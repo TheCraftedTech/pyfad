@@ -128,7 +128,10 @@ print(antwort.json()["description"])`,
 ].map((eintrag) => ({ eingabe: '', ...eintrag }));
 
 export const GEHT_NICHT = [
-  { titel: 'Fenster und Grafik', text: '`tkinter`, `turtle` und `pygame` brauchen ein eigenes Fenster.' },
+  {
+    titel: 'Echte Fenster und Grafik',
+    text: '`tkinter` ist hier nur vereinfacht nachgebaut (Fenster, Knöpfe, Eingabefelder, Canvas). `turtle` und `pygame` funktionieren nicht.',
+  },
   {
     titel: 'Diagramme anzeigen',
     text: '`matplotlib` lässt sich importieren, `plt.show()` zeigt aber nichts an.',
@@ -147,3 +150,15 @@ export const GEHT_NICHT = [
     text: 'Das Programm sieht weder deine Dateien noch installierte Programme. Eigenen Code holst du mit »Importieren« in die Konsole.',
   },
 ];
+
+/** Diese Seiten soll auch die Suche finden. */
+export function seitenDokumente() {
+  const seite = (titel, url, ort, stichworte, text, code = '') => ({ art: 'seite', titel, url, ort, stichworte, text, code });
+  return [
+    seite('Freie Konsole', 'konsole/', 'Seite', ['editor', 'ausprobieren', 'programm', 'import', 'download'], 'Eigenen Python-Code schreiben, importieren und herunterladen.'),
+    seite('Spickzettel', 'spickzettel/', 'Seite', ['befehle', 'syntax', 'übersicht', 'cheatsheet'], 'Alle Befehle mit ihrer Schreibweise auf einer Seite.'),
+    ...MOEGLICH.map((e) =>
+      seite(e.titel, `konsole/moeglichkeiten/#${e.id}`, 'Was geht in der Konsole?', [e.id], e.erklaerung.replaceAll('`', ''), e.beispiel),
+    ),
+  ];
+}

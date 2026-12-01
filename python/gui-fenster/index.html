@@ -1,0 +1,547 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python tkinter für Anfänger: Fenster und Button – Pyfad</title>
+  <meta name="description" content="GUI mit Python und tkinter: Fenster erstellen, Label, Button, Entry, config, StringVar und messagebox. Mit Beispielen direkt im Browser und Aufgaben.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/gui-fenster/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python tkinter für Anfänger: Fenster und Button – Pyfad">
+  <meta property="og:description" content="GUI mit Python und tkinter: Fenster erstellen, Label, Button, Entry, config, StringVar und messagebox. Mit Beispielen direkt im Browser und Aufgaben.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/gui-fenster/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/gui-fenster.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python tkinter für Anfänger: Fenster und Button – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python tkinter für Anfänger: Fenster und Button – Pyfad">
+  <meta name="twitter:description" content="GUI mit Python und tkinter: Fenster erstellen, Label, Button, Entry, config, StringVar und messagebox. Mit Beispielen direkt im Browser und Aufgaben.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/gui-fenster.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/",
+      "name": "Python tkinter für Anfänger: Fenster und Button – Pyfad",
+      "description": "GUI mit Python und tkinter: Fenster erstellen, Label, Button, Entry, config, StringVar und messagebox. Mit Beispielen direkt im Browser und Aufgaben.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/gui-fenster.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 12,
+      "teaches": [
+        "Das erste Fenster",
+        "Label: Text anzeigen",
+        "Button: auf Klicks reagieren",
+        "Elemente ändern: config()",
+        "Entry: Eingabefeld",
+        "StringVar und IntVar",
+        "Meldungsfenster: messagebox"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Das erste Fenster",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#fenster",
+          "description": "Eine GUI ist eine grafische Oberfläche. Python bringt dafür tkinter mit. Tk() erzeugt das Fenster, mainloop() hält es offen und wartet auf Klicks."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Label: Text anzeigen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#label",
+          "description": "Ein Label zeigt Text. Der erste Wert sagt, in welchem Fenster es liegt. Sichtbar wird es erst durch pack() oder grid()."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Button: auf Klicks reagieren",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#button",
+          "description": "Ein Button führt beim Klick die Funktion aus, die du bei command angibst. Übergib die Funktion ohne Klammern, sonst läuft sie sofort."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Elemente ändern: config()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#config",
+          "description": "Mit config() änderst du später Eigenschaften, zum Beispiel den Text eines Labels."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Entry: Eingabefeld",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#entry",
+          "description": "Ein Entry nimmt eine Zeile Text auf. get() liest den Inhalt, delete() und insert() ändern ihn."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "StringVar und IntVar",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#stringvar",
+          "description": "Eine tkinter-Variable ist mit Elementen verbunden: Ändert sich ihr Wert, ändert sich die Anzeige automatisch."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Meldungsfenster: messagebox",
+          "url": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/#messagebox",
+          "description": "Das Untermodul messagebox zeigt Hinweise und stellt Ja-Nein-Fragen."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Erste Fenster mit tkinter",
+          "item": "https://thecraftedtech.github.io/pyfad/python/gui-fenster/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="gui-fenster">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/" aria-current="page"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+          <ul class="halte">
+            <li><a href="#fenster" data-ziel="fenster">Das erste Fenster</a></li>
+            <li><a href="#label" data-ziel="label">Label: Text anzeigen</a></li>
+            <li><a href="#button" data-ziel="button">Button: auf Klicks reagieren</a></li>
+            <li><a href="#config" data-ziel="config">Elemente ändern: config()</a></li>
+            <li class="frage"><a href="#frage-command" data-ziel="frage-command" data-ziel-schluessel="gui-fenster/frage-command">Frage 1: command mit Klammern</a></li>
+            <li><a href="#entry" data-ziel="entry">Entry: Eingabefeld</a></li>
+            <li><a href="#stringvar" data-ziel="stringvar">StringVar und IntVar</a></li>
+            <li><a href="#messagebox" data-ziel="messagebox">Meldungsfenster: messagebox</a></li>
+            <li class="aufgabe"><a href="#aufgabe-klickzaehler" data-ziel="aufgabe-klickzaehler" data-ziel-schluessel="gui-fenster/aufgabe-klickzaehler">Aufgabe 23: Klickzähler</a></li>
+            <li class="aufgabe"><a href="#aufgabe-verdoppler" data-ziel="aufgabe-verdoppler" data-ziel-schluessel="gui-fenster/aufgabe-verdoppler">Aufgabe 24: Verdoppler</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 12 von 13</p>
+        <h1>Erste Fenster mit tkinter</h1>
+        <p class="vorspann">Programme mit Oberfläche: Fenster, Texte, Knöpfe, Eingabefelder und Meldungen.</p>
+        <p class="umfang">7 Themen · 2 Aufgaben · 1 Frage <span class="fortschritt nur-mit-js"><progress data-balken="gui-fenster" max="3" value="0" aria-label="Fortschritt in Lektion 12"></progress><span data-stand="gui-fenster"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="fenster" aria-labelledby="titel-fenster">
+        <h2 id="titel-fenster" tabindex="-1"><a href="#fenster">Das erste Fenster</a></h2>
+        <p>Eine GUI ist eine grafische Oberfläche. Python bringt dafür <code>tkinter</code> mit. <code>Tk()</code> erzeugt das Fenster, <code>mainloop()</code> hält es offen und wartet auf Klicks.</p>
+        <p>Auf dieser Seite läuft ein vereinfachter Nachbau von tkinter. Auf deinem Rechner läuft derselbe Code mit dem echten.</p>
+        <p class="merke"><strong>Merke:</strong> <code>mainloop()</code> steht immer am Ende. Erst wenn das Fenster geschlossen wird, geht es darunter weiter.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.title(<span class="t-text">&quot;Titel&quot;</span>)
+fenster.geometry(<span class="t-text">&quot;300x200&quot;</span>)
+fenster.mainloop()</code></pre>
+        <div class="beispiel" data-eintrag="fenster">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.title(<span class="t-text">&quot;Mein erstes Fenster&quot;</span>)
+fenster.geometry(<span class="t-text">&quot;320x140&quot;</span>)
+
+tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Hallo, GUI!&quot;</span>).pack(pady<span class="t-operator">=</span><span class="t-zahl">40</span>)
+
+fenster.mainloop()
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Fenster geschlossen&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>fenster <span class="t-operator">=</span> tk.Tk()</code></dt><dd>Erzeugt das Hauptfenster.</dd></div>
+            <div><dt><code>fenster.geometry(<span class="t-text">&quot;320x140&quot;</span>)</code></dt><dd>Breite × Höhe in Pixeln.</dd></div>
+            <div><dt><code>fenster.mainloop()</code></dt><dd>Die Ereignisschleife: Das Programm wartet auf Klicks.</dd></div>
+          </dl>
+        </details>
+      </section>
+      <section class="eintrag" id="label" aria-labelledby="titel-label">
+        <h2 id="titel-label" tabindex="-1"><a href="#label">Label: Text anzeigen</a></h2>
+        <p>Ein <code>Label</code> zeigt Text. Der erste Wert sagt, in welchem Fenster es liegt. Sichtbar wird es erst durch <code>pack()</code> oder <code>grid()</code>.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>label <span class="t-operator">=</span> tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;...&quot;</span>, font<span class="t-operator">=</span>(<span class="t-text">&quot;Arial&quot;</span>, <span class="t-zahl">16</span>), fg<span class="t-operator">=</span><span class="t-text">&quot;blue&quot;</span>, bg<span class="t-operator">=</span><span class="t-text">&quot;white&quot;</span>)
+label.pack()</code></pre>
+        <div class="beispiel" data-eintrag="label">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+
+tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Überschrift&quot;</span>, font<span class="t-operator">=</span>(<span class="t-text">&quot;Arial&quot;</span>, <span class="t-zahl">20</span>, <span class="t-text">&quot;bold&quot;</span>)).pack(pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;rot auf gelb&quot;</span>, fg<span class="t-operator">=</span><span class="t-text">&quot;red&quot;</span>, bg<span class="t-operator">=</span><span class="t-text">&quot;yellow&quot;</span>).pack()
+tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Zwei\nZeilen&quot;</span>).pack(pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Ohne <code>pack()</code>, <code>grid()</code> oder <code>place()</code> bleibt ein Element unsichtbar.</p>
+      </section>
+      <section class="eintrag" id="button" aria-labelledby="titel-button">
+        <h2 id="titel-button" tabindex="-1"><a href="#button">Button: auf Klicks reagieren</a></h2>
+        <p>Ein <code>Button</code> führt beim Klick die Funktion aus, die du bei <code>command</code> angibst. Übergib die Funktion ohne Klammern, sonst läuft sie sofort.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">beim_klick</span>():
+    ...
+
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Los&quot;</span>, command<span class="t-operator">=</span>beim_klick).pack()</code></pre>
+        <div class="beispiel" data-eintrag="button">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+<span class="t-schluessel">def</span> <span class="t-name">hallo</span>():
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo wurde geklickt&quot;</span>)
+
+<span class="t-schluessel">def</span> <span class="t-name">tschuess</span>():
+    fenster.destroy()
+
+fenster <span class="t-operator">=</span> tk.Tk()
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Hallo&quot;</span>, command<span class="t-operator">=</span>hallo).pack(padx<span class="t-operator">=</span><span class="t-zahl">40</span>, pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Beenden&quot;</span>, command<span class="t-operator">=</span>tschuess).pack(pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+fenster.mainloop()
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Ende&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>command=hallo()</code> ruft die Funktion beim Erstellen auf. Richtig ist <code>command=hallo</code>.</p>
+      </section>
+      <section class="eintrag" id="config" aria-labelledby="titel-config">
+        <h2 id="titel-config" tabindex="-1"><a href="#config">Elemente ändern: config()</a></h2>
+        <p>Mit <code>config()</code> änderst du später Eigenschaften, zum Beispiel den Text eines Labels.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>label.config(text<span class="t-operator">=</span><span class="t-text">&quot;neu&quot;</span>, fg<span class="t-operator">=</span><span class="t-text">&quot;green&quot;</span>)
+button.config(state<span class="t-operator">=</span><span class="t-text">&quot;disabled&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="config">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+stand <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+<span class="t-schluessel">def</span> <span class="t-name">klick</span>():
+    <span class="t-schluessel">global</span> stand
+    stand <span class="t-operator">+=</span> <span class="t-zahl">1</span>
+    anzeige.config(text<span class="t-operator">=</span><span class="t-text">f&quot;</span><span class="t-feld">{stand}</span><span class="t-text"> mal geklickt&quot;</span>)
+    <span class="t-schluessel">if</span> stand <span class="t-operator">==</span> <span class="t-zahl">5</span>:
+        knopf.config(state<span class="t-operator">=</span><span class="t-text">&quot;disabled&quot;</span>, text<span class="t-operator">=</span><span class="t-text">&quot;Genug!&quot;</span>)
+
+fenster <span class="t-operator">=</span> tk.Tk()
+anzeige <span class="t-operator">=</span> tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Noch nichts&quot;</span>, font<span class="t-operator">=</span>(<span class="t-text">&quot;Arial&quot;</span>, <span class="t-zahl">14</span>))
+anzeige.pack(padx<span class="t-operator">=</span><span class="t-zahl">30</span>, pady<span class="t-operator">=</span><span class="t-zahl">10</span>)
+knopf <span class="t-operator">=</span> tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Klick mich&quot;</span>, command<span class="t-operator">=</span>klick)
+knopf.pack(pady<span class="t-operator">=</span><span class="t-zahl">10</span>)
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-command" aria-labelledby="titel-frage-command">
+        <h2 id="titel-frage-command" tabindex="-1"><a href="#frage-command">Frage 1: command mit Klammern</a></h2>
+        <div class="quiz" data-eintrag="frage-command">
+          <p class="quiz-frage">Was passiert bei <code>tk.Button(f, text=&quot;OK&quot;, command=speichern())</code>?</p>
+          <ul class="punkte"><li><code>speichern</code> läuft bei jedem Klick</li><li><code>speichern</code> läuft sofort einmal und beim Klick nicht</li><li>Python meldet immer einen Fehler</li><li>Der Knopf ist unsichtbar</li></ul>
+        </div>
+      </section>
+      <section class="eintrag" id="entry" aria-labelledby="titel-entry">
+        <h2 id="titel-entry" tabindex="-1"><a href="#entry">Entry: Eingabefeld</a></h2>
+        <p>Ein <code>Entry</code> nimmt eine Zeile Text auf. <code>get()</code> liest den Inhalt, <code>delete()</code> und <code>insert()</code> ändern ihn.</p>
+        <p class="merke"><strong>Merke:</strong> <code>get()</code> liefert immer Text. Zum Rechnen mit <code>int()</code> oder <code>float()</code> umwandeln.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>feld <span class="t-operator">=</span> tk.Entry(fenster)
+feld.pack()
+text <span class="t-operator">=</span> feld.get()
+feld.delete(<span class="t-zahl">0</span>, tk.END)
+feld.insert(<span class="t-zahl">0</span>, <span class="t-text">&quot;Text&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="entry">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+<span class="t-schluessel">def</span> <span class="t-name">begruessen</span>():
+    name <span class="t-operator">=</span> feld.get()
+    antwort.config(text<span class="t-operator">=</span><span class="t-text">f&quot;Hallo </span><span class="t-feld">{name}</span><span class="t-text">!&quot;</span>)
+    feld.delete(<span class="t-zahl">0</span>, tk.END)
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.title(<span class="t-text">&quot;Begrüßung&quot;</span>)
+tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Dein Name:&quot;</span>).pack(pady<span class="t-operator">=</span><span class="t-zahl">4</span>)
+feld <span class="t-operator">=</span> tk.Entry(fenster, width<span class="t-operator">=</span><span class="t-zahl">24</span>)
+feld.pack(padx<span class="t-operator">=</span><span class="t-zahl">30</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Grüßen&quot;</span>, command<span class="t-operator">=</span>begruessen).pack(pady<span class="t-operator">=</span><span class="t-zahl">6</span>)
+antwort <span class="t-operator">=</span> tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+antwort.pack(pady<span class="t-operator">=</span><span class="t-zahl">4</span>)
+fenster.bind(<span class="t-text">&quot;&lt;Return&gt;&quot;</span>, <span class="t-schluessel">lambda</span> ereignis: begruessen())
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="stringvar" aria-labelledby="titel-stringvar">
+        <h2 id="titel-stringvar" tabindex="-1"><a href="#stringvar">StringVar und IntVar</a></h2>
+        <p>Eine tkinter-Variable ist mit Elementen verbunden: Ändert sich ihr Wert, ändert sich die Anzeige automatisch.</p>
+        <p class="merke"><strong>Merke:</strong> Mit <code>lambda: aendern(1)</code> übergibst du einem Knopf eine Funktion samt Argument.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>wert <span class="t-operator">=</span> tk.IntVar(value<span class="t-operator">=</span><span class="t-zahl">0</span>)
+tk.Label(fenster, textvariable<span class="t-operator">=</span>wert).pack()
+wert.set(wert.get() <span class="t-operator">+</span> <span class="t-zahl">1</span>)</code></pre>
+        <div class="beispiel" data-eintrag="stringvar">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+zahl <span class="t-operator">=</span> tk.IntVar(value<span class="t-operator">=</span><span class="t-zahl">0</span>)
+
+<span class="t-schluessel">def</span> <span class="t-name">aendern</span>(schritt):
+    zahl.set(zahl.get() <span class="t-operator">+</span> schritt)
+
+tk.Label(fenster, textvariable<span class="t-operator">=</span>zahl, font<span class="t-operator">=</span>(<span class="t-text">&quot;Arial&quot;</span>, <span class="t-zahl">28</span>)).pack(padx<span class="t-operator">=</span><span class="t-zahl">60</span>, pady<span class="t-operator">=</span><span class="t-zahl">10</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;+1&quot;</span>, command<span class="t-operator">=</span><span class="t-schluessel">lambda</span>: aendern(<span class="t-zahl">1</span>)).pack(side<span class="t-operator">=</span><span class="t-text">&quot;right&quot;</span>, padx<span class="t-operator">=</span><span class="t-zahl">12</span>, pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;-1&quot;</span>, command<span class="t-operator">=</span><span class="t-schluessel">lambda</span>: aendern(<span class="t-operator">-</span><span class="t-zahl">1</span>)).pack(side<span class="t-operator">=</span><span class="t-text">&quot;left&quot;</span>, padx<span class="t-operator">=</span><span class="t-zahl">12</span>, pady<span class="t-operator">=</span><span class="t-zahl">8</span>)
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="messagebox" aria-labelledby="titel-messagebox">
+        <h2 id="titel-messagebox" tabindex="-1"><a href="#messagebox">Meldungsfenster: messagebox</a></h2>
+        <p>Das Untermodul <code>messagebox</code> zeigt Hinweise und stellt Ja-Nein-Fragen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">from</span> tkinter <span class="t-schluessel">import</span> messagebox
+
+messagebox.showinfo(<span class="t-text">&quot;Titel&quot;</span>, <span class="t-text">&quot;Text&quot;</span>)
+<span class="t-schluessel">if</span> messagebox.askyesno(<span class="t-text">&quot;Frage&quot;</span>, <span class="t-text">&quot;Sicher?&quot;</span>):
+    ...</code></pre>
+        <div class="beispiel" data-eintrag="messagebox">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+<span class="t-schluessel">from</span> tkinter <span class="t-schluessel">import</span> messagebox
+
+<span class="t-schluessel">def</span> <span class="t-name">beenden</span>():
+    <span class="t-schluessel">if</span> messagebox.askyesno(<span class="t-text">&quot;Beenden&quot;</span>, <span class="t-text">&quot;Wirklich beenden?&quot;</span>):
+        fenster.destroy()
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.geometry(<span class="t-text">&quot;320x180&quot;</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Info&quot;</span>, command<span class="t-operator">=</span><span class="t-schluessel">lambda</span>: messagebox.showinfo(<span class="t-text">&quot;Hinweis&quot;</span>, <span class="t-text">&quot;Alles gut!&quot;</span>)).pack(pady<span class="t-operator">=</span><span class="t-zahl">14</span>)
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Beenden&quot;</span>, command<span class="t-operator">=</span>beenden).pack()
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-klickzaehler" aria-labelledby="titel-aufgabe-klickzaehler">
+        <h2 id="titel-aufgabe-klickzaehler" tabindex="-1"><a href="#aufgabe-klickzaehler">Aufgabe 23: Klickzähler</a></h2>
+        <p>Baue ein Fenster mit einem Label und zwei Knöpfen.</p>
+        <ul class="punkte">
+          <li>Das Label zeigt am Anfang „Klicks: 0“.</li>
+          <li>Der Knopf „Plus“ erhöht die Zahl um 1.</li>
+          <li>Der Knopf „Reset“ setzt sie zurück auf 0.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-klickzaehler">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.title(<span class="t-text">&quot;Klickzähler&quot;</span>)
+
+<span class="t-kommentar"># Schreibe hier weiter.</span>
+
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-verdoppler" aria-labelledby="titel-aufgabe-verdoppler">
+        <h2 id="titel-aufgabe-verdoppler" tabindex="-1"><a href="#aufgabe-verdoppler">Aufgabe 24: Verdoppler</a></h2>
+        <p>Ein Fenster mit Eingabefeld, einem Knopf „Rechnen“ und einem Label.</p>
+        <ul class="punkte">
+          <li>Nach dem Klick zeigt das Label das Doppelte, zum Beispiel „Ergebnis: 42“.</li>
+          <li>Steht keine ganze Zahl im Feld, zeigt es „Bitte Zahl eingeben“.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-verdoppler">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+
+<span class="t-kommentar"># Schreibe hier weiter.</span>
+
+fenster.mainloop()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/klassen/"><span>Vorherige Lektion</span><strong>11. Klassen &amp; Objekte</strong></a>
+        <a class="nachbar vor" href="../../python/gui-projekte/"><span>Nächste Lektion</span><strong>13. Layout, Zeichnen &amp; Projekte</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

@@ -110,8 +110,9 @@
   <header class="balken">
     <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
     <div class="balken-knoepfe">
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
-      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
     </div>
   </header>
 
@@ -120,28 +121,71 @@
   <nav id="leiste" class="leiste" aria-label="Lektionen">
     <div class="leiste-kopf">
       <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
     </div>
-    <div>
-      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
-      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
-    </div>
-    <p id="treffer-status" class="treffer-status" role="status"></p>
-    <ul id="treffer" class="treffer" hidden></ul>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
     <ol id="pfad" class="pfad">
-      <li class="station">
-        <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
       </li>
     </ol>
     <div class="leiste-fuss">
       <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
       <a class="hilfe-link" href="../../konsole/moeglichkeiten/" aria-current="page">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
     </div>
   </nav>
 
@@ -154,7 +198,7 @@
       </header>
       <img class="bild" src="../../assets/screenshots/konsole.png" width="1920" height="1200" loading="lazy" alt="Die freie Python-Konsole von Pyfad: Ein Programm fragt nach dem Namen und wartet auf die Eingabe">
       <section class="eintrag" id="eingabe" aria-labelledby="titel-eingabe">
-        <h2 id="titel-eingabe"><a href="#eingabe">Eingaben mit input()</a></h2>
+        <h2 id="titel-eingabe" tabindex="-1"><a href="#eingabe">Eingaben mit input()</a></h2>
         <p>Das Programm hält bei <code>input()</code> an und wartet, bis du in der Konsole geantwortet hast. <code>Strg</code> + <code>D</code> beendet die Eingabe.</p>
         <div class="beispiel" data-eintrag="eingabe">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -171,7 +215,7 @@
         </div>
       </section>
       <section class="eintrag" id="warten" aria-labelledby="titel-warten">
-        <h2 id="titel-warten"><a href="#warten">Warten und animieren</a></h2>
+        <h2 id="titel-warten" tabindex="-1"><a href="#warten">Warten und animieren</a></h2>
         <p><code>time.sleep()</code> wartet wirklich. Mit <code>\r</code> überschreibst du die aktuelle Zeile, <code>print(&quot;\033[2J&quot;, end=&quot;&quot;)</code> leert die Konsole.</p>
         <div class="beispiel" data-eintrag="warten">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -187,7 +231,7 @@
         </div>
       </section>
       <section class="eintrag" id="standardbibliothek" aria-labelledby="titel-standardbibliothek">
-        <h2 id="titel-standardbibliothek"><a href="#standardbibliothek">Die Standardbibliothek</a></h2>
+        <h2 id="titel-standardbibliothek" tabindex="-1"><a href="#standardbibliothek">Die Standardbibliothek</a></h2>
         <p>Module wie <code>random</code>, <code>math</code>, <code>datetime</code>, <code>json</code>, <code>re</code>, <code>collections</code>, <code>itertools</code>, <code>statistics</code> oder <code>dataclasses</code> sind dabei.</p>
         <div class="beispiel" data-eintrag="standardbibliothek">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -204,7 +248,7 @@ wuerfe <span class="t-operator">=</span> [random.randint(<span class="t-zahl">1<
         </div>
       </section>
       <section class="eintrag" id="dateien" aria-labelledby="titel-dateien">
-        <h2 id="titel-dateien"><a href="#dateien">Dateien lesen und schreiben</a></h2>
+        <h2 id="titel-dateien" tabindex="-1"><a href="#dateien">Dateien lesen und schreiben</a></h2>
         <p>Dein Programm hat ein eigenes Dateisystem im Browser. Die Dateien darin verschwinden, wenn du ein Programm stoppst oder die Seite verlässt. Auf Dateien deines Rechners hat es keinen Zugriff.</p>
         <div class="beispiel" data-eintrag="dateien">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -220,7 +264,7 @@ notizen.write_text(<span class="t-text">&quot;Milch\nBrot\n&quot;</span>, encodi
         </div>
       </section>
       <section class="eintrag" id="datenbank" aria-labelledby="titel-datenbank">
-        <h2 id="titel-datenbank"><a href="#datenbank">Datenbanken mit sqlite3</a></h2>
+        <h2 id="titel-datenbank" tabindex="-1"><a href="#datenbank">Datenbanken mit sqlite3</a></h2>
         <p>Mit <code>sqlite3</code> übst du SQL, ohne etwas zu installieren.</p>
         <div class="beispiel" data-eintrag="datenbank">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -236,7 +280,7 @@ db.executemany(<span class="t-text">&quot;INSERT INTO tiere VALUES (?, ?)&quot;<
         </div>
       </section>
       <section class="eintrag" id="asynchron" aria-labelledby="titel-asynchron">
-        <h2 id="titel-asynchron"><a href="#asynchron">Asynchroner Code</a></h2>
+        <h2 id="titel-asynchron" tabindex="-1"><a href="#asynchron">Asynchroner Code</a></h2>
         <p><code>asyncio</code> funktioniert, und <code>await</code> darf auch direkt im Programm stehen.</p>
         <div class="beispiel" data-eintrag="asynchron">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -251,7 +295,7 @@ db.executemany(<span class="t-text">&quot;INSERT INTO tiere VALUES (?, ?)&quot;<
         </div>
       </section>
       <section class="eintrag" id="pakete" aria-labelledby="titel-pakete">
-        <h2 id="titel-pakete"><a href="#pakete">Wissenschaftliche Pakete</a></h2>
+        <h2 id="titel-pakete" tabindex="-1"><a href="#pakete">Wissenschaftliche Pakete</a></h2>
         <p>Viele Pakete wie <code>numpy</code>, <code>pandas</code> oder <code>sympy</code> werden beim <code>import</code> automatisch nachgeladen. Beim ersten Mal dauert das etwas länger.</p>
         <div class="beispiel" data-eintrag="pakete">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -264,7 +308,7 @@ werte <span class="t-operator">=</span> np.arange(<span class="t-zahl">1</span>,
         </div>
       </section>
       <section class="eintrag" id="micropip" aria-labelledby="titel-micropip">
-        <h2 id="titel-micropip"><a href="#micropip">Weitere Pakete mit micropip</a></h2>
+        <h2 id="titel-micropip" tabindex="-1"><a href="#micropip">Weitere Pakete mit micropip</a></h2>
         <p>Pakete, die nur aus Python bestehen, installierst du mit <code>micropip</code> von PyPI. Sie bleiben, bis du ein Programm stoppst oder die Seite verlässt.</p>
         <div class="beispiel" data-eintrag="micropip">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -280,7 +324,7 @@ stemmer <span class="t-operator">=</span> snowballstemmer.stemmer(<span class="t
         </div>
       </section>
       <section class="eintrag" id="internet" aria-labelledby="titel-internet">
-        <h2 id="titel-internet"><a href="#internet">Daten aus dem Internet</a></h2>
+        <h2 id="titel-internet" tabindex="-1"><a href="#internet">Daten aus dem Internet</a></h2>
         <p><code>requests</code> funktioniert bei Servern, die Zugriffe aus dem Browser erlauben (CORS). Viele Webseiten tun das nicht.</p>
         <div class="beispiel" data-eintrag="internet">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -299,7 +343,7 @@ antwort <span class="t-operator">=</span> requests.get(<span class="t-text">&quo
       <section class="eintrag" id="geht-nicht">
         <h2><a href="#geht-nicht">Das geht im Browser nicht</a></h2>
         <ul class="liste-nicht">
-          <li><strong>Fenster und Grafik</strong><code>tkinter</code>, <code>turtle</code> und <code>pygame</code> brauchen ein eigenes Fenster.</li>
+          <li><strong>Echte Fenster und Grafik</strong><code>tkinter</code> ist hier nur vereinfacht nachgebaut (Fenster, Knöpfe, Eingabefelder, Canvas). <code>turtle</code> und <code>pygame</code> funktionieren nicht.</li>
           <li><strong>Diagramme anzeigen</strong><code>matplotlib</code> lässt sich importieren, <code>plt.show()</code> zeigt aber nichts an.</li>
           <li><strong>Threads und Prozesse</strong><code>threading</code>, <code>multiprocessing</code>, <code>subprocess</code> und <code>os.system()</code> funktionieren nicht. Nimm für gleichzeitige Abläufe <code>asyncio</code>.</li>
           <li><strong>Eigene Netzwerkverbindungen</strong><code>socket</code> und <code>urllib.request</code> mit <code>https</code> funktionieren nicht. Nimm <code>requests</code>.</li>
@@ -315,5 +359,38 @@ antwort <span class="t-operator">=</span> requests.get(<span class="t-text">&quo
       <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
     </footer>
   </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
 </body>
 </html>

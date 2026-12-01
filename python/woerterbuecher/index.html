@@ -1,0 +1,527 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Dictionary und Set mit Beispielen – Pyfad</title>
+  <meta name="description" content="Wörterbücher (dict) und Mengen (set) in Python: anlegen, nachschlagen, get, items, zählen, Schnittmenge und Vereinigung. Mit Aufgaben und Quiz.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/woerterbuecher/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Dictionary und Set mit Beispielen – Pyfad">
+  <meta property="og:description" content="Wörterbücher (dict) und Mengen (set) in Python: anlegen, nachschlagen, get, items, zählen, Schnittmenge und Vereinigung. Mit Aufgaben und Quiz.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/woerterbuecher/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/woerterbuecher.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Dictionary und Set mit Beispielen – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Dictionary und Set mit Beispielen – Pyfad">
+  <meta name="twitter:description" content="Wörterbücher (dict) und Mengen (set) in Python: anlegen, nachschlagen, get, items, zählen, Schnittmenge und Vereinigung. Mit Aufgaben und Quiz.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/woerterbuecher.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/",
+      "name": "Python Dictionary und Set mit Beispielen – Pyfad",
+      "description": "Wörterbücher (dict) und Mengen (set) in Python: anlegen, nachschlagen, get, items, zählen, Schnittmenge und Vereinigung. Mit Aufgaben und Quiz.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/woerterbuecher.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 7,
+      "teaches": [
+        "Wörterbücher (dict)",
+        "Sicher nachschlagen: get() und in",
+        "keys(), values(), items()",
+        "Einträge löschen und zusammenführen",
+        "Dinge zählen mit einem dict",
+        "Daten verschachteln",
+        "Mengen (set)",
+        "Schnittmenge, Vereinigung, Differenz"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Wörterbücher (dict)",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#dict",
+          "description": "Ein Wörterbuch speichert Paare aus Schlüssel und Wert in geschweiften Klammern. Statt über eine Nummer greifst du über den Schlüssel zu."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Sicher nachschlagen: get() und in",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#get-in",
+          "description": "in prüft, ob ein Schlüssel vorhanden ist. get() liefert einen Ersatzwert statt eines Fehlers."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "keys(), values(), items()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#dict-durchlaufen",
+          "description": "Mit for läufst du über die Schlüssel. items() liefert Schlüssel und Wert gemeinsam."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Einträge löschen und zusammenführen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#dict-loeschen",
+          "description": "del löscht einen Eintrag, pop() löscht ihn und gibt den Wert zurück. | führt zwei Wörterbücher zusammen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Dinge zählen mit einem dict",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#zaehlen",
+          "description": "Ein häufiges Muster: Für jedes Element den bisherigen Zähler holen (oder 0) und um 1 erhöhen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Daten verschachteln",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#verschachtelte-dicts",
+          "description": "Werte dürfen selbst Listen oder Wörterbücher sein. So beschreibst du zusammengehörige Daten."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Mengen (set)",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#set",
+          "description": "Eine Menge enthält jeden Wert nur einmal und hat keine feste Reihenfolge. Ideal, um Doppelte zu entfernen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Schnittmenge, Vereinigung, Differenz",
+          "url": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/#mengenoperationen",
+          "description": "Mit Mengen findest du Gemeinsamkeiten und Unterschiede."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wörterbücher & Mengen",
+          "item": "https://thecraftedtech.github.io/pyfad/python/woerterbuecher/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="woerterbuecher">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/" aria-current="page"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+          <ul class="halte">
+            <li><a href="#dict" data-ziel="dict">Wörterbücher (dict)</a></li>
+            <li><a href="#get-in" data-ziel="get-in">Sicher nachschlagen: get() und in</a></li>
+            <li><a href="#dict-durchlaufen" data-ziel="dict-durchlaufen">keys(), values(), items()</a></li>
+            <li><a href="#dict-loeschen" data-ziel="dict-loeschen">Einträge löschen und zusammenführen</a></li>
+            <li class="frage"><a href="#frage-dict" data-ziel="frage-dict" data-ziel-schluessel="woerterbuecher/frage-dict">Frage 1: Wörterbuch</a></li>
+            <li><a href="#zaehlen" data-ziel="zaehlen">Dinge zählen mit einem dict</a></li>
+            <li><a href="#verschachtelte-dicts" data-ziel="verschachtelte-dicts">Daten verschachteln</a></li>
+            <li><a href="#set" data-ziel="set">Mengen (set)</a></li>
+            <li><a href="#mengenoperationen" data-ziel="mengenoperationen">Schnittmenge, Vereinigung, Differenz</a></li>
+            <li class="frage"><a href="#frage-set" data-ziel="frage-set" data-ziel-schluessel="woerterbuecher/frage-set">Frage 2: Wie viele Zeichen?</a></li>
+            <li class="aufgabe"><a href="#aufgabe-woerter-zaehlen" data-ziel="aufgabe-woerter-zaehlen" data-ziel-schluessel="woerterbuecher/aufgabe-woerter-zaehlen">Aufgabe 16: Wörter zählen</a></li>
+            <li class="aufgabe"><a href="#aufgabe-telefonbuch" data-ziel="aufgabe-telefonbuch" data-ziel-schluessel="woerterbuecher/aufgabe-telefonbuch">Aufgabe 17: Telefonbuch</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 7 von 13</p>
+        <h1>Wörterbücher &amp; Mengen</h1>
+        <p class="vorspann">Werte unter einem Namen ablegen und nachschlagen, Dinge zählen und Doppelte entfernen.</p>
+        <p class="umfang">8 Themen · 2 Aufgaben · 2 Fragen <span class="fortschritt nur-mit-js"><progress data-balken="woerterbuecher" max="4" value="0" aria-label="Fortschritt in Lektion 7"></progress><span data-stand="woerterbuecher"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="dict" aria-labelledby="titel-dict">
+        <h2 id="titel-dict" tabindex="-1"><a href="#dict">Wörterbücher (dict)</a></h2>
+        <p>Ein Wörterbuch speichert Paare aus Schlüssel und Wert in geschweiften Klammern. Statt über eine Nummer greifst du über den Schlüssel zu.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>d <span class="t-operator">=</span> {<span class="t-text">&quot;schluessel&quot;</span>: wert, <span class="t-text">&quot;zweiter&quot;</span>: wert2}
+d[<span class="t-text">&quot;schluessel&quot;</span>]</code></pre>
+        <div class="beispiel" data-eintrag="dict">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>alter <span class="t-operator">=</span> {<span class="t-text">&quot;Ada&quot;</span>: <span class="t-zahl">36</span>, <span class="t-text">&quot;Bo&quot;</span>: <span class="t-zahl">19</span>}
+
+<span class="t-eingebaut">print</span>(alter[<span class="t-text">&quot;Ada&quot;</span>])
+alter[<span class="t-text">&quot;Cem&quot;</span>] <span class="t-operator">=</span> <span class="t-zahl">27</span>
+alter[<span class="t-text">&quot;Bo&quot;</span>] <span class="t-operator">=</span> <span class="t-zahl">20</span>
+<span class="t-eingebaut">print</span>(alter)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">len</span>(alter), <span class="t-text">&quot;Einträge&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Ein unbekannter Schlüssel gibt einen <code>KeyError</code>.</p>
+      </section>
+      <section class="eintrag" id="get-in" aria-labelledby="titel-get-in">
+        <h2 id="titel-get-in" tabindex="-1"><a href="#get-in">Sicher nachschlagen: get() und in</a></h2>
+        <p><code>in</code> prüft, ob ein Schlüssel vorhanden ist. <code>get()</code> liefert einen Ersatzwert statt eines Fehlers.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> schluessel <span class="t-schluessel">in</span> d:
+    ...
+wert <span class="t-operator">=</span> d.get(schluessel, ersatz)</code></pre>
+        <div class="beispiel" data-eintrag="get-in">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>preise <span class="t-operator">=</span> {<span class="t-text">&quot;Apfel&quot;</span>: <span class="t-zahl">0.5</span>, <span class="t-text">&quot;Brot&quot;</span>: <span class="t-zahl">3.2</span>}
+
+ware <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Ware: &quot;</span>)
+<span class="t-schluessel">if</span> ware <span class="t-schluessel">in</span> preise:
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{ware}</span><span class="t-text"> kostet </span><span class="t-feld">{preise[ware]:.2f}</span><span class="t-text"> €&quot;</span>)
+<span class="t-schluessel">else</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Haben wir nicht.&quot;</span>)
+
+<span class="t-eingebaut">print</span>(preise.get(<span class="t-text">&quot;Käse&quot;</span>, <span class="t-zahl">0</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="dict-durchlaufen" aria-labelledby="titel-dict-durchlaufen">
+        <h2 id="titel-dict-durchlaufen" tabindex="-1"><a href="#dict-durchlaufen">keys(), values(), items()</a></h2>
+        <p>Mit <code>for</code> läufst du über die Schlüssel. <code>items()</code> liefert Schlüssel und Wert gemeinsam.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> schluessel <span class="t-schluessel">in</span> d:
+    ...
+<span class="t-schluessel">for</span> schluessel, wert <span class="t-schluessel">in</span> d.items():
+    ...</code></pre>
+        <div class="beispiel" data-eintrag="dict-durchlaufen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>punkte <span class="t-operator">=</span> {<span class="t-text">&quot;Ada&quot;</span>: <span class="t-zahl">91</span>, <span class="t-text">&quot;Bo&quot;</span>: <span class="t-zahl">78</span>, <span class="t-text">&quot;Cem&quot;</span>: <span class="t-zahl">85</span>}
+
+<span class="t-schluessel">for</span> name, wert <span class="t-schluessel">in</span> punkte.items():
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{name}</span><span class="t-text">: </span><span class="t-feld">{wert}</span><span class="t-text">&quot;</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">list</span>(punkte.keys()))
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Summe:&quot;</span>, <span class="t-eingebaut">sum</span>(punkte.values()))
+beste <span class="t-operator">=</span> <span class="t-eingebaut">max</span>(punkte, key<span class="t-operator">=</span>punkte.get)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Vorn liegt&quot;</span>, beste)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="dict-loeschen" aria-labelledby="titel-dict-loeschen">
+        <h2 id="titel-dict-loeschen" tabindex="-1"><a href="#dict-loeschen">Einträge löschen und zusammenführen</a></h2>
+        <p><code>del</code> löscht einen Eintrag, <code>pop()</code> löscht ihn und gibt den Wert zurück. <code>|</code> führt zwei Wörterbücher zusammen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">del</span> d[schluessel]
+wert <span class="t-operator">=</span> d.pop(schluessel)
+neu <span class="t-operator">=</span> d1 <span class="t-operator">|</span> d2</code></pre>
+        <div class="beispiel" data-eintrag="dict-loeschen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>lager <span class="t-operator">=</span> {<span class="t-text">&quot;Schraube&quot;</span>: <span class="t-zahl">40</span>, <span class="t-text">&quot;Nagel&quot;</span>: <span class="t-zahl">10</span>, <span class="t-text">&quot;Dübel&quot;</span>: <span class="t-zahl">0</span>}
+
+<span class="t-schluessel">del</span> lager[<span class="t-text">&quot;Dübel&quot;</span>]
+rest <span class="t-operator">=</span> lager.pop(<span class="t-text">&quot;Nagel&quot;</span>)
+<span class="t-eingebaut">print</span>(rest, lager)
+
+neu <span class="t-operator">=</span> lager <span class="t-operator">|</span> {<span class="t-text">&quot;Mutter&quot;</span>: <span class="t-zahl">25</span>}
+<span class="t-eingebaut">print</span>(neu)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-dict" aria-labelledby="titel-frage-dict">
+        <h2 id="titel-frage-dict" tabindex="-1"><a href="#frage-dict">Frage 1: Wörterbuch</a></h2>
+        <div class="quiz" data-eintrag="frage-dict">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>d <span class="t-operator">=</span> {<span class="t-text">&quot;a&quot;</span>: <span class="t-zahl">1</span>}
+d[<span class="t-text">&quot;b&quot;</span>] <span class="t-operator">=</span> <span class="t-zahl">2</span>
+d[<span class="t-text">&quot;a&quot;</span>] <span class="t-operator">=</span> d[<span class="t-text">&quot;a&quot;</span>] <span class="t-operator">+</span> d[<span class="t-text">&quot;b&quot;</span>]
+<span class="t-eingebaut">print</span>(d[<span class="t-text">&quot;a&quot;</span>], <span class="t-eingebaut">len</span>(d), d.get(<span class="t-text">&quot;c&quot;</span>, <span class="t-zahl">9</span>))</code></pre>
+        </div>
+      </section>
+      <section class="eintrag" id="zaehlen" aria-labelledby="titel-zaehlen">
+        <h2 id="titel-zaehlen" tabindex="-1"><a href="#zaehlen">Dinge zählen mit einem dict</a></h2>
+        <p>Ein häufiges Muster: Für jedes Element den bisherigen Zähler holen (oder 0) und um 1 erhöhen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>zaehler <span class="t-operator">=</span> {}
+<span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung:
+    zaehler[x] <span class="t-operator">=</span> zaehler.get(x, <span class="t-zahl">0</span>) <span class="t-operator">+</span> <span class="t-zahl">1</span></code></pre>
+        <div class="beispiel" data-eintrag="zaehlen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>wort <span class="t-operator">=</span> <span class="t-text">&quot;banane&quot;</span>
+zaehler <span class="t-operator">=</span> {}
+
+<span class="t-schluessel">for</span> buchstabe <span class="t-schluessel">in</span> wort:
+    zaehler[buchstabe] <span class="t-operator">=</span> zaehler.get(buchstabe, <span class="t-zahl">0</span>) <span class="t-operator">+</span> <span class="t-zahl">1</span>
+
+<span class="t-eingebaut">print</span>(zaehler)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>zaehler.get(buchstabe, <span class="t-zahl">0</span>)</code></dt><dd>Bisherige Anzahl, beim ersten Mal 0.</dd></div>
+            <div><dt><code>zaehler[buchstabe] <span class="t-operator">=</span> ... <span class="t-operator">+</span> <span class="t-zahl">1</span></code></dt><dd>Der neue Stand wird gespeichert.</dd></div>
+          </dl>
+        </details>
+      </section>
+      <section class="eintrag" id="verschachtelte-dicts" aria-labelledby="titel-verschachtelte-dicts">
+        <h2 id="titel-verschachtelte-dicts" tabindex="-1"><a href="#verschachtelte-dicts">Daten verschachteln</a></h2>
+        <p>Werte dürfen selbst Listen oder Wörterbücher sein. So beschreibst du zusammengehörige Daten.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>personen <span class="t-operator">=</span> [{<span class="t-text">&quot;name&quot;</span>: <span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;hobbys&quot;</span>: [<span class="t-text">&quot;Mathe&quot;</span>]}]
+personen[<span class="t-zahl">0</span>][<span class="t-text">&quot;hobbys&quot;</span>][<span class="t-zahl">0</span>]</code></pre>
+        <div class="beispiel" data-eintrag="verschachtelte-dicts">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>personen <span class="t-operator">=</span> [
+    {<span class="t-text">&quot;name&quot;</span>: <span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;alter&quot;</span>: <span class="t-zahl">36</span>, <span class="t-text">&quot;hobbys&quot;</span>: [<span class="t-text">&quot;Mathe&quot;</span>, <span class="t-text">&quot;Musik&quot;</span>]},
+    {<span class="t-text">&quot;name&quot;</span>: <span class="t-text">&quot;Bo&quot;</span>, <span class="t-text">&quot;alter&quot;</span>: <span class="t-zahl">19</span>, <span class="t-text">&quot;hobbys&quot;</span>: [<span class="t-text">&quot;Klettern&quot;</span>]},
+]
+
+<span class="t-schluessel">for</span> p <span class="t-schluessel">in</span> personen:
+    <span class="t-eingebaut">print</span>(p[<span class="t-text">&quot;name&quot;</span>], p[<span class="t-text">&quot;alter&quot;</span>], <span class="t-text">&quot;, &quot;</span>.join(p[<span class="t-text">&quot;hobbys&quot;</span>]))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="set" aria-labelledby="titel-set">
+        <h2 id="titel-set" tabindex="-1"><a href="#set">Mengen (set)</a></h2>
+        <p>Eine Menge enthält jeden Wert nur einmal und hat keine feste Reihenfolge. Ideal, um Doppelte zu entfernen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>m <span class="t-operator">=</span> {<span class="t-zahl">1</span>, <span class="t-zahl">2</span>, <span class="t-zahl">3</span>}
+leer <span class="t-operator">=</span> <span class="t-eingebaut">set</span>()
+m.add(<span class="t-zahl">4</span>)
+<span class="t-eingebaut">set</span>(liste)</code></pre>
+        <div class="beispiel" data-eintrag="set">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>namen <span class="t-operator">=</span> [<span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;Bo&quot;</span>, <span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;Cem&quot;</span>, <span class="t-text">&quot;Bo&quot;</span>]
+eindeutig <span class="t-operator">=</span> <span class="t-eingebaut">set</span>(namen)
+
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">len</span>(namen), <span class="t-eingebaut">len</span>(eindeutig))
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(eindeutig))
+
+eindeutig.add(<span class="t-text">&quot;Dia&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Dia&quot;</span> <span class="t-schluessel">in</span> eindeutig)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>{}</code> ist ein leeres Wörterbuch, keine Menge. Nimm <code>set()</code>.</p>
+      </section>
+      <section class="eintrag" id="mengenoperationen" aria-labelledby="titel-mengenoperationen">
+        <h2 id="titel-mengenoperationen" tabindex="-1"><a href="#mengenoperationen">Schnittmenge, Vereinigung, Differenz</a></h2>
+        <p>Mit Mengen findest du Gemeinsamkeiten und Unterschiede.</p>
+        <div class="tabelle"><table>
+          <thead><tr><th scope="col">Zeichen</th><th scope="col">Name</th><th scope="col">Enthält</th></tr></thead>
+          <tbody>
+            <tr><td><code>a &amp; b</code></td><td>Schnittmenge</td><td>in beiden</td></tr>
+            <tr><td><code>a | b</code></td><td>Vereinigung</td><td>in a oder b</td></tr>
+            <tr><td><code>a - b</code></td><td>Differenz</td><td>in a, nicht in b</td></tr>
+            <tr><td><code>a ^ b</code></td><td>symmetrische Differenz</td><td>in genau einer</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>a <span class="t-operator">&amp;</span> b
+a <span class="t-operator">|</span> b
+a <span class="t-operator">-</span> b</code></pre>
+        <div class="beispiel" data-eintrag="mengenoperationen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>montag <span class="t-operator">=</span> {<span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;Bo&quot;</span>, <span class="t-text">&quot;Cem&quot;</span>}
+dienstag <span class="t-operator">=</span> {<span class="t-text">&quot;Bo&quot;</span>, <span class="t-text">&quot;Dia&quot;</span>}
+
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(montag <span class="t-operator">&amp;</span> dienstag))
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(montag <span class="t-operator">|</span> dienstag))
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(montag <span class="t-operator">-</span> dienstag))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-set" aria-labelledby="titel-frage-set">
+        <h2 id="titel-frage-set" tabindex="-1"><a href="#frage-set">Frage 2: Wie viele Zeichen?</a></h2>
+        <div class="quiz" data-eintrag="frage-set">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-eingebaut">len</span>(<span class="t-eingebaut">set</span>(<span class="t-text">&quot;Mississippi&quot;</span>)))</code></pre>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-woerter-zaehlen" aria-labelledby="titel-aufgabe-woerter-zaehlen">
+        <h2 id="titel-aufgabe-woerter-zaehlen" tabindex="-1"><a href="#aufgabe-woerter-zaehlen">Aufgabe 16: Wörter zählen</a></h2>
+        <p>Lies einen Satz ein und gib für jedes Wort aus, wie oft es vorkommt, in der Form <code>wort: anzahl</code>. Groß- und Kleinschreibung soll egal sein.</p>
+        <div class="beispiel" data-eintrag="aufgabe-woerter-zaehlen">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-telefonbuch" aria-labelledby="titel-aufgabe-telefonbuch">
+        <h2 id="titel-aufgabe-telefonbuch" tabindex="-1"><a href="#aufgabe-telefonbuch">Aufgabe 17: Telefonbuch</a></h2>
+        <p>Starte mit <code>buch = {&quot;Ada&quot;: &quot;0171&quot;, &quot;Bo&quot;: &quot;0152&quot;}</code>. Frage nach einem Namen und gib die Nummer aus oder „unbekannt“. Das wiederholt sich, bis eine leere Eingabe kommt.</p>
+        <div class="beispiel" data-eintrag="aufgabe-telefonbuch">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>buch <span class="t-operator">=</span> {<span class="t-text">&quot;Ada&quot;</span>: <span class="t-text">&quot;0171&quot;</span>, <span class="t-text">&quot;Bo&quot;</span>: <span class="t-text">&quot;0152&quot;</span>}
+
+<span class="t-kommentar"># Schreibe hier weiter.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/funktionen/"><span>Vorherige Lektion</span><strong>6. Eigene Funktionen</strong></a>
+        <a class="nachbar vor" href="../../python/module/"><span>Nächste Lektion</span><strong>8. Die Standardbibliothek</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

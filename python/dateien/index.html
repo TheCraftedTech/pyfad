@@ -1,0 +1,480 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Dateien lesen und schreiben: open, JSON – Pyfad</title>
+  <meta name="description" content="Dateien in Python: open, with, read, write, Zeilen lesen, anhängen, pathlib, CSV und JSON. Mit Beispielen zum Ausführen, Aufgaben und Quiz.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/dateien/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Dateien lesen und schreiben: open, JSON – Pyfad">
+  <meta property="og:description" content="Dateien in Python: open, with, read, write, Zeilen lesen, anhängen, pathlib, CSV und JSON. Mit Beispielen zum Ausführen, Aufgaben und Quiz.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/dateien/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/dateien.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Dateien lesen und schreiben: open, JSON – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Dateien lesen und schreiben: open, JSON – Pyfad">
+  <meta name="twitter:description" content="Dateien in Python: open, with, read, write, Zeilen lesen, anhängen, pathlib, CSV und JSON. Mit Beispielen zum Ausführen, Aufgaben und Quiz.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/dateien.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/dateien/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/dateien/",
+      "name": "Python Dateien lesen und schreiben: open, JSON – Pyfad",
+      "description": "Dateien in Python: open, with, read, write, Zeilen lesen, anhängen, pathlib, CSV und JSON. Mit Beispielen zum Ausführen, Aufgaben und Quiz.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/dateien.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 10,
+      "teaches": [
+        "Dateien schreiben: open() und with",
+        "Zeilenweise lesen",
+        "An eine Datei anhängen",
+        "pathlib: prüfen und kurz schreiben",
+        "Fehlende Dateien abfangen",
+        "CSV-Tabellen",
+        "JSON: Daten speichern"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Dateien schreiben: open() und with",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#schreiben",
+          "description": "open() öffnet eine Datei. Der Modus \"w\" schreibt sie neu. Mit with wird sie am Ende des Blocks sicher geschlossen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Zeilenweise lesen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#lesen",
+          "description": "Eine geöffnete Datei kannst du mit for Zeile für Zeile durchlaufen. strip() entfernt den Zeilenumbruch am Ende."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "An eine Datei anhängen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#anhaengen",
+          "description": "Im Modus \"a\" (append) wird hinten angehängt. Existiert die Datei nicht, wird sie angelegt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "pathlib: prüfen und kurz schreiben",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#pathlib",
+          "description": "Path beschreibt einen Dateipfad. Er kann prüfen, ob die Datei existiert, und sie in einem Schritt lesen oder schreiben."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Fehlende Dateien abfangen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#fehlende-datei",
+          "description": "Öffnest du eine Datei zum Lesen, die es nicht gibt, entsteht ein FileNotFoundError."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "CSV-Tabellen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#csv",
+          "description": "CSV-Dateien sind einfache Tabellen mit Trennzeichen. Das Modul csv liest und schreibt sie."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "JSON: Daten speichern",
+          "url": "https://thecraftedtech.github.io/pyfad/python/dateien/#json",
+          "description": "Mit json speicherst du Listen und Wörterbücher so, dass du sie später genauso wieder laden kannst."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dateien lesen & schreiben",
+          "item": "https://thecraftedtech.github.io/pyfad/python/dateien/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="dateien">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/" aria-current="page"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+          <ul class="halte">
+            <li><a href="#schreiben" data-ziel="schreiben">Dateien schreiben: open() und with</a></li>
+            <li><a href="#lesen" data-ziel="lesen">Zeilenweise lesen</a></li>
+            <li><a href="#anhaengen" data-ziel="anhaengen">An eine Datei anhängen</a></li>
+            <li><a href="#pathlib" data-ziel="pathlib">pathlib: prüfen und kurz schreiben</a></li>
+            <li class="frage"><a href="#frage-modus" data-ziel="frage-modus" data-ziel-schluessel="dateien/frage-modus">Frage 1: Schreibmodus</a></li>
+            <li><a href="#fehlende-datei" data-ziel="fehlende-datei">Fehlende Dateien abfangen</a></li>
+            <li><a href="#csv" data-ziel="csv">CSV-Tabellen</a></li>
+            <li><a href="#json" data-ziel="json">JSON: Daten speichern</a></li>
+            <li class="aufgabe"><a href="#aufgabe-notizen" data-ziel="aufgabe-notizen" data-ziel-schluessel="dateien/aufgabe-notizen">Aufgabe 21: Notizbuch</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 10 von 13</p>
+        <h1>Dateien lesen &amp; schreiben</h1>
+        <p class="vorspann">Daten dauerhaft speichern: Textdateien, Zeilen, CSV-Tabellen und JSON.</p>
+        <p class="umfang">7 Themen · 1 Aufgabe · 1 Frage <span class="fortschritt nur-mit-js"><progress data-balken="dateien" max="2" value="0" aria-label="Fortschritt in Lektion 10"></progress><span data-stand="dateien"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="schreiben" aria-labelledby="titel-schreiben">
+        <h2 id="titel-schreiben" tabindex="-1"><a href="#schreiben">Dateien schreiben: open() und with</a></h2>
+        <p><code>open()</code> öffnet eine Datei. Der Modus <code>&quot;w&quot;</code> schreibt sie neu. Mit <code>with</code> wird sie am Ende des Blocks sicher geschlossen.</p>
+        <p class="merke"><strong>Merke:</strong> Im Browser landen Dateien in einem eigenen Speicher und verschwinden mit »Stoppen« oder beim Verlassen der Seite. Auf deinem Rechner bleiben sie.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    datei.write(<span class="t-text">&quot;Text\n&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="schreiben">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;gruss.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    datei.write(<span class="t-text">&quot;Hallo Datei!\n&quot;</span>)
+    datei.write(<span class="t-text">&quot;Zweite Zeile\n&quot;</span>)
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;gruss.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    <span class="t-eingebaut">print</span>(datei.read())</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>&quot;w&quot;</code> löscht den bisherigen Inhalt. Zum Ergänzen nimmst du <code>&quot;a&quot;</code>.</p>
+      </section>
+      <section class="eintrag" id="lesen" aria-labelledby="titel-lesen">
+        <h2 id="titel-lesen" tabindex="-1"><a href="#lesen">Zeilenweise lesen</a></h2>
+        <p>Eine geöffnete Datei kannst du mit <code>for</code> Zeile für Zeile durchlaufen. <code>strip()</code> entfernt den Zeilenumbruch am Ende.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    <span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> datei:
+        <span class="t-eingebaut">print</span>(zeile.strip())</code></pre>
+        <div class="beispiel" data-eintrag="lesen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;obst.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    f.write(<span class="t-text">&quot;Apfel\nBirne\nKiwi\n&quot;</span>)
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;obst.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    <span class="t-schluessel">for</span> nummer, zeile <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(f, start<span class="t-operator">=</span><span class="t-zahl">1</span>):
+        <span class="t-eingebaut">print</span>(nummer, zeile.strip())
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;obst.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    <span class="t-eingebaut">print</span>(f.read().splitlines())</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="anhaengen" aria-labelledby="titel-anhaengen">
+        <h2 id="titel-anhaengen" tabindex="-1"><a href="#anhaengen">An eine Datei anhängen</a></h2>
+        <p>Im Modus <code>&quot;a&quot;</code> (append) wird hinten angehängt. Existiert die Datei nicht, wird sie angelegt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, <span class="t-text">&quot;a&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    datei.write(<span class="t-text">&quot;neue Zeile\n&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="anhaengen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">merken</span>(text):
+    <span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;tagebuch.txt&quot;</span>, <span class="t-text">&quot;a&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+        f.write(text <span class="t-operator">+</span> <span class="t-text">&quot;\n&quot;</span>)
+
+merken(<span class="t-text">&quot;Montag: Python gelernt&quot;</span>)
+merken(<span class="t-text">&quot;Dienstag: Dateien verstanden&quot;</span>)
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;tagebuch.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    <span class="t-eingebaut">print</span>(f.read(), end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="pathlib" aria-labelledby="titel-pathlib">
+        <h2 id="titel-pathlib" tabindex="-1"><a href="#pathlib">pathlib: prüfen und kurz schreiben</a></h2>
+        <p><code>Path</code> beschreibt einen Dateipfad. Er kann prüfen, ob die Datei existiert, und sie in einem Schritt lesen oder schreiben.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">from</span> pathlib <span class="t-schluessel">import</span> Path
+
+p <span class="t-operator">=</span> Path(<span class="t-text">&quot;datei.txt&quot;</span>)
+p.exists()
+p.write_text(<span class="t-text">&quot;Inhalt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)
+p.read_text(encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="pathlib">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">from</span> pathlib <span class="t-schluessel">import</span> Path
+
+ordner <span class="t-operator">=</span> Path(<span class="t-text">&quot;daten&quot;</span>)
+ordner.mkdir(exist_ok<span class="t-operator">=</span><span class="t-schluessel">True</span>)
+datei <span class="t-operator">=</span> ordner <span class="t-operator">/</span> <span class="t-text">&quot;info.txt&quot;</span>
+
+<span class="t-schluessel">if</span> <span class="t-schluessel">not</span> datei.exists():
+    datei.write_text(<span class="t-text">&quot;neu angelegt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)
+
+<span class="t-eingebaut">print</span>(datei.read_text(encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>))
+<span class="t-eingebaut">print</span>(datei.name, datei.suffix)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(p.name <span class="t-schluessel">for</span> p <span class="t-schluessel">in</span> ordner.iterdir()))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-modus" aria-labelledby="titel-frage-modus">
+        <h2 id="titel-frage-modus" tabindex="-1"><a href="#frage-modus">Frage 1: Schreibmodus</a></h2>
+        <div class="quiz" data-eintrag="frage-modus">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;t.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>) <span class="t-schluessel">as</span> f:
+    f.write(<span class="t-text">&quot;A&quot;</span>)
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;t.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>) <span class="t-schluessel">as</span> f:
+    f.write(<span class="t-text">&quot;B&quot;</span>)
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;t.txt&quot;</span>, <span class="t-text">&quot;a&quot;</span>) <span class="t-schluessel">as</span> f:
+    f.write(<span class="t-text">&quot;C&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">open</span>(<span class="t-text">&quot;t.txt&quot;</span>).read())</code></pre>
+        </div>
+      </section>
+      <section class="eintrag" id="fehlende-datei" aria-labelledby="titel-fehlende-datei">
+        <h2 id="titel-fehlende-datei" tabindex="-1"><a href="#fehlende-datei">Fehlende Dateien abfangen</a></h2>
+        <p>Öffnest du eine Datei zum Lesen, die es nicht gibt, entsteht ein <code>FileNotFoundError</code>.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    <span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>) <span class="t-schluessel">as</span> f:
+        ...
+<span class="t-schluessel">except</span> FileNotFoundError:
+    ...</code></pre>
+        <div class="beispiel" data-eintrag="fehlende-datei">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">try</span>:
+    <span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;gibtsnicht.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+        <span class="t-eingebaut">print</span>(f.read())
+<span class="t-schluessel">except</span> FileNotFoundError:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Die Datei gibt es noch nicht.&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="csv" aria-labelledby="titel-csv">
+        <h2 id="titel-csv" tabindex="-1"><a href="#csv">CSV-Tabellen</a></h2>
+        <p>CSV-Dateien sind einfache Tabellen mit Trennzeichen. Das Modul <code>csv</code> liest und schreibt sie.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>csv.writer(datei, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>).writerow(liste)
+<span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> csv.DictReader(datei, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>):
+    ...</code></pre>
+        <div class="beispiel" data-eintrag="csv">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> csv
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;noten.csv&quot;</span>, <span class="t-text">&quot;w&quot;</span>, newline<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    schreiber <span class="t-operator">=</span> csv.writer(f, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>)
+    schreiber.writerow([<span class="t-text">&quot;name&quot;</span>, <span class="t-text">&quot;note&quot;</span>])
+    schreiber.writerow([<span class="t-text">&quot;Ada&quot;</span>, <span class="t-zahl">1</span>])
+    schreiber.writerow([<span class="t-text">&quot;Bo&quot;</span>, <span class="t-zahl">3</span>])
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;noten.csv&quot;</span>, newline<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    <span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> csv.DictReader(f, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>):
+        <span class="t-eingebaut">print</span>(zeile[<span class="t-text">&quot;name&quot;</span>], zeile[<span class="t-text">&quot;note&quot;</span>])</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="json" aria-labelledby="titel-json">
+        <h2 id="titel-json" tabindex="-1"><a href="#json">JSON: Daten speichern</a></h2>
+        <p>Mit <code>json</code> speicherst du Listen und Wörterbücher so, dass du sie später genauso wieder laden kannst.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>json.dump(daten, datei)
+daten <span class="t-operator">=</span> json.load(datei)
+text <span class="t-operator">=</span> json.dumps(daten)</code></pre>
+        <div class="beispiel" data-eintrag="json">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> json
+
+stand <span class="t-operator">=</span> {<span class="t-text">&quot;name&quot;</span>: <span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;level&quot;</span>: <span class="t-zahl">3</span>, <span class="t-text">&quot;items&quot;</span>: [<span class="t-text">&quot;Karte&quot;</span>, <span class="t-text">&quot;Lampe&quot;</span>]}
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;spielstand.json&quot;</span>, <span class="t-text">&quot;w&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    json.dump(stand, f, ensure_ascii<span class="t-operator">=</span><span class="t-schluessel">False</span>, indent<span class="t-operator">=</span><span class="t-zahl">2</span>)
+
+<span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;spielstand.json&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> f:
+    geladen <span class="t-operator">=</span> json.load(f)
+
+<span class="t-eingebaut">print</span>(geladen[<span class="t-text">&quot;level&quot;</span>], geladen[<span class="t-text">&quot;items&quot;</span>])
+<span class="t-eingebaut">print</span>(json.dumps(geladen, ensure_ascii<span class="t-operator">=</span><span class="t-schluessel">False</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-notizen" aria-labelledby="titel-aufgabe-notizen">
+        <h2 id="titel-aufgabe-notizen" tabindex="-1"><a href="#aufgabe-notizen">Aufgabe 21: Notizbuch</a></h2>
+        <p>Lies Notizen ein, bis eine leere Eingabe kommt, und schreibe jede in eine eigene Zeile der Datei <code>notizen.txt</code>. Lies die Datei danach wieder und gib die Zeilen nummeriert aus, zum Beispiel <code>1. Milch kaufen</code>.</p>
+        <div class="beispiel" data-eintrag="aufgabe-notizen">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/fehler/"><span>Vorherige Lektion</span><strong>9. Fehler verstehen &amp; beheben</strong></a>
+        <a class="nachbar vor" href="../../python/klassen/"><span>Nächste Lektion</span><strong>11. Klassen &amp; Objekte</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

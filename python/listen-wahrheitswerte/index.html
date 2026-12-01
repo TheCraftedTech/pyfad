@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python boolean und time.sleep() mit Beispielen – Pyfad</title>
-  <meta name="description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <title>Python Listen, boolean und time.sleep() erklärt – Pyfad</title>
+  <meta name="description" content="Python-Listen anlegen, ändern und durchlaufen, dazu Wahrheitswerte mit True, False und not sowie time.sleep(). Mit Beispielen, Aufgaben und Quiz.">
   <meta name="author" content="TheCraftedTech">
   <meta name="theme-color" content="#10232a">
   <script>
@@ -22,16 +22,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pyfad">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
-  <meta property="og:description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <meta property="og:title" content="Python Listen, boolean und time.sleep() erklärt – Pyfad">
+  <meta property="og:description" content="Python-Listen anlegen, ändern und durchlaufen, dazu Wahrheitswerte mit True, False und not sowie time.sleep(). Mit Beispielen, Aufgaben und Quiz.">
   <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/">
   <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
+  <meta property="og:image:alt" content="Python Listen, boolean und time.sleep() erklärt – Pyfad">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
-  <meta name="twitter:description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <meta name="twitter:title" content="Python Listen, boolean und time.sleep() erklärt – Pyfad">
+  <meta name="twitter:description" content="Python-Listen anlegen, ändern und durchlaufen, dazu Wahrheitswerte mit True, False und not sowie time.sleep(). Mit Beispielen, Aufgaben und Quiz.">
   <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png">
 
   <script type="application/ld+json">
@@ -54,8 +54,8 @@
       "@type": "LearningResource",
       "@id": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#seite",
       "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/",
-      "name": "Python boolean und time.sleep() mit Beispielen – Pyfad",
-      "description": "Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.",
+      "name": "Python Listen, boolean und time.sleep() erklärt – Pyfad",
+      "description": "Python-Listen anlegen, ändern und durchlaufen, dazu Wahrheitswerte mit True, False und not sowie time.sleep(). Mit Beispielen, Aufgaben und Quiz.",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://thecraftedtech.github.io/pyfad/#website"
@@ -66,15 +66,36 @@
         "name": "TheCraftedTech",
         "url": "https://thecraftedtech.github.io/"
       },
-      "learningResourceType": "Referenz mit ausführbaren Beispielen",
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
       "isAccessibleForFree": true,
       "position": 3,
       "teaches": [
+        "Listen anlegen und zugreifen",
+        "Listen ändern: append() und mehr",
+        "Listen mit for durchlaufen",
         "Modul time: sleep()",
         "boolean-Variablen",
         "boolean in Bedingungen"
       ],
       "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Listen anlegen und zugreifen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#listen",
+          "description": "Eine Liste speichert mehrere Werte in einer Variable. Sie steht in eckigen Klammern, die Werte trennst du mit Kommas."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Listen ändern: append() und mehr",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#listen-aendern",
+          "description": "Listen kannst du verändern. append() hängt hinten ein Element an. Über den Index ersetzt du ein Element, remove() löscht einen Wert."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Listen mit for durchlaufen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#listen-durchlaufen",
+          "description": "Mit for gehst du die Elemente einer Liste der Reihe nach durch. enumerate() liefert zusätzlich die Nummer."
+        },
         {
           "@type": "WebPageElement",
           "name": "Modul time: sleep()",
@@ -85,19 +106,13 @@
           "@type": "WebPageElement",
           "name": "boolean-Variablen",
           "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#boolean",
-          "description": "Eine boolean-Variable kennt nur zwei Werte: True (wahr) oder False (falsch). Mit not erhältst du den jeweils anderen Wert."
+          "description": "boolean-Variablen haben nur zwei mögliche Werte: True (wahr) oder False (falsch). Mit not erzeugst du den jeweils anderen Wert."
         },
         {
           "@type": "WebPageElement",
           "name": "boolean in Bedingungen",
           "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#boolean-bedingungen",
-          "description": "In Bedingungen prüfst du mit == oder !=, ob eine boolean-Variable True oder False ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "Aufgabe 8: Zeit schätzen",
-          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#aufgabe-zeit-schaetzen",
-          "description": "Programmiere ein Spiel, bei dem man eine Zeitspanne schätzt."
+          "description": "Bei Bedingungen mit boolean-Variablen prüft == True, ob sie wahr ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist."
         }
       ]
     },
@@ -113,7 +128,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Listen & Wahrheitswerte",
+          "name": "Listen & boolean-Variablen",
           "item": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/"
         }
       ]
@@ -137,8 +152,9 @@
   <header class="balken">
     <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
     <div class="balken-knoepfe">
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
-      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
     </div>
   </header>
 
@@ -147,57 +163,204 @@
   <nav id="leiste" class="leiste" aria-label="Lektionen">
     <div class="leiste-kopf">
       <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
     </div>
-    <div>
-      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
-      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
-    </div>
-    <p id="treffer-status" class="treffer-status" role="status"></p>
-    <ul id="treffer" class="treffer" hidden></ul>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
     <ol id="pfad" class="pfad">
-      <li class="station">
-        <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/" aria-current="page"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+          <ul class="halte">
+            <li><a href="#listen" data-ziel="listen">Listen anlegen und zugreifen</a></li>
+            <li><a href="#listen-aendern" data-ziel="listen-aendern">Listen ändern: append() und mehr</a></li>
+            <li><a href="#listen-durchlaufen" data-ziel="listen-durchlaufen">Listen mit for durchlaufen</a></li>
+            <li class="frage"><a href="#frage-listen" data-ziel="frage-listen" data-ziel-schluessel="listen-wahrheitswerte/frage-listen">Frage 1: Liste verändern</a></li>
+            <li class="aufgabe"><a href="#aufgabe-einkaufsliste" data-ziel="aufgabe-einkaufsliste" data-ziel-schluessel="listen-wahrheitswerte/aufgabe-einkaufsliste">Aufgabe 8: Einkaufsliste</a></li>
+            <li><a href="#time-sleep" data-ziel="time-sleep">Modul time: sleep()</a></li>
+            <li><a href="#boolean" data-ziel="boolean">boolean-Variablen</a></li>
+            <li><a href="#boolean-bedingungen" data-ziel="boolean-bedingungen">boolean in Bedingungen</a></li>
+            <li class="frage"><a href="#frage-boolean" data-ziel="frage-boolean" data-ziel-schluessel="listen-wahrheitswerte/frage-boolean">Frage 2: Umschalten</a></li>
+            <li class="aufgabe"><a href="#aufgabe-zeit-schaetzen" data-ziel="aufgabe-zeit-schaetzen" data-ziel-schluessel="listen-wahrheitswerte/aufgabe-zeit-schaetzen">Aufgabe 9: Zeit schätzen</a></li>
+          </ul>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station offen">
-        <a class="station-link" href="../../python/listen-wahrheitswerte/" aria-current="page"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
-        <ul class="halte">
-          <li class="folgt"><a href="#listen" data-ziel="listen">Listen</a></li>
-          <li><a href="#time-sleep" data-ziel="time-sleep">Modul time: sleep()</a></li>
-          <li><a href="#boolean" data-ziel="boolean">boolean-Variablen</a></li>
-          <li><a href="#boolean-bedingungen" data-ziel="boolean-bedingungen">boolean in Bedingungen</a></li>
-          <li class="aufgabe"><a href="#aufgabe-zeit-schaetzen" data-ziel="aufgabe-zeit-schaetzen">Aufgabe 8: Zeit schätzen</a></li>
-        </ul>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
       </li>
     </ol>
     <div class="leiste-fuss">
       <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
       <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
     </div>
   </nav>
 
   <div class="seite">
     <main id="inhalt" tabindex="-1">
       <header class="kopf">
-        <p class="wegweiser">Python · Lektion 3 von 3</p>
-        <h1>Listen &amp; Wahrheitswerte</h1>
-        <p class="vorspann">Pausen mit dem Modul time und boolean-Variablen. Der Teil zu Listen folgt noch.</p>
+        <p class="wegweiser">Python · Lektion 3 von 13</p>
+        <h1>Listen &amp; boolean-Variablen</h1>
+        <p class="vorspann">Viele Werte in einer Liste sammeln, Pausen mit time und Programme mit Wahrheitswerten steuern.</p>
+        <p class="umfang">6 Themen · 2 Aufgaben · 2 Fragen <span class="fortschritt nur-mit-js"><progress data-balken="listen-wahrheitswerte" max="4" value="0" aria-label="Fortschritt in Lektion 3"></progress><span data-stand="listen-wahrheitswerte"></span> gelöst</span></p>
       </header>
-      <section class="eintrag folgt" id="listen" aria-labelledby="titel-listen">
-        <p class="folgt">Folgt noch</p>
-        <h2 id="titel-listen"><a href="#listen">Listen</a></h2>
-        <p>Dieser Abschnitt wird noch ausgearbeitet. Vorgesehen sind: Listen erstellen, auf einzelne Elemente zugreifen, Elemente mit <code>append()</code> anhängen und die Länge mit <code>len()</code> bestimmen.</p>
+      <section class="eintrag" id="listen" aria-labelledby="titel-listen">
+        <h2 id="titel-listen" tabindex="-1"><a href="#listen">Listen anlegen und zugreifen</a></h2>
+        <p>Eine Liste speichert mehrere Werte in einer Variable. Sie steht in eckigen Klammern, die Werte trennst du mit Kommas.</p>
+        <p>Jedes Element hat eine Nummer, den Index. Gezählt wird ab 0. Negative Zahlen zählen von hinten: <code>-1</code> ist das letzte Element. <code>len()</code> verrät die Länge.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>liste <span class="t-operator">=</span> [wert1, wert2, wert3]
+
+liste[<span class="t-zahl">0</span>]      <span class="t-kommentar"># erstes Element</span>
+liste[<span class="t-operator">-</span><span class="t-zahl">1</span>]     <span class="t-kommentar"># letztes Element</span>
+<span class="t-eingebaut">len</span>(liste)    <span class="t-kommentar"># Anzahl</span></code></pre>
+        <div class="beispiel" data-eintrag="listen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>tiere <span class="t-operator">=</span> [<span class="t-text">&quot;Fuchs&quot;</span>, <span class="t-text">&quot;Dachs&quot;</span>, <span class="t-text">&quot;Eule&quot;</span>]
+
+<span class="t-eingebaut">print</span>(tiere)
+<span class="t-eingebaut">print</span>(tiere[<span class="t-zahl">0</span>])
+<span class="t-eingebaut">print</span>(tiere[<span class="t-operator">-</span><span class="t-zahl">1</span>])
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Anzahl:&quot;</span>, <span class="t-eingebaut">len</span>(tiere))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>tiere <span class="t-operator">=</span> [<span class="t-text">&quot;Fuchs&quot;</span>, <span class="t-text">&quot;Dachs&quot;</span>, <span class="t-text">&quot;Eule&quot;</span>]</code></dt><dd>Drei Texte kommen in eine Liste: Index 0, 1 und 2.</dd></div>
+            <div><dt><code>tiere[<span class="t-zahl">0</span>]</code></dt><dd>Das erste Element hat den Index 0.</dd></div>
+            <div><dt><code>tiere[<span class="t-operator">-</span><span class="t-zahl">1</span>]</code></dt><dd>Von hinten gezählt: das letzte Element.</dd></div>
+          </dl>
+        </details>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>tiere[3]</code> gibt einen <code>IndexError</code>, weil es bei drei Elementen nur die Indizes 0 bis 2 gibt.</p>
+        <p class="probier"><strong>Probier mal:</strong> Gib das zweite Element aus.</p>
+      </section>
+      <section class="eintrag" id="listen-aendern" aria-labelledby="titel-listen-aendern">
+        <h2 id="titel-listen-aendern" tabindex="-1"><a href="#listen-aendern">Listen ändern: append() und mehr</a></h2>
+        <p>Listen kannst du verändern. <code>append()</code> hängt hinten ein Element an. Über den Index ersetzt du ein Element, <code>remove()</code> löscht einen Wert.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>liste <span class="t-operator">=</span> []              <span class="t-kommentar"># leere Liste</span>
+liste.append(wert)      <span class="t-kommentar"># anhängen</span>
+liste[<span class="t-zahl">0</span>] <span class="t-operator">=</span> neuer_wert   <span class="t-kommentar"># ersetzen</span>
+liste.remove(wert)      <span class="t-kommentar"># ersten passenden Wert löschen</span></code></pre>
+        <div class="beispiel" data-eintrag="listen-aendern">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>einkauf <span class="t-operator">=</span> []
+einkauf.append(<span class="t-text">&quot;Milch&quot;</span>)
+einkauf.append(<span class="t-text">&quot;Brot&quot;</span>)
+einkauf.append(<span class="t-text">&quot;Eier&quot;</span>)
+<span class="t-eingebaut">print</span>(einkauf)
+
+einkauf[<span class="t-zahl">0</span>] <span class="t-operator">=</span> <span class="t-text">&quot;Hafermilch&quot;</span>
+einkauf.remove(<span class="t-text">&quot;Brot&quot;</span>)
+<span class="t-eingebaut">print</span>(einkauf)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Milch&quot;</span> <span class="t-schluessel">in</span> einkauf, <span class="t-text">&quot;Eier&quot;</span> <span class="t-schluessel">in</span> einkauf)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>liste = liste.append(x)</code> zerstört die Liste: <code>append()</code> gibt nichts zurück. Schreibe nur <code>liste.append(x)</code>.</p>
+      </section>
+      <section class="eintrag" id="listen-durchlaufen" aria-labelledby="titel-listen-durchlaufen">
+        <h2 id="titel-listen-durchlaufen" tabindex="-1"><a href="#listen-durchlaufen">Listen mit for durchlaufen</a></h2>
+        <p>Mit <code>for</code> gehst du die Elemente einer Liste der Reihe nach durch. <code>enumerate()</code> liefert zusätzlich die Nummer.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> element <span class="t-schluessel">in</span> liste:
+    Anweisungen
+
+<span class="t-schluessel">for</span> nummer, element <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(liste, start<span class="t-operator">=</span><span class="t-zahl">1</span>):
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="listen-durchlaufen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>punkte <span class="t-operator">=</span> [<span class="t-zahl">12</span>, <span class="t-zahl">7</span>, <span class="t-zahl">15</span>]
+summe <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+<span class="t-schluessel">for</span> wert <span class="t-schluessel">in</span> punkte:
+    summe <span class="t-operator">+=</span> wert
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Summe:&quot;</span>, summe)
+
+<span class="t-schluessel">for</span> nummer, wert <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(punkte, start<span class="t-operator">=</span><span class="t-zahl">1</span>):
+    <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;Runde </span><span class="t-feld">{nummer}</span><span class="t-text">: </span><span class="t-feld">{wert}</span><span class="t-text"> Punkte&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="probier"><strong>Probier mal:</strong> Zähle mit einer Schleife, wie viele Werte größer als 10 sind.</p>
+      </section>
+      <section class="eintrag frage" id="frage-listen" aria-labelledby="titel-frage-listen">
+        <h2 id="titel-frage-listen" tabindex="-1"><a href="#frage-listen">Frage 1: Liste verändern</a></h2>
+        <div class="quiz" data-eintrag="frage-listen">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>zahlen <span class="t-operator">=</span> [<span class="t-zahl">4</span>, <span class="t-zahl">8</span>, <span class="t-zahl">15</span>]
+zahlen.append(<span class="t-zahl">16</span>)
+zahlen[<span class="t-zahl">1</span>] <span class="t-operator">=</span> <span class="t-zahl">0</span>
+<span class="t-eingebaut">print</span>(zahlen[<span class="t-zahl">1</span>] <span class="t-operator">+</span> zahlen[<span class="t-operator">-</span><span class="t-zahl">1</span>], <span class="t-eingebaut">len</span>(zahlen))</code></pre>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-einkaufsliste" aria-labelledby="titel-aufgabe-einkaufsliste">
+        <h2 id="titel-aufgabe-einkaufsliste" tabindex="-1"><a href="#aufgabe-einkaufsliste">Aufgabe 8: Einkaufsliste</a></h2>
+        <p>Baue eine Einkaufsliste, die man füllen kann.</p>
+        <ul class="punkte">
+          <li>Das Programm fragt immer wieder nach einem Artikel und hängt ihn an eine Liste an.</li>
+          <li>Eine leere Eingabe beendet das Sammeln.</li>
+          <li>Danach gibt es jeden Artikel in einer eigenen Zeile aus und am Ende die Anzahl.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-einkaufsliste">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
       </section>
       <section class="eintrag" id="time-sleep" aria-labelledby="titel-time-sleep">
-        <h2 id="titel-time-sleep"><a href="#time-sleep">Modul time: sleep()</a></h2>
+        <h2 id="titel-time-sleep" tabindex="-1"><a href="#time-sleep">Modul time: sleep()</a></h2>
         <p>Das Modul <code>time</code> stellt Funktionen rund um die Zeit bereit. <code>sleep()</code> fügt eine Pause in den Programmablauf ein. Die Zahl in der Klammer ist die Dauer in Sekunden.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> time
 
-time.sleep(<span class="t-zahl">1</span>)   <span class="t-kommentar"># eine Sekunde Pause</span></code></pre>
+time.sleep(<span class="t-zahl">1</span>)   <span class="t-kommentar"># Programm pausiert für eine Sekunde</span></code></pre>
         <div class="beispiel" data-eintrag="time-sleep">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> time
@@ -205,17 +368,21 @@ time.sleep(<span class="t-zahl">1</span>)   <span class="t-kommentar"># eine Sek
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Start&quot;</span>)
 time.sleep(<span class="t-zahl">2</span>)
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Zwei Sekunden später&quot;</span>)
-time.sleep(<span class="t-zahl">0.5</span>)
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Und noch eine halbe Sekunde&quot;</span>)</code></pre></div>
+
+<span class="t-schluessel">for</span> zahl <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>, <span class="t-zahl">0</span>, <span class="t-operator">-</span><span class="t-zahl">1</span>):
+    <span class="t-eingebaut">print</span>(zahl)
+    time.sleep(<span class="t-zahl">0.7</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Los!&quot;</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
       </section>
       <section class="eintrag" id="boolean" aria-labelledby="titel-boolean">
-        <h2 id="titel-boolean"><a href="#boolean">boolean-Variablen</a></h2>
-        <p>Eine boolean-Variable kennt nur zwei Werte: <code>True</code> (wahr) oder <code>False</code> (falsch). Mit <code>not</code> erhältst du den jeweils anderen Wert.</p>
-        <p class="merke"><strong>Merke:</strong> Der erste Buchstabe ist groß, der Rest klein: <code>True</code> und <code>False</code>, nicht <code>true</code> oder <code>FALSE</code>.</p>
+        <h2 id="titel-boolean" tabindex="-1"><a href="#boolean">boolean-Variablen</a></h2>
+        <p>boolean-Variablen haben nur zwei mögliche Werte: <code>True</code> (wahr) oder <code>False</code> (falsch). Mit <code>not</code> erzeugst du den jeweils anderen Wert.</p>
+        <p class="merke"><strong>Merke:</strong> Achte auf die Schreibweise: Der erste Buchstabe ist groß, der Rest klein.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+<span class="t-eingebaut">print</span>(kugel)
 <span class="t-eingebaut">print</span>(<span class="t-schluessel">not</span> kugel)</code></pre>
         <div class="beispiel" data-eintrag="boolean">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
@@ -225,15 +392,19 @@ time.sleep(<span class="t-zahl">0.5</span>)
 
 <span class="t-kommentar"># not ändert die Variable erst durch eine Zuweisung</span>
 kugel <span class="t-operator">=</span> <span class="t-schluessel">not</span> kugel
-<span class="t-eingebaut">print</span>(kugel)</code></pre></div>
+<span class="t-eingebaut">print</span>(kugel)
+
+<span class="t-kommentar"># Vergleiche ergeben ebenfalls True oder False</span>
+volljaehrig <span class="t-operator">=</span> <span class="t-zahl">17</span> <span class="t-operator">&gt;=</span> <span class="t-zahl">18</span>
+<span class="t-eingebaut">print</span>(volljaehrig)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
       </section>
       <section class="eintrag" id="boolean-bedingungen" aria-labelledby="titel-boolean-bedingungen">
-        <h2 id="titel-boolean-bedingungen"><a href="#boolean-bedingungen">boolean in Bedingungen</a></h2>
-        <p>In Bedingungen prüfst du mit <code>==</code> oder <code>!=</code>, ob eine boolean-Variable <code>True</code> oder <code>False</code> ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist.</p>
+        <h2 id="titel-boolean-bedingungen" tabindex="-1"><a href="#boolean-bedingungen">boolean in Bedingungen</a></h2>
+        <p>Bei Bedingungen mit boolean-Variablen prüft <code>== True</code>, ob sie wahr ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist.</p>
         <div class="tabelle"><table>
-          <thead><tr><th scope="col">Ausführlich</th><th scope="col">Kurz</th></tr></thead>
+          <thead><tr><th scope="col">Ausführlich</th><th scope="col">Ist dasselbe wie</th></tr></thead>
           <tbody>
             <tr><td><code>while kugel == True:</code></td><td><code>while kugel:</code></td></tr>
             <tr><td><code>while kugel == False:</code></td><td><code>while not kugel:</code></td></tr>
@@ -248,27 +419,37 @@ kugel <span class="t-operator">=</span> <span class="t-schluessel">not</span> ku
     Anweisungen</code></pre>
         <div class="beispiel" data-eintrag="boolean-bedingungen">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
-          <div class="editor"><pre class="editor-farbe"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+          <div class="editor"><pre class="editor-farbe"><code>weiter <span class="t-operator">=</span> <span class="t-schluessel">True</span>
 Runde <span class="t-operator">=</span> <span class="t-zahl">0</span>
 
-<span class="t-schluessel">while</span> kugel:
+<span class="t-schluessel">while</span> weiter:
     Runde <span class="t-operator">=</span> Runde <span class="t-operator">+</span> <span class="t-zahl">1</span>
     <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Runde&quot;</span>, Runde)
-    <span class="t-schluessel">if</span> Runde <span class="t-operator">==</span> <span class="t-zahl">3</span>:
-        kugel <span class="t-operator">=</span> <span class="t-schluessel">False</span>
+    antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Noch eine? (j/n) &quot;</span>)
+    <span class="t-schluessel">if</span> antwort <span class="t-operator">==</span> <span class="t-text">&quot;n&quot;</span>:
+        weiter <span class="t-operator">=</span> <span class="t-schluessel">False</span>
 
-<span class="t-schluessel">if</span> <span class="t-schluessel">not</span> kugel:
-    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das Spiel ist vorbei.&quot;</span>)</code></pre></div>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das Spiel ist vorbei.&quot;</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
       </section>
+      <section class="eintrag frage" id="frage-boolean" aria-labelledby="titel-frage-boolean">
+        <h2 id="titel-frage-boolean" tabindex="-1"><a href="#frage-boolean">Frage 2: Umschalten</a></h2>
+        <div class="quiz" data-eintrag="frage-boolean">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>an <span class="t-operator">=</span> <span class="t-schluessel">False</span>
+<span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+    an <span class="t-operator">=</span> <span class="t-schluessel">not</span> an
+<span class="t-eingebaut">print</span>(an)</code></pre>
+        </div>
+      </section>
       <section class="eintrag aufgabe" id="aufgabe-zeit-schaetzen" aria-labelledby="titel-aufgabe-zeit-schaetzen">
-        <h2 id="titel-aufgabe-zeit-schaetzen"><a href="#aufgabe-zeit-schaetzen">Aufgabe 8: Zeit schätzen</a></h2>
+        <h2 id="titel-aufgabe-zeit-schaetzen" tabindex="-1"><a href="#aufgabe-zeit-schaetzen">Aufgabe 9: Zeit schätzen</a></h2>
         <p>Programmiere ein Spiel, bei dem man eine Zeitspanne schätzt.</p>
         <ul class="punkte">
-          <li>Der Computer legt zufällig eine Dauer zwischen 1 und 10 Sekunden fest.</li>
-          <li>Er zeigt „Start“ und nach Ablauf dieser Zeit „Stop“.</li>
-          <li>Der Spieler schätzt, wie lang die Zeit war. Erst danach zeigt das Programm das Ergebnis.</li>
+          <li>Der Computer legt zufällig einen Zeitraum zwischen 1 und 10 Sekunden fest.</li>
+          <li>Er zeigt „Start“ an und nach Ablauf der Sekunden „Stop“.</li>
+          <li>Der Spieler muss schätzen, wie lang der Zeitraum war. Erst danach zeigt das Programm das Ergebnis.</li>
           <li>Dann fragt es, ob eine weitere Runde gespielt werden soll. Das Spiel läuft, bis der Spieler „n“ eingibt.</li>
           <li>Steuere die Fortsetzung mit einer boolean-Variable.</li>
         </ul>
@@ -280,7 +461,7 @@ Runde <span class="t-operator">=</span> <span class="t-zahl">0</span>
       </section>
       <nav class="weiter" aria-label="Benachbarte Lektionen">
         <a class="nachbar zurueck" href="../../python/bedingungen-schleifen/"><span>Vorherige Lektion</span><strong>2. Bedingungen, Module &amp; Schleifen</strong></a>
-        <span></span>
+        <a class="nachbar vor" href="../../python/texte/"><span>Nächste Lektion</span><strong>4. Texte bearbeiten</strong></a>
       </nav>
     </main>
     <footer class="fuss">
@@ -289,5 +470,38 @@ Runde <span class="t-operator">=</span> <span class="t-zahl">0</span>
       <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
     </footer>
   </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
 </body>
 </html>

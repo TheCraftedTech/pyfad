@@ -96,6 +96,11 @@ try {
       titel: 'Python nachschlagen, Lektion für Lektion.',
       schilder: lektionen.map((l) => `${l.nummer} ${l.titel}`),
     },
+    spickzettel: {
+      zeile: 'Alle Befehle auf einer Seite',
+      titel: 'Python-Spickzettel',
+      schilder: ['print()', 'if', 'for', 'while', 'def', 'dict', 'class', 'tkinter'],
+    },
     konsole: {
       zeile: 'Ohne Installation',
       titel: 'Python-Konsole im Browser',
@@ -160,6 +165,36 @@ try {
   // Ohne den Footer ist kein Teil angeschnitten.
   await browser.js(`document.querySelector('.fuss').hidden = true`);
   await foto('konsole');
+
+  // Eine gelöste Aufgabe
+  const aufgabe = lektionen[1].eintraege.find((e) => e.id === 'aufgabe-drei-versuche') ?? null;
+  if (aufgabe) {
+    await oeffnen(adresse(lektionen[1].id, aufgabe.id));
+    await browser.js(`(() => { const f = document.querySelector('#${aufgabe.id} .editor-feld'); f.value = ${JSON.stringify(aufgabe.loesung)}; f.dispatchEvent(new Event('input')); document.querySelector('#${aufgabe.id} .knopf-pruefen').click(); })()`);
+    await browser.bisWahr(`document.querySelector('#${aufgabe.id} .pruefung')?.dataset.zustand === 'richtig'`, 90_000);
+    await browser.js(`document.querySelector('#${aufgabe.id} .pruefung').scrollIntoView({ block: 'end' })`);
+    await foto('aufgabe');
+  }
+
+  // Ein Fenster-Programm
+  const fensterLektion = lektionen.find((l) => l.eintraege.some((e) => e.id === 'projekt-taschenrechner'));
+  if (fensterLektion) {
+    await oeffnen(adresse(fensterLektion.id, 'projekt-taschenrechner'));
+    await browser.js(`document.querySelector('#projekt-taschenrechner .knopf-start').click()`);
+    await browser.bisWahr(`document.querySelector('#projekt-taschenrechner .tk-button') !== null`, 90_000);
+    for (const taste of ['7', '*', '6', '=']) {
+      await browser.js(`[...document.querySelectorAll('#projekt-taschenrechner .tk-button')].find((b) => b.textContent === '${taste}').click()`);
+      await warten(250);
+    }
+    await browser.js(`document.querySelector('#projekt-taschenrechner .fenster-bereich').scrollIntoView({ block: 'center' })`);
+    await foto('fenster');
+  }
+
+  // Die Suche
+  await oeffnen('');
+  await browser.js(`document.querySelector('[data-suche-oeffnen]').click()`);
+  await browser.senden('Input.insertText', { text: 'Schleife' });
+  await foto('suche');
 
   await browser.schema('dark');
   await beispielZeigen(lektionen[1]);

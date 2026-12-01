@@ -1,0 +1,598 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Funktionen: def, return, Parameter – Pyfad</title>
+  <meta name="description" content="Funktionen in Python: def, Parameter, return, Standardwerte, Gültigkeitsbereich, *args, lambda und Rekursion. Mit Beispielen, Aufgaben und Quiz.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/funktionen/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Funktionen: def, return, Parameter – Pyfad">
+  <meta property="og:description" content="Funktionen in Python: def, Parameter, return, Standardwerte, Gültigkeitsbereich, *args, lambda und Rekursion. Mit Beispielen, Aufgaben und Quiz.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/funktionen/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/funktionen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Funktionen: def, return, Parameter – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Funktionen: def, return, Parameter – Pyfad">
+  <meta name="twitter:description" content="Funktionen in Python: def, Parameter, return, Standardwerte, Gültigkeitsbereich, *args, lambda und Rekursion. Mit Beispielen, Aufgaben und Quiz.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/funktionen.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/funktionen/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/",
+      "name": "Python Funktionen: def, return, Parameter – Pyfad",
+      "description": "Funktionen in Python: def, Parameter, return, Standardwerte, Gültigkeitsbereich, *args, lambda und Rekursion. Mit Beispielen, Aufgaben und Quiz.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/funktionen.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 6,
+      "teaches": [
+        "Funktionen definieren: def",
+        "Parameter: Werte übergeben",
+        "Ergebnisse zurückgeben: return",
+        "Standardwerte und benannte Argumente",
+        "Mehrere Werte zurückgeben",
+        "Gültigkeitsbereich: lokal und global",
+        "Funktionen dokumentieren",
+        "Beliebig viele Argumente: *args",
+        "lambda: kleine Funktionen",
+        "Rekursion"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Funktionen definieren: def",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#def",
+          "description": "Eine Funktion ist ein benannter Programmabschnitt. Mit def legst du ihn fest, mit Name und Klammern rufst du ihn auf, so oft du willst."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Parameter: Werte übergeben",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#parameter",
+          "description": "In die Klammern schreibst du Parameter. Das sind Variablen, die beim Aufruf mit den übergebenen Werten (Argumenten) gefüllt werden."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Ergebnisse zurückgeben: return",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#return",
+          "description": "return beendet die Funktion und gibt einen Wert an die Stelle des Aufrufs zurück. So kannst du mit dem Ergebnis weiterrechnen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Standardwerte und benannte Argumente",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#standardwerte",
+          "description": "Ein Parameter kann einen Standardwert haben; dann darf man ihn weglassen. Beim Aufruf kannst du Argumente auch mit Namen angeben, die Reihenfolge ist dann egal."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Mehrere Werte zurückgeben",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#mehrere-rueckgaben",
+          "description": "Mit Kommas gibst du mehrere Werte als Tupel zurück und entpackst sie beim Aufruf."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Gültigkeitsbereich: lokal und global",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#gueltigkeit",
+          "description": "Variablen, die in einer Funktion entstehen, sind lokal: Außerhalb gibt es sie nicht. Lesen kann eine Funktion auch Variablen von außen, zuweisen ändert aber nur die lokale."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Funktionen dokumentieren",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#docstring",
+          "description": "Ein Text in dreifachen Anführungszeichen direkt unter def heißt Docstring. help() zeigt ihn an. Typangaben wie x: int sind Hinweise für Leser."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Beliebig viele Argumente: *args",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#args-kwargs",
+          "description": "*name sammelt beliebig viele Argumente in einem Tupel, **name sammelt benannte Argumente in einem Wörterbuch."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "lambda: kleine Funktionen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#lambda",
+          "description": "lambda erzeugt eine kurze Funktion ohne Namen mit genau einem Ausdruck. Praktisch als key beim Sortieren."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Rekursion",
+          "url": "https://thecraftedtech.github.io/pyfad/python/funktionen/#rekursion",
+          "description": "Eine rekursive Funktion ruft sich selbst auf. Sie braucht immer einen Fall, in dem sie aufhört."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Eigene Funktionen",
+          "item": "https://thecraftedtech.github.io/pyfad/python/funktionen/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="funktionen">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/" aria-current="page"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+          <ul class="halte">
+            <li><a href="#def" data-ziel="def">Funktionen definieren: def</a></li>
+            <li><a href="#parameter" data-ziel="parameter">Parameter: Werte übergeben</a></li>
+            <li><a href="#return" data-ziel="return">Ergebnisse zurückgeben: return</a></li>
+            <li class="frage"><a href="#frage-return" data-ziel="frage-return" data-ziel-schluessel="funktionen/frage-return">Frage 1: print oder return</a></li>
+            <li><a href="#standardwerte" data-ziel="standardwerte">Standardwerte und benannte Argumente</a></li>
+            <li><a href="#mehrere-rueckgaben" data-ziel="mehrere-rueckgaben">Mehrere Werte zurückgeben</a></li>
+            <li><a href="#gueltigkeit" data-ziel="gueltigkeit">Gültigkeitsbereich: lokal und global</a></li>
+            <li><a href="#docstring" data-ziel="docstring">Funktionen dokumentieren</a></li>
+            <li><a href="#args-kwargs" data-ziel="args-kwargs">Beliebig viele Argumente: *args</a></li>
+            <li><a href="#lambda" data-ziel="lambda">lambda: kleine Funktionen</a></li>
+            <li><a href="#rekursion" data-ziel="rekursion">Rekursion</a></li>
+            <li class="frage"><a href="#frage-standardwert" data-ziel="frage-standardwert" data-ziel-schluessel="funktionen/frage-standardwert">Frage 2: Standardwerte</a></li>
+            <li class="aufgabe"><a href="#aufgabe-maximum" data-ziel="aufgabe-maximum" data-ziel-schluessel="funktionen/aufgabe-maximum">Aufgabe 14: Größte Zahl</a></li>
+            <li class="aufgabe"><a href="#aufgabe-primzahl" data-ziel="aufgabe-primzahl" data-ziel-schluessel="funktionen/aufgabe-primzahl">Aufgabe 15: Primzahl-Test</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 6 von 13</p>
+        <h1>Eigene Funktionen</h1>
+        <p class="vorspann">Code in Bausteine packen, Werte übergeben, Ergebnisse zurückgeben und Programme ordnen.</p>
+        <p class="umfang">10 Themen · 2 Aufgaben · 2 Fragen <span class="fortschritt nur-mit-js"><progress data-balken="funktionen" max="4" value="0" aria-label="Fortschritt in Lektion 6"></progress><span data-stand="funktionen"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="def" aria-labelledby="titel-def">
+        <h2 id="titel-def" tabindex="-1"><a href="#def">Funktionen definieren: def</a></h2>
+        <p>Eine Funktion ist ein benannter Programmabschnitt. Mit <code>def</code> legst du ihn fest, mit Name und Klammern rufst du ihn auf, so oft du willst.</p>
+        <p>Beim Festlegen passiert noch nichts. Erst der Aufruf führt den eingerückten Code aus.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    Anweisungen
+
+name()    <span class="t-kommentar"># Aufruf</span></code></pre>
+        <div class="beispiel" data-eintrag="def">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">trennlinie</span>():
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;-&quot;</span> <span class="t-operator">*</span> <span class="t-zahl">20</span>)
+
+trennlinie()
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Menü&quot;</span>)
+trennlinie()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code><span class="t-schluessel">def</span> <span class="t-name">trennlinie</span>():</code></dt><dd>Python merkt sich die Funktion, führt sie aber noch nicht aus.</dd></div>
+            <div><dt><code>trennlinie()</code></dt><dd>Der Aufruf springt in die Funktion und danach zurück.</dd></div>
+          </dl>
+        </details>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Ohne Klammern (<code>trennlinie</code>) wird die Funktion nicht aufgerufen.</p>
+      </section>
+      <section class="eintrag" id="parameter" aria-labelledby="titel-parameter">
+        <h2 id="titel-parameter" tabindex="-1"><a href="#parameter">Parameter: Werte übergeben</a></h2>
+        <p>In die Klammern schreibst du Parameter. Das sind Variablen, die beim Aufruf mit den übergebenen Werten (Argumenten) gefüllt werden.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(parameter1, parameter2):
+    Anweisungen
+
+name(wert1, wert2)</code></pre>
+        <div class="beispiel" data-eintrag="parameter">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">gruss</span>(name, mal):
+    <span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(mal):
+        <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;Hallo </span><span class="t-feld">{name}</span><span class="t-text">!&quot;</span>)
+
+gruss(<span class="t-text">&quot;Ada&quot;</span>, <span class="t-zahl">2</span>)
+gruss(<span class="t-text">&quot;Alan&quot;</span>, <span class="t-zahl">1</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Zu wenige oder zu viele Argumente ergeben einen <code>TypeError</code>.</p>
+      </section>
+      <section class="eintrag" id="return" aria-labelledby="titel-return">
+        <h2 id="titel-return" tabindex="-1"><a href="#return">Ergebnisse zurückgeben: return</a></h2>
+        <p><code>return</code> beendet die Funktion und gibt einen Wert an die Stelle des Aufrufs zurück. So kannst du mit dem Ergebnis weiterrechnen.</p>
+        <p class="merke"><strong>Merke:</strong> <code>print()</code> zeigt etwas an, <code>return</code> gibt etwas zurück. Das ist nicht dasselbe.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(x):
+    <span class="t-schluessel">return</span> ergebnis
+
+wert <span class="t-operator">=</span> name(<span class="t-zahl">5</span>)</code></pre>
+        <div class="beispiel" data-eintrag="return">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">quadrat</span>(x):
+    <span class="t-schluessel">return</span> x <span class="t-operator">*</span> x
+
+<span class="t-schluessel">def</span> <span class="t-name">ist_gerade</span>(n):
+    <span class="t-schluessel">return</span> n <span class="t-operator">%</span> <span class="t-zahl">2</span> <span class="t-operator">==</span> <span class="t-zahl">0</span>
+
+a <span class="t-operator">=</span> quadrat(<span class="t-zahl">3</span>) <span class="t-operator">+</span> quadrat(<span class="t-zahl">4</span>)
+<span class="t-eingebaut">print</span>(a)
+<span class="t-eingebaut">print</span>(ist_gerade(a))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Eine Funktion ohne <code>return</code> liefert <code>None</code>. <code>x = print(&quot;a&quot;)</code> speichert also <code>None</code>.</p>
+        <p class="probier"><strong>Probier mal:</strong> Schreibe <code>kubik(x)</code>, die x hoch 3 zurückgibt.</p>
+      </section>
+      <section class="eintrag frage" id="frage-return" aria-labelledby="titel-frage-return">
+        <h2 id="titel-frage-return" tabindex="-1"><a href="#frage-return">Frage 1: print oder return</a></h2>
+        <div class="quiz" data-eintrag="frage-return">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">f</span>(x):
+    <span class="t-eingebaut">print</span>(x)
+    <span class="t-schluessel">return</span> x <span class="t-operator">+</span> <span class="t-zahl">1</span>
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Ende&quot;</span>)
+
+y <span class="t-operator">=</span> f(f(<span class="t-zahl">1</span>))
+<span class="t-eingebaut">print</span>(y)</code></pre>
+        </div>
+      </section>
+      <section class="eintrag" id="standardwerte" aria-labelledby="titel-standardwerte">
+        <h2 id="titel-standardwerte" tabindex="-1"><a href="#standardwerte">Standardwerte und benannte Argumente</a></h2>
+        <p>Ein Parameter kann einen Standardwert haben; dann darf man ihn weglassen. Beim Aufruf kannst du Argumente auch mit Namen angeben, die Reihenfolge ist dann egal.</p>
+        <p class="merke"><strong>Merke:</strong> Parameter mit Standardwert stehen hinter denen ohne.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(a, b<span class="t-operator">=</span><span class="t-zahl">10</span>):
+    <span class="t-schluessel">return</span> a <span class="t-operator">+</span> b
+
+name(<span class="t-zahl">1</span>)
+name(b<span class="t-operator">=</span><span class="t-zahl">2</span>, a<span class="t-operator">=</span><span class="t-zahl">3</span>)</code></pre>
+        <div class="beispiel" data-eintrag="standardwerte">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">preis</span>(betrag, mwst<span class="t-operator">=</span><span class="t-zahl">19</span>, waehrung<span class="t-operator">=</span><span class="t-text">&quot;€&quot;</span>):
+    brutto <span class="t-operator">=</span> betrag <span class="t-operator">*</span> (<span class="t-zahl">1</span> <span class="t-operator">+</span> mwst <span class="t-operator">/</span> <span class="t-zahl">100</span>)
+    <span class="t-schluessel">return</span> <span class="t-text">f&quot;</span><span class="t-feld">{brutto:.2f}</span><span class="t-text"> </span><span class="t-feld">{waehrung}</span><span class="t-text">&quot;</span>
+
+<span class="t-eingebaut">print</span>(preis(<span class="t-zahl">100</span>))
+<span class="t-eingebaut">print</span>(preis(<span class="t-zahl">100</span>, <span class="t-zahl">7</span>))
+<span class="t-eingebaut">print</span>(preis(<span class="t-zahl">100</span>, waehrung<span class="t-operator">=</span><span class="t-text">&quot;CHF&quot;</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="mehrere-rueckgaben" aria-labelledby="titel-mehrere-rueckgaben">
+        <h2 id="titel-mehrere-rueckgaben" tabindex="-1"><a href="#mehrere-rueckgaben">Mehrere Werte zurückgeben</a></h2>
+        <p>Mit Kommas gibst du mehrere Werte als Tupel zurück und entpackst sie beim Aufruf.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    <span class="t-schluessel">return</span> a, b
+
+x, y <span class="t-operator">=</span> name()</code></pre>
+        <div class="beispiel" data-eintrag="mehrere-rueckgaben">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">zeit</span>(sekunden):
+    minuten <span class="t-operator">=</span> sekunden <span class="t-operator">//</span> <span class="t-zahl">60</span>
+    rest <span class="t-operator">=</span> sekunden <span class="t-operator">%</span> <span class="t-zahl">60</span>
+    <span class="t-schluessel">return</span> minuten, rest
+
+m, s <span class="t-operator">=</span> zeit(<span class="t-zahl">200</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{m}</span><span class="t-text"> min </span><span class="t-feld">{s}</span><span class="t-text"> s&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="gueltigkeit" aria-labelledby="titel-gueltigkeit">
+        <h2 id="titel-gueltigkeit" tabindex="-1"><a href="#gueltigkeit">Gültigkeitsbereich: lokal und global</a></h2>
+        <p>Variablen, die in einer Funktion entstehen, sind lokal: Außerhalb gibt es sie nicht. Lesen kann eine Funktion auch Variablen von außen, zuweisen ändert aber nur die lokale.</p>
+        <p class="merke"><strong>Merke:</strong> Besser als <code>global</code>: Werte als Parameter übergeben und mit <code>return</code> zurückgeben.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    lokal <span class="t-operator">=</span> <span class="t-zahl">1</span>
+    <span class="t-schluessel">global</span> zaehler    <span class="t-kommentar"># nur wenn wirklich nötig</span></code></pre>
+        <div class="beispiel" data-eintrag="gueltigkeit">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>x <span class="t-operator">=</span> <span class="t-text">&quot;außen&quot;</span>
+
+<span class="t-schluessel">def</span> <span class="t-name">zeigen</span>():
+    x <span class="t-operator">=</span> <span class="t-text">&quot;innen&quot;</span>
+    <span class="t-eingebaut">print</span>(x)
+
+zeigen()
+<span class="t-eingebaut">print</span>(x)
+
+zaehler <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+<span class="t-schluessel">def</span> <span class="t-name">hochzaehlen</span>():
+    <span class="t-schluessel">global</span> zaehler
+    zaehler <span class="t-operator">+=</span> <span class="t-zahl">1</span>
+
+hochzaehlen()
+hochzaehlen()
+<span class="t-eingebaut">print</span>(zaehler)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="docstring" aria-labelledby="titel-docstring">
+        <h2 id="titel-docstring" tabindex="-1"><a href="#docstring">Funktionen dokumentieren</a></h2>
+        <p>Ein Text in dreifachen Anführungszeichen direkt unter <code>def</code> heißt Docstring. <code>help()</code> zeigt ihn an. Typangaben wie <code>x: int</code> sind Hinweise für Leser.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(x: <span class="t-eingebaut">int</span>) <span class="t-operator">-&gt;</span> <span class="t-eingebaut">int</span>:
+    <span class="t-text">&quot;&quot;&quot;Kurze Beschreibung.&quot;&quot;&quot;</span>
+    <span class="t-schluessel">return</span> x</code></pre>
+        <div class="beispiel" data-eintrag="docstring">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">flaeche</span>(breite: <span class="t-eingebaut">float</span>, hoehe: <span class="t-eingebaut">float</span>) <span class="t-operator">-&gt;</span> <span class="t-eingebaut">float</span>:
+    <span class="t-text">&quot;&quot;&quot;Berechnet die Fläche eines Rechtecks.&quot;&quot;&quot;</span>
+    <span class="t-schluessel">return</span> breite <span class="t-operator">*</span> hoehe
+
+<span class="t-eingebaut">print</span>(flaeche(<span class="t-zahl">3</span>, <span class="t-zahl">4</span>))
+<span class="t-eingebaut">print</span>(flaeche.__doc__)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="args-kwargs" aria-labelledby="titel-args-kwargs">
+        <h2 id="titel-args-kwargs" tabindex="-1"><a href="#args-kwargs">Beliebig viele Argumente: *args</a></h2>
+        <p><code>*name</code> sammelt beliebig viele Argumente in einem Tupel, <code>**name</code> sammelt benannte Argumente in einem Wörterbuch.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(<span class="t-operator">*</span>args, <span class="t-operator">**</span>kwargs):
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="args-kwargs">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">summe</span>(<span class="t-operator">*</span>zahlen):
+    <span class="t-schluessel">return</span> <span class="t-eingebaut">sum</span>(zahlen)
+
+<span class="t-eingebaut">print</span>(summe(<span class="t-zahl">1</span>, <span class="t-zahl">2</span>))
+<span class="t-eingebaut">print</span>(summe(<span class="t-zahl">1</span>, <span class="t-zahl">2</span>, <span class="t-zahl">3</span>, <span class="t-zahl">4</span>))
+
+<span class="t-schluessel">def</span> <span class="t-name">profil</span>(<span class="t-operator">**</span>angaben):
+    <span class="t-schluessel">for</span> schluessel, wert <span class="t-schluessel">in</span> angaben.items():
+        <span class="t-eingebaut">print</span>(schluessel, <span class="t-text">&quot;=&quot;</span>, wert)
+
+profil(name<span class="t-operator">=</span><span class="t-text">&quot;Ada&quot;</span>, alter<span class="t-operator">=</span><span class="t-zahl">36</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="lambda" aria-labelledby="titel-lambda">
+        <h2 id="titel-lambda" tabindex="-1"><a href="#lambda">lambda: kleine Funktionen</a></h2>
+        <p><code>lambda</code> erzeugt eine kurze Funktion ohne Namen mit genau einem Ausdruck. Praktisch als <code>key</code> beim Sortieren.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">lambda</span> x: ausdruck
+<span class="t-eingebaut">sorted</span>(liste, key<span class="t-operator">=</span><span class="t-schluessel">lambda</span> x: x[<span class="t-zahl">1</span>])</code></pre>
+        <div class="beispiel" data-eintrag="lambda">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>leute <span class="t-operator">=</span> [(<span class="t-text">&quot;Ada&quot;</span>, <span class="t-zahl">36</span>), (<span class="t-text">&quot;Bo&quot;</span>, <span class="t-zahl">19</span>), (<span class="t-text">&quot;Cem&quot;</span>, <span class="t-zahl">27</span>)]
+
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">sorted</span>(leute, key<span class="t-operator">=</span><span class="t-schluessel">lambda</span> person: person[<span class="t-zahl">1</span>]))
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">max</span>(leute, key<span class="t-operator">=</span><span class="t-schluessel">lambda</span> person: person[<span class="t-zahl">1</span>]))
+
+verdoppeln <span class="t-operator">=</span> <span class="t-schluessel">lambda</span> x: x <span class="t-operator">*</span> <span class="t-zahl">2</span>
+<span class="t-eingebaut">print</span>(verdoppeln(<span class="t-zahl">21</span>))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="rekursion" aria-labelledby="titel-rekursion">
+        <h2 id="titel-rekursion" tabindex="-1"><a href="#rekursion">Rekursion</a></h2>
+        <p>Eine rekursive Funktion ruft sich selbst auf. Sie braucht immer einen Fall, in dem sie aufhört.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">f</span>(n):
+    <span class="t-schluessel">if</span> n <span class="t-operator">==</span> <span class="t-zahl">0</span>:          <span class="t-kommentar"># Abbruch</span>
+        <span class="t-schluessel">return</span> <span class="t-zahl">1</span>
+    <span class="t-schluessel">return</span> n <span class="t-operator">*</span> f(n <span class="t-operator">-</span> <span class="t-zahl">1</span>)</code></pre>
+        <div class="beispiel" data-eintrag="rekursion">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">fakultaet</span>(n):
+    <span class="t-schluessel">if</span> n <span class="t-operator">&lt;=</span> <span class="t-zahl">1</span>:
+        <span class="t-schluessel">return</span> <span class="t-zahl">1</span>
+    <span class="t-schluessel">return</span> n <span class="t-operator">*</span> fakultaet(n <span class="t-operator">-</span> <span class="t-zahl">1</span>)
+
+<span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">1</span>, <span class="t-zahl">7</span>):
+    <span class="t-eingebaut">print</span>(i, fakultaet(i))</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Fehlt der Abbruchfall, endet es mit einem <code>RecursionError</code>.</p>
+      </section>
+      <section class="eintrag frage" id="frage-standardwert" aria-labelledby="titel-frage-standardwert">
+        <h2 id="titel-frage-standardwert" tabindex="-1"><a href="#frage-standardwert">Frage 2: Standardwerte</a></h2>
+        <div class="quiz" data-eintrag="frage-standardwert">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">f</span>(a, b<span class="t-operator">=</span><span class="t-zahl">2</span>, c<span class="t-operator">=</span><span class="t-zahl">3</span>):
+    <span class="t-schluessel">return</span> a <span class="t-operator">+</span> b <span class="t-operator">*</span> c
+
+<span class="t-eingebaut">print</span>(f(<span class="t-zahl">1</span>))
+<span class="t-eingebaut">print</span>(f(<span class="t-zahl">1</span>, c<span class="t-operator">=</span><span class="t-zahl">10</span>))</code></pre>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-maximum" aria-labelledby="titel-aufgabe-maximum">
+        <h2 id="titel-aufgabe-maximum" tabindex="-1"><a href="#aufgabe-maximum">Aufgabe 14: Größte Zahl</a></h2>
+        <p>Schreibe eine Funktion <code>groesste(a, b, c)</code>, die die größte der drei Zahlen mit <code>return</code> zurückgibt, ohne <code>max()</code> zu benutzen. Lies danach drei Zahlen ein und gib das Ergebnis aus.</p>
+        <div class="beispiel" data-eintrag="aufgabe-maximum">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-primzahl" aria-labelledby="titel-aufgabe-primzahl">
+        <h2 id="titel-aufgabe-primzahl" tabindex="-1"><a href="#aufgabe-primzahl">Aufgabe 15: Primzahl-Test</a></h2>
+        <p>Schreibe eine Funktion <code>ist_prim(n)</code>, die <code>True</code> zurückgibt, wenn n eine Primzahl ist, sonst <code>False</code>. Lies eine Zahl ein und gib „Primzahl“ oder „zusammengesetzt“ aus. Zahlen unter 2 sind keine Primzahlen.</p>
+        <div class="beispiel" data-eintrag="aufgabe-primzahl">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/listen-tupel/"><span>Vorherige Lektion</span><strong>5. Listen meistern &amp; Tupel</strong></a>
+        <a class="nachbar vor" href="../../python/woerterbuecher/"><span>Nächste Lektion</span><strong>7. Wörterbücher &amp; Mengen</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

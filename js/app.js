@@ -1,22 +1,23 @@
-// Macht die fertig erzeugten Seiten lebendig: ausführbare Beispiele, Suche, Menü.
+// Macht die fertig erzeugten Seiten lebendig: Beispiele, Aufgaben, Fragen, Suche, Fortschritt.
 import rohdaten from '../lektionen/index.js';
-import { adresse, aufbereiten, KONSOLE } from './inhalte.js';
-import { indexBauen, suchen } from './suche.js';
+import { adresse, aufbereiten, lernziele, KONSOLE } from './inhalte.js';
+import { dokumente } from './suche.js';
+import { suchfensterEinrichten } from './suchfenster.js';
+import { tastenEinrichten } from './tasten.js';
 import { el } from './dom.js';
 import { beispielErstellen } from './beispiel.js';
+import { aufgabenWerkzeuge } from './aufgabe.js';
+import { frageErstellen } from './frage.js';
 import { speicherFuer } from './speicher.js';
 import { themaEinrichten } from './thema.js';
-import { MOEGLICH } from './moeglichkeiten.js';
+import { fortschritt } from './fortschritt.js';
+import { MOEGLICH, seitenDokumente } from './moeglichkeiten.js';
 
 const { lektionen } = aufbereiten(rohdaten);
-const suchIndex = indexBauen(lektionen);
 const { wurzel, lektion: lektionsId, seite: seitenArt } = document.body.dataset;
 
 const seite = document.querySelector('.seite');
 const pfad = document.querySelector('#pfad');
-const trefferListe = document.querySelector('#treffer');
-const trefferStatus = document.querySelector('#treffer-status');
-const suchFeld = document.querySelector('#suche');
 const leiste = document.querySelector('#leiste');
 const menueKnopf = document.querySelector('#menue');
 const schleier = document.querySelector('#schleier');
@@ -30,17 +31,20 @@ if (location.hash.startsWith('#/')) {
   if (ziel) location.replace(wurzel + adresse(ziel.id, eintragsId));
 }
 
-/* ── Beispiele ──────────────────────────────────────────────────────── */
+/* ── Beispiele, Aufgaben und Fragen ─────────────────────────────────── */
 
 const lektion = lektionen.find((l) => l.id === lektionsId);
-
 const eintraege = seitenArt === 'moeglichkeiten' ? MOEGLICH : (lektion?.eintraege ?? []);
 const bereich = lektion?.id ?? seitenArt;
 
-for (const platz of document.querySelectorAll('.beispiel[data-eintrag]')) {
+for (const platz of document.querySelectorAll('[data-eintrag]')) {
   const eintrag = eintraege.find((e) => e.id === platz.dataset.eintrag);
   if (!eintrag) continue;
   const schluessel = `${bereich}/${eintrag.id}`;
+  if (eintrag.art === 'frage') {
+    platz.replaceWith(frageErstellen({ eintrag, schluessel }));
+    continue;
+  }
   const optionen =
     eintrag.art === 'aufgabe'
       ? {
@@ -48,6 +52,7 @@ for (const platz of document.querySelectorAll('.beispiel[data-eintrag]')) {
           speicher: speicherFuer(schluessel, () => localStorage),
           ueberschrift: 'Deine Lösung',
           nachfrage: 'Deine Lösung löschen und neu beginnen?',
+          werkzeuge: aufgabenWerkzeuge({ eintrag, schluessel }),
         }
       : { speicher: speicherFuer(schluessel) };
   platz.replaceWith(beispielErstellen({ eintrag, ...optionen }));
@@ -65,22 +70,80 @@ if (konsolenPlatz) {
   );
 }
 
+/* ── Fortschritt ────────────────────────────────────────────────────── */
+
+const ziele = new Map(lektionen.map((l) => [l.id, lernziele(l)]));
+
+fortschritt.beobachten(() => {
+  let alle = 0;
+  let geschafft = 0;
+  for (const [id, liste] of ziele) {
+    const fertig = liste.filter(fortschritt.geschafft).length;
+    alle += liste.length;
+    geschafft += fertig;
+    for (const feld of document.querySelectorAll(`[data-stand="${id}"]`)) {
+      feld.textContent = liste.length ? `${fertig}/${liste.length}` : '';
+      feld.closest('[data-lektion-kasten]')?.classList.toggle('komplett', liste.length > 0 && fertig === liste.length);
+    }
+    for (const balken of document.querySelectorAll(`progress[data-balken="${id}"]`)) balken.value = fertig;
+  }
+  for (const link of document.querySelectorAll('[data-ziel-schluessel]')) {
+    const erledigt = fortschritt.geschafft(link.dataset.zielSchluessel);
+    link.classList.toggle('erledigt', erledigt);
+    link.title = erledigt ? 'Gelöst' : '';
+  }
+
+  const gesamt = document.querySelector('#gesamtstand');
+  if (gesamt) {
+    gesamt.hidden = false;
+    gesamt.querySelector('progress').max = alle;
+    gesamt.querySelector('progress').value = geschafft;
+    gesamt.querySelector('span').textContent = `${geschafft} von ${alle} Aufgaben und Fragen gelöst`;
+    gesamt.querySelector('button').hidden = geschafft === 0;
+    const naechste = lektionen.find((l) => ziele.get(l.id).some((z) => !fortschritt.geschafft(z)));
+    const weiter = document.querySelector('#weiterlernen');
+    if (weiter) {
+      const ziel = (geschafft > 0 && naechste) || lektionen[0];
+      weiter.href = wurzel + adresse(ziel.id);
+      weiter.textContent = !geschafft
+        ? 'Bei Lektion 1 anfangen'
+        : naechste
+          ? `Weiter mit Lektion ${naechste.nummer}`
+          : 'Alles gelöst! Von vorn ansehen';
+    }
+  }
+});
+document.querySelector('#gesamtstand button')?.addEventListener('click', () => {
+  if (window.confirm('Alle Häkchen löschen? Deine Lösungen im Code-Feld bleiben erhalten.')) fortschritt.loeschen();
+});
+window.addEventListener('storage', () => fortschritt.neuLesen());
+
 /* ── Standort im Pfad ───────────────────────────────────────────────── */
 
-const abschnitte = [...document.querySelectorAll('.eintrag')];
+const bereiche = [...document.querySelectorAll('.eintrag')];
 
 function standortMarkieren() {
-  if (!abschnitte.length) return;
+  if (!bereiche.length) return;
   const amEnde = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const gewaehlt = abschnitte.find((a) => `#${a.id}` === location.hash);
+  const gewaehlt = bereiche.find((a) => `#${a.id}` === location.hash);
   const gewaehltSichtbar = gewaehlt && gewaehlt.getBoundingClientRect().top < window.innerHeight / 2;
   // Am Seitenende erreichen die letzten Einträge den oberen Rand nicht mehr.
   const aktuell = amEnde
-    ? (gewaehltSichtbar ? gewaehlt : abschnitte.at(-1))
-    : (abschnitte.findLast((a) => a.getBoundingClientRect().top < 160) ?? abschnitte[0]);
+    ? gewaehltSichtbar
+      ? gewaehlt
+      : bereiche.at(-1)
+    : (bereiche.findLast((a) => a.getBoundingClientRect().top < 160) ?? bereiche[0]);
   for (const link of pfad.querySelectorAll('[data-ziel]')) {
-    if (link.dataset.ziel === aktuell.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    const hier = link.dataset.ziel === aktuell.id;
+    if (hier && !link.hasAttribute('aria-current')) {
+      link.setAttribute('aria-current', 'location');
+      // Den Eintrag in der Seitenleiste sichtbar halten, ohne die Seite zu bewegen.
+      const l = link.getBoundingClientRect();
+      const r = leiste.getBoundingClientRect();
+      if (l.top < r.top + 60 || l.bottom > r.bottom - 60) leiste.scrollTop += l.top - r.top - r.height / 2;
+    } else if (!hier) {
+      link.removeAttribute('aria-current');
+    }
   }
 }
 
@@ -97,14 +160,17 @@ window.addEventListener(
 );
 
 // Durch die Beispiele ändert sich die Höhe: die verlinkte Stelle erneut anspringen.
-const ziel = abschnitte.find((a) => `#${a.id}` === location.hash);
-if (ziel) {
-  ziel.scrollIntoView({ behavior: 'instant' });
-  document.fonts.ready.then(() => ziel.scrollIntoView({ behavior: 'instant' }));
+const verlinkt = bereiche.find((a) => `#${a.id}` === location.hash);
+if (verlinkt) {
+  verlinkt.scrollIntoView({ behavior: 'instant' });
+  document.fonts.ready.then(() => verlinkt.scrollIntoView({ behavior: 'instant' }));
+} else {
+  pfad.querySelector('.station.offen')?.scrollIntoView({ block: 'nearest' });
 }
 standortMarkieren();
+window.addEventListener('hashchange', standortMarkieren);
 
-/* ── Menü ───────────────────────────────────────────────────────────── */
+/* ── Menü, Suche und Tasten ─────────────────────────────────────────── */
 
 function leisteSetzen(offen) {
   document.body.classList.toggle('leiste-offen', offen);
@@ -117,74 +183,18 @@ menueKnopf.addEventListener('click', () => leisteSetzen(!document.body.classList
 schleier.addEventListener('click', () => leisteSetzen(false));
 schmal.addEventListener('change', () => leisteSetzen(false));
 leiste.addEventListener('click', (ereignis) => {
-  if (!ereignis.target.closest('a')) return;
-  leisteSetzen(false);
-  // Erst nach dem Sprung leeren, sonst verschwindet der Link vor der Navigation.
-  setTimeout(sucheLeeren);
+  if (ereignis.target.closest('a, [data-suche-oeffnen]')) leisteSetzen(false);
 });
-window.addEventListener('hashchange', standortMarkieren);
 
-/* ── Suche ──────────────────────────────────────────────────────────── */
-
-function sucheZeigen() {
-  const anfrage = suchFeld.value.trim();
-  pfad.hidden = anfrage !== '';
-  trefferListe.hidden = anfrage === '';
-  if (!anfrage) {
-    trefferStatus.textContent = '';
-    trefferListe.replaceChildren();
-    return;
-  }
-  const treffer = suchen(suchIndex, anfrage);
-  trefferStatus.textContent = treffer.length
-    ? `${treffer.length} Treffer`
-    : 'Nichts gefunden. Versuche ein kürzeres Wort oder einen Befehl wie print.';
-  trefferListe.replaceChildren(
-    ...treffer.map(({ lektion: l, eintrag }) =>
-      el(
-        'li',
-        {},
-        el(
-          'a',
-          { href: wurzel + adresse(l.id, eintrag.id) },
-          el('strong', {}, eintrag.titel),
-          el('span', {}, `Lektion ${l.nummer}: ${l.titel}`),
-        ),
-      ),
-    ),
-  );
-}
-
-function sucheLeeren() {
-  suchFeld.value = '';
-  sucheZeigen();
-}
-
-suchFeld.addEventListener('input', sucheZeigen);
-suchFeld.addEventListener('keydown', (ereignis) => {
-  if (ereignis.key === 'Enter') {
-    trefferListe.querySelector('a')?.click();
-  } else if (ereignis.key === 'ArrowDown') {
-    ereignis.preventDefault();
-    trefferListe.querySelector('a')?.focus();
-  } else if (ereignis.key === 'Escape' && suchFeld.value) {
-    ereignis.preventDefault();
-    ereignis.stopPropagation();
-    sucheLeeren();
-  }
-});
-sucheZeigen(); // der Browser kann das Feld beim Zurückgehen wieder ausfüllen
-
-document.addEventListener('keydown', (ereignis) => {
-  const tippt = ereignis.target.closest?.('input, textarea, [contenteditable]');
-  if (ereignis.key === '/' && !tippt && !ereignis.ctrlKey && !ereignis.metaKey) {
-    ereignis.preventDefault();
-    if (schmal.matches) leisteSetzen(true);
-    suchFeld.focus();
-  } else if (ereignis.key === 'Escape' && document.body.classList.contains('leiste-offen')) {
+const suche = suchfensterEinrichten({ docs: dokumente(lektionen, seitenDokumente()), wurzel });
+tastenEinrichten({
+  suche,
+  wurzel,
+  menueSchliessen: () => {
+    if (!document.body.classList.contains('leiste-offen')) return;
     leisteSetzen(false);
     menueKnopf.focus();
-  }
+  },
 });
 
 /* ── Hell und dunkel, Footer-Karte passend dazu ─────────────────────── */
@@ -195,4 +205,5 @@ themaEinrichten((thema) => {
   if (karte.getAttribute('src') !== adresseKarte) karte.src = adresseKarte;
 });
 
+// Knöpfe, die ohne JavaScript nichts täten, erst jetzt zeigen.
 document.documentElement.classList.add('bereit');

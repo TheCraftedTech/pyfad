@@ -2,53 +2,74 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import rohdaten from '../lektionen/index.js';
 import { aufbereiten } from '../js/inhalte.js';
-import { indexBauen, normalisieren, suchen } from '../js/suche.js';
+import { abstand, ausschnitt, dokumente, hervorheben, indexBauen, normalisieren, suchen } from '../js/suche.js';
+import { seitenDokumente } from '../js/moeglichkeiten.js';
 
-// Eigene Probedaten: So bleiben die Tests gültig, wenn sich die Lektionen ändern.
-const eintrag = (id, titel, weiteres = {}) => ({ id, titel, erklaerung: '-', syntax: '-', beispiel: '-', ...weiteres });
-const probe = aufbereiten([
-  {
-    id: 'probe',
-    titel: 'Probe',
-    eintraege: [
-      eintrag('zaehlen', 'Zählen', { stichworte: ['länge'] }),
-      eintrag('range', 'range()', { erklaerung: 'Erzeugt eine Zahlenfolge zum Zählen.' }),
-      eintrag('schleife', 'else bei Schleifen', { syntax: 'for x in range(3):' }),
-      eintrag('tabelle', 'Tabelle', { tabelle: { kopf: ['Zeichen'], zeilen: [['Modulo']] }, hinweis: 'Merkwort' }),
-      { art: 'aufgabe', id: 'raten', titel: 'Raten', erklaerung: 'Ein Spiel.', punkte: ['Der Würfel entscheidet.'] },
-    ],
-  },
-]).lektionen;
-const index = indexBauen(probe);
-const ids = (anfrage) => suchen(index, anfrage).map((t) => t.eintrag.id);
+const index = indexBauen(dokumente(aufbereiten(rohdaten).lektionen, seitenDokumente()));
+const urls = (anfrage, wieViele = 12) =>
+  suchen(index, anfrage)
+    .slice(0, wieViele)
+    .map((t) => t.dok.url.replace('python/', '').replace('/#', '/'));
 
-test('Titeltreffer stehen vorne', () => {
-  assert.equal(ids('range')[0], 'range');
-  assert.equal(ids('zähl')[0], 'zaehlen');
+/** Jede dieser Seiten muss unter den ersten Treffern sein. */
+const erwartet = (anfrage, ziele, wieViele = 12) => {
+  const gefunden = urls(anfrage, wieViele);
+  for (const ziel of ziele) assert.ok(gefunden.includes(ziel), `»${anfrage}« findet ${ziel} nicht: ${gefunden.join(', ')}`);
+};
+
+test('»Schleife« findet while, for und break', () => {
+  erwartet('Schleife', ['bedingungen-schleifen/while', 'bedingungen-schleifen/for-range', 'bedingungen-schleifen/break-continue']);
+});
+
+test('Alltagsbegriffe führen zum Befehl', () => {
+  erwartet('Bedingung', ['erste-schritte/if-else', 'bedingungen-schleifen/and-or']);
+  erwartet('Zufall', ['bedingungen-schleifen/module-random', 'module/random-mehr'], 6);
+  erwartet('warten', ['listen-wahrheitswerte/time-sleep'], 6);
+  erwartet('Wörterbuch', ['woerterbuecher/dict'], 4);
+  erwartet('Fenster', ['gui-fenster/fenster'], 4);
+  erwartet('Knopf', ['gui-fenster/button'], 4);
+  erwartet('zeichnen', ['gui-projekte/canvas'], 4);
+  erwartet('sortieren', ['listen-tupel/sortieren'], 4);
+  erwartet('Fehler abfangen', ['bedingungen-schleifen/try-except'], 6);
+  erwartet('Text zerlegen', ['texte/split-join'], 6);
+  erwartet('speichern Datei', ['dateien/schreiben'], 8);
+});
+
+test('der genaue Befehl steht ganz vorne', () => {
+  assert.equal(urls('while')[0], 'bedingungen-schleifen/while');
+  assert.equal(urls('append')[0], 'listen-wahrheitswerte/listen-aendern');
+  assert.match(urls('print()')[0], /erste-schritte\/print/);
+  assert.equal(urls('lambda')[0], 'funktionen/lambda');
+  assert.equal(urls('Canvas')[0], 'gui-projekte/canvas');
+});
+
+test('Tippfehler werden verziehen, Unsinn nicht', () => {
+  erwartet('whlie', ['bedingungen-schleifen/while'], 4);
+  erwartet('Funktoin', ['funktionen/def'], 12);
+  assert.deepEqual(urls('qqqqzzzz'), []);
+  assert.deepEqual(urls('   '), []);
+});
+
+test('Zeichen, kurze Wörter und mehrere Begriffe', () => {
+  erwartet('==', ['erste-schritte/vergleichsoperatoren'], 8);
+  erwartet('if', ['erste-schritte/if-else'], 4);
+  erwartet('for range', ['bedingungen-schleifen/for-range'], 3);
+  assert.deepEqual(urls('while quatschwort'), []);
 });
 
 test('Umlaute dürfen ausgeschrieben werden', () => {
   assert.equal(normalisieren('Länge Größe'), 'laenge groesse');
-  assert.deepEqual(ids('zählen'), ids('zaehlen'));
-  assert.deepEqual(ids('laenge'), ['zaehlen']);
+  assert.deepEqual(urls('zählen'), urls('zaehlen'));
 });
 
-test('alle Begriffe müssen vorkommen', () => {
-  assert.deepEqual(ids('for else'), ['schleife']);
-  assert.deepEqual(ids('range quatschwort'), []);
-  assert.deepEqual(ids('   '), []);
-});
-
-test('auch Tabellen, Merksätze und Aufgaben werden durchsucht', () => {
-  assert.deepEqual(ids('modulo'), ['tabelle']);
-  assert.deepEqual(ids('merkwort'), ['tabelle']);
-  assert.deepEqual(ids('würfel'), ['raten']);
-  assert.deepEqual(ids('aufgabe 1'), ['raten']);
-});
-
-test('wichtige Befehle der Lektionen werden gefunden', () => {
-  const echt = indexBauen(aufbereiten(rohdaten).lektionen);
-  for (const wort of ['print', 'input', 'if', 'while', 'for', 'range', 'random', 'try', 'break', 'sleep', 'boolean']) {
-    assert.ok(suchen(echt, wort).length, wort);
-  }
+test('Abstand, Ausschnitt und Hervorhebung', () => {
+  assert.equal(abstand('while', 'whlie'), 1);
+  assert.equal(abstand('abc', 'abc'), 0);
+  assert.equal(abstand('', 'ab'), 2);
+  const langtext = `${'Anfang '.repeat(30)}hier ist die Schleife ${'Ende '.repeat(30)}`;
+  assert.match(ausschnitt(langtext, 'schleife'), /^… .*Schleife.* …$/);
+  assert.deepEqual(
+    hervorheben('Eine Schleife läuft', 'schleife').filter(([, t]) => t),
+    [['Schleife', true]],
+  );
 });

@@ -77,7 +77,7 @@ test('jede Seite setzt das Design vor dem Zeichnen und hat den Umschalter', () =
   for (const [pfad, html] of dateien) {
     if (!pfad.endsWith('.html') || istWeiterleitung(html)) continue;
     assert.ok(html.indexOf('data-thema') < html.indexOf('rel="stylesheet"'), pfad);
-    assert.ok(html.includes('class="thema-knopf"'), pfad);
+    assert.match(html, /class="thema-knopf[^"]*"/, pfad);
   }
 });
 
@@ -105,4 +105,18 @@ test('alte Adressen leiten auf vorhandene Seiten und Einträge weiter', () => {
     if (anker) assert.ok(ziel.includes(`id="${anker}"`), `${alt}: Sprungziel fehlt`);
     assert.ok(!dateien.get('sitemap.xml').includes(`${config.adresse}${alt}<`), alt);
   }
+});
+
+test('keine Seite vergibt eine Kennung doppelt', () => {
+  for (const [pfad, html] of dateien) {
+    if (!pfad.endsWith('.html')) continue;
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], pfad);
+  }
+});
+
+test('Musterlösungen stehen nicht lesbar in den Seiten', () => {
+  const html = dateien.get('python/erste-schritte/index.html');
+  assert.ok(!html.includes('So kann man es lösen'));
+  assert.ok(!html.includes('Ergebnis2</span> <span class="t-operator">='));
 });

@@ -5,11 +5,15 @@ const KENNUNG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const PFLICHT = {
   theorie: ['titel', 'erklaerung', 'syntax', 'beispiel'],
   aufgabe: ['titel', 'erklaerung'],
+  frage: ['erklaerung'],
   folgt: ['titel', 'erklaerung'],
 };
-const AUFGABE_START = '# Schreibe hier dein Programm.\n';
 /** Diese Namen sind schon für Teile der Seite vergeben. */
-const RESERVIERT = new Set(['inhalt', 'leiste', 'menue', 'pfad', 'schleier', 'suche', 'treffer', 'treffer-status']);
+const RESERVIERT = new Set(
+  'inhalt leiste menue pfad schleier suchdialog hilfedialog trefferliste hilfe-titel gesamtstand weiterlernen'.split(' '),
+);
+const AUFGABE_START = '# Schreibe hier dein Programm.\n';
+export const STANDARDFRAGE = 'Was gibt dieser Code aus?';
 
 /** Startzustand der freien Konsole. */
 export const KONSOLE = {
@@ -33,7 +37,7 @@ export function adresse(lektionsId, eintragsId) {
 }
 
 /** Entfernt Leerzeilen am Anfang und Leerraum am Ende eines Code-Blocks. */
-export function codeSaeubern(code) {
+export function codeSaeubern(code = '') {
   return code
     .replace(/\r\n?/g, '\n')
     .replace(/^(?:[ \t]*\n)+/, '')
@@ -41,6 +45,68 @@ export function codeSaeubern(code) {
 }
 
 const istText = (wert) => typeof wert === 'string' && wert.trim() !== '';
+
+/** Fehlerbeschreibung zu einem Eintrag oder `null`, wenn alles passt. */
+function pruefeEintrag(eintrag, art) {
+  if (!Object.hasOwn(PFLICHT, art)) return 'unbekannte »art«.';
+  const fehlt = PFLICHT[art].filter((feld) => !istText(eintrag[feld]));
+  if (fehlt.length) return `es fehlt ${fehlt.map((f) => `»${f}«`).join(', ')}.`;
+  if (eintrag.tabelle && !eintrag.tabelle.zeilen?.every((z) => z.length === eintrag.tabelle.kopf?.length)) {
+    return 'jede Zeile der »tabelle« braucht so viele Felder wie der »kopf«.';
+  }
+  if (art === 'frage') {
+    if (eintrag.optionen) {
+      if (!(eintrag.optionen.length >= 2 && Number.isInteger(eintrag.richtig) && eintrag.optionen[eintrag.richtig])) {
+        return 'eine Auswahlfrage braucht mindestens zwei »optionen« und in »richtig« die Nummer ab 0.';
+      }
+    } else if (!istText(eintrag.antwort) || !istText(eintrag.code)) {
+      return 'eine Frage braucht »optionen« oder »code« mit »antwort«.';
+    }
+  }
+  if (art === 'aufgabe' && eintrag.pruefung && !istText(eintrag.loesung)) {
+    return 'zu einer »pruefung« gehört eine »loesung«.';
+  }
+  return null;
+}
+
+function eintragAufbereiten(eintrag, art, nummer) {
+  const titel = {
+    aufgabe: () => `Aufgabe ${nummer}: ${eintrag.titel}`,
+    frage: () => `Frage ${nummer}: ${eintrag.titel ?? STANDARDFRAGE}`,
+  }[art];
+  return {
+    art,
+    id: eintrag.id,
+    nummer: nummer || null,
+    titel: titel ? titel() : eintrag.titel,
+    erklaerung: eintrag.erklaerung,
+    stichworte: eintrag.stichworte ?? [],
+    punkte: eintrag.punkte ?? [],
+    tabelle: eintrag.tabelle ?? null,
+    hinweis: eintrag.hinweis ?? '',
+    schritte: eintrag.schritte ?? [],
+    fehler: eintrag.fehler ?? '',
+    probier: eintrag.probier ?? '',
+    syntax: art === 'theorie' ? codeSaeubern(eintrag.syntax) : '',
+    beispiel:
+      art === 'theorie'
+        ? codeSaeubern(eintrag.beispiel)
+        : art === 'aufgabe'
+          ? codeSaeubern(eintrag.start ?? AUFGABE_START)
+          : '',
+    eingabe: eintrag.eingabe ?? '',
+    // Aufgaben
+    tipps: eintrag.tipps ?? [],
+    loesung: codeSaeubern(eintrag.loesung),
+    pruefung: eintrag.pruefung ?? null,
+    // Fragen
+    frage: art === 'frage' ? (eintrag.frage ?? STANDARDFRAGE) : '',
+    code: codeSaeubern(eintrag.code),
+    optionen: eintrag.optionen ?? null,
+    richtig: eintrag.richtig ?? null,
+    antwort: eintrag.antwort ?? '',
+  };
+}
 
 /**
  * @param {unknown[]} rohdaten Liste aus lektionen/index.js
@@ -70,6 +136,7 @@ export function aufbereiten(rohdaten) {
 
     const eintragsIds = new Set();
     const eintraege = [];
+    let fragen = 0; // Fragen zählen je Lektion
     roh.eintraege.forEach((eintrag, i) => {
       const wo = `${ort}, Eintrag ${i + 1}${eintrag?.id ? ` (${eintrag.id})` : ''}`;
       if (!eintrag || !KENNUNG.test(eintrag.id ?? '') || RESERVIERT.has(eintrag.id)) {
@@ -81,46 +148,22 @@ export function aufbereiten(rohdaten) {
         return;
       }
       const art = eintrag.art ?? 'theorie';
-      if (!Object.hasOwn(PFLICHT, art)) {
-        fehler.push(`${wo}: unbekannte »art«.`);
-        return;
-      }
-      const fehlt = PFLICHT[art].filter((feld) => !istText(eintrag[feld]));
-      if (eintrag.tabelle && !eintrag.tabelle.zeilen?.every((z) => z.length === eintrag.tabelle.kopf?.length)) {
-        fehler.push(`${wo}: jede Zeile der »tabelle« braucht so viele Felder wie der »kopf«.`);
-        return;
-      }
-      if (fehlt.length) {
-        fehler.push(`${wo}: es fehlt ${fehlt.map((f) => `»${f}«`).join(', ')}.`);
+      const problem = pruefeEintrag(eintrag, art);
+      if (problem) {
+        fehler.push(`${wo}: ${problem}`);
         return;
       }
       eintragsIds.add(eintrag.id);
-      const nummer = art === 'aufgabe' ? ++aufgaben : null;
-      eintraege.push({
-        art,
-        id: eintrag.id,
-        nummer,
-        titel: nummer ? `Aufgabe ${nummer}: ${eintrag.titel}` : eintrag.titel,
-        erklaerung: eintrag.erklaerung,
-        punkte: eintrag.punkte ?? [],
-        tabelle: eintrag.tabelle ?? null,
-        hinweis: eintrag.hinweis ?? '',
-        stichworte: eintrag.stichworte ?? [],
-        syntax: art === 'theorie' ? codeSaeubern(eintrag.syntax) : '',
-        beispiel:
-          art === 'theorie'
-            ? codeSaeubern(eintrag.beispiel)
-            : art === 'aufgabe'
-              ? codeSaeubern(eintrag.start ?? AUFGABE_START)
-              : '',
-        eingabe: eintrag.eingabe ?? '',
-      });
+      const nummer = art === 'aufgabe' ? ++aufgaben : art === 'frage' ? ++fragen : 0;
+      eintraege.push(eintragAufbereiten(eintrag, art, nummer));
     });
 
     const beschreibung = roh.beschreibung ?? '';
+    const themen = eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel);
     lektionen.push({
       id: roh.id,
       nummer: lektionen.length + 1,
+      abschnitt: roh.abschnitt ?? 'Weitere Themen',
       titel: roh.titel,
       beschreibung,
       // Titel und Beschreibung für Suchmaschinen; ohne Angabe aus den Inhalten gebildet.
@@ -128,11 +171,28 @@ export function aufbereiten(rohdaten) {
         titel: roh.seo?.titel ?? `Python ${roh.titel} mit Beispielen – Pyfad`,
         beschreibung:
           roh.seo?.beschreibung ??
-          `${beschreibung} Mit Beispielen zum Ausführen im Browser: ${eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel).join(', ')}.`.trim(),
+          `${beschreibung} Mit Beispielen zum Ausführen im Browser: ${themen.join(', ')}.`.trim(),
       },
       eintraege,
     });
   });
 
   return { lektionen, fehler };
+}
+
+/** Aufeinanderfolgende Lektionen mit demselben Abschnitt. */
+export function abschnitte(lektionen) {
+  const gruppen = [];
+  for (const lektion of lektionen) {
+    if (gruppen.at(-1)?.name !== lektion.abschnitt) gruppen.push({ name: lektion.abschnitt, lektionen: [] });
+    gruppen.at(-1).lektionen.push(lektion);
+  }
+  return gruppen;
+}
+
+/** Schlüssel aller Einträge einer Lektion, die man abhaken kann. */
+export function lernziele(lektion) {
+  return lektion.eintraege
+    .filter((e) => e.art === 'frage' || (e.art === 'aufgabe' && e.pruefung))
+    .map((e) => `${lektion.id}/${e.id}`);
 }

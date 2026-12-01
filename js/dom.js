@@ -9,3 +9,8 @@ export function el(name, attribute = {}, ...kinder) {
   element.append(...kinder.flat().filter((kind) => ![false, null, undefined, 0, ''].includes(kind)));
   return element;
 }
+
+/** Text mit `Code` in Backticks als Knotenliste, ohne innerHTML. */
+export function mitCode(text) {
+  return text.split(/`([^`]+)`/).map((teil, i) => (i % 2 ? el('code', {}, teil) : document.createTextNode(teil)));
+}

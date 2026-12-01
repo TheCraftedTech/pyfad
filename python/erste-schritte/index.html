@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Python Grundlagen: Variablen, print, input, if – Pyfad</title>
-  <meta name="description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), if, elif und else. Mit Beispielen und Aufgaben.">
+  <meta name="description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), f-Strings, if, elif und else. Mit Aufgaben und Quiz.">
   <meta name="author" content="TheCraftedTech">
   <meta name="theme-color" content="#10232a">
   <script>
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Pyfad">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Python Grundlagen: Variablen, print, input, if – Pyfad">
-  <meta property="og:description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), if, elif und else. Mit Beispielen und Aufgaben.">
+  <meta property="og:description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), f-Strings, if, elif und else. Mit Aufgaben und Quiz.">
   <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/erste-schritte/">
   <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/erste-schritte.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta property="og:image:alt" content="Python Grundlagen: Variablen, print, input, if – Pyfad">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Python Grundlagen: Variablen, print, input, if – Pyfad">
-  <meta name="twitter:description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), if, elif und else. Mit Beispielen und Aufgaben.">
+  <meta name="twitter:description" content="Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), f-Strings, if, elif und else. Mit Aufgaben und Quiz.">
   <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/erste-schritte.png">
 
   <script type="application/ld+json">
@@ -55,7 +55,7 @@
       "@id": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#seite",
       "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/",
       "name": "Python Grundlagen: Variablen, print, input, if – Pyfad",
-      "description": "Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), if, elif und else. Mit Beispielen und Aufgaben.",
+      "description": "Erste Schritte in Python: Variablen, Datentypen, print(), input(), Rechnen mit int() und float(), f-Strings, if, elif und else. Mit Aufgaben und Quiz.",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://thecraftedtech.github.io/pyfad/#website"
@@ -66,29 +66,37 @@
         "name": "TheCraftedTech",
         "url": "https://thecraftedtech.github.io/"
       },
-      "learningResourceType": "Referenz mit ausführbaren Beispielen",
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
       "isAccessibleForFree": true,
       "position": 1,
       "teaches": [
+        "Dein erstes Programm und Kommentare",
         "Variablen und Zuweisungen",
         "Datentypen",
         "Anweisungen: print() und input()",
         "Rechnen und Typumwandlung",
         "Texte mit + verbinden",
+        "f-Strings: Werte in Text einsetzen",
         "Verzweigungen: if und else",
-        "print() mit end=\"\"",
-        "input() mit Fragetext",
         "Mehr als zwei Fälle: elif",
         "Vergleichsoperatoren",
+        "print() mit end=\"\" und sep=\"\"",
+        "input() mit Fragetext",
         "Zeilenumbruch mit \\n",
         "Lange Zeilen mit \\ fortsetzen"
       ],
       "hasPart": [
         {
           "@type": "WebPageElement",
+          "name": "Dein erstes Programm und Kommentare",
+          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#programm",
+          "description": "Ein Programm ist eine Liste von Anweisungen. Python führt sie von oben nach unten aus, eine Zeile nach der anderen."
+        },
+        {
+          "@type": "WebPageElement",
           "name": "Variablen und Zuweisungen",
           "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#variablen",
-          "description": "Variablen sind Platzhalter, denen du mit = einen Wert zuweist. Die Verknüpfung von Variable und Wert heißt Zuweisung."
+          "description": "Variablen sind Platzhalter, denen mit = ein Wert zugewiesen wird. Die Verknüpfung von Variable und Wert heißt Zuweisung."
         },
         {
           "@type": "WebPageElement",
@@ -100,13 +108,7 @@
           "@type": "WebPageElement",
           "name": "Anweisungen: print() und input()",
           "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#print-input",
-          "description": "Anweisungen, auch Funktionen genannt, bearbeiten Daten. print() gibt etwas aus, input() liest, was du tippst, bis du Enter drückst."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "Aufgabe 1: Begrüßung",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#aufgabe-begruessung",
-          "description": "Schreibe ein Programm, das nach dem Namen fragt und den Nutzer nach der Eingabe mit seinem Namen begrüßt."
+          "description": "Anweisungen, auch Funktionen genannt, bearbeiten Daten. print() gibt etwas aus. input() liest, was du tippst, bis du Enter drückst."
         },
         {
           "@type": "WebPageElement",
@@ -122,39 +124,15 @@
         },
         {
           "@type": "WebPageElement",
-          "name": "Aufgabe 2: Text oder Zahl?",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#aufgabe-text-oder-zahl",
-          "description": "Finde heraus, was + mit Text und was mit Zahlen macht."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "Aufgabe 3: Vor- und Nachname",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#aufgabe-vor-und-nachname",
-          "description": "Schreibe ein Programm, das nach Vor- und Nachname fragt und so antwortet: „Hallo Vorname Nachname! Schön Dich zu sehen.“"
+          "name": "f-Strings: Werte in Text einsetzen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#f-strings",
+          "description": "Ein f vor dem Anführungszeichen macht aus einem Text einen f-String. In geschweiften Klammern stehen Variablen oder Rechnungen, deren Wert eingesetzt wird."
         },
         {
           "@type": "WebPageElement",
           "name": "Verzweigungen: if und else",
           "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#if-else",
           "description": "Eine Verzweigung führt je nach Bedingung unterschiedliche Anweisungen aus. Die Bedingung beginnt mit if, == prüft auf Gleichheit, und die Zeile endet mit einem Doppelpunkt."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "Aufgabe 4: Wie geht es dir?",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#aufgabe-wie-gehts",
-          "description": "Erweitere dein Programm aus der vorherigen Aufgabe „Vor- und Nachname“: Nach der Begrüßung fragt es, wie es dem Nutzer geht, und reagiert passend auf die Antwort."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "print() mit end=\"\"",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#print-end",
-          "description": "print() beendet die Ausgabe normalerweise mit einem Zeilenumbruch. Mit end=\"\" bleibt die nächste Ausgabe in derselben Zeile."
-        },
-        {
-          "@type": "WebPageElement",
-          "name": "input() mit Fragetext",
-          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#input-text",
-          "description": "Gibst du input() einen Text mit, erscheint er direkt vor der Eingabe. So sparst du dir ein eigenes print()."
         },
         {
           "@type": "WebPageElement",
@@ -166,7 +144,19 @@
           "@type": "WebPageElement",
           "name": "Vergleichsoperatoren",
           "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#vergleichsoperatoren",
-          "description": "In Bedingungen vergleichst du Werte. Das Ergebnis ist immer wahr oder falsch."
+          "description": "In Bedingungen vergleichst du Werte. Das Ergebnis ist immer True (wahr) oder False (falsch)."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "print() mit end=\"\" und sep=\"\"",
+          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#print-end",
+          "description": "print() beendet die Ausgabe normalerweise mit einem Zeilenumbruch. Mit end=\"\" bleibt die nächste Ausgabe in derselben Zeile."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "input() mit Fragetext",
+          "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#input-text",
+          "description": "Gibst du input() einen Text mit, erscheint er direkt vor der Eingabe. So sparst du dir ein eigenes print()."
         },
         {
           "@type": "WebPageElement",
@@ -178,7 +168,7 @@
           "@type": "WebPageElement",
           "name": "Lange Zeilen mit \\ fortsetzen",
           "url": "https://thecraftedtech.github.io/pyfad/python/erste-schritte/#zeilenfortsetzung",
-          "description": "Wird eine Codezeile länger als dein Editor breit ist, setzt du sie mit \\ am Zeilenende fort. Python liest alles davor und danach als eine einzige Zeile."
+          "description": "Wird eine Codezeile länger, als dein Editor breit ist, setzt du sie mit \\ am Zeilenende fort. Alles links und rechts davon liest Python als eine durchgehende Zeile."
         }
       ]
     },
@@ -218,8 +208,9 @@
   <header class="balken">
     <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
     <div class="balken-knoepfe">
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
-      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
     </div>
   </header>
 
@@ -228,61 +219,128 @@
   <nav id="leiste" class="leiste" aria-label="Lektionen">
     <div class="leiste-kopf">
       <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
-      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
     </div>
-    <div>
-      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
-      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
-    </div>
-    <p id="treffer-status" class="treffer-status" role="status"></p>
-    <ul id="treffer" class="treffer" hidden></ul>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
     <ol id="pfad" class="pfad">
-      <li class="station offen">
-        <a class="station-link" href="../../python/erste-schritte/" aria-current="page"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
-        <ul class="halte">
-          <li><a href="#variablen" data-ziel="variablen">Variablen und Zuweisungen</a></li>
-          <li><a href="#datentypen" data-ziel="datentypen">Datentypen</a></li>
-          <li><a href="#print-input" data-ziel="print-input">Anweisungen: print() und input()</a></li>
-          <li class="aufgabe"><a href="#aufgabe-begruessung" data-ziel="aufgabe-begruessung">Aufgabe 1: Begrüßung</a></li>
-          <li><a href="#rechnen" data-ziel="rechnen">Rechnen und Typumwandlung</a></li>
-          <li><a href="#texte-verbinden" data-ziel="texte-verbinden">Texte mit + verbinden</a></li>
-          <li class="aufgabe"><a href="#aufgabe-text-oder-zahl" data-ziel="aufgabe-text-oder-zahl">Aufgabe 2: Text oder Zahl?</a></li>
-          <li class="aufgabe"><a href="#aufgabe-vor-und-nachname" data-ziel="aufgabe-vor-und-nachname">Aufgabe 3: Vor- und Nachname</a></li>
-          <li><a href="#if-else" data-ziel="if-else">Verzweigungen: if und else</a></li>
-          <li class="aufgabe"><a href="#aufgabe-wie-gehts" data-ziel="aufgabe-wie-gehts">Aufgabe 4: Wie geht es dir?</a></li>
-          <li><a href="#print-end" data-ziel="print-end">print() mit end=&quot;&quot;</a></li>
-          <li><a href="#input-text" data-ziel="input-text">input() mit Fragetext</a></li>
-          <li><a href="#elif" data-ziel="elif">Mehr als zwei Fälle: elif</a></li>
-          <li><a href="#vergleichsoperatoren" data-ziel="vergleichsoperatoren">Vergleichsoperatoren</a></li>
-          <li><a href="#zeilenumbruch" data-ziel="zeilenumbruch">Zeilenumbruch mit \n</a></li>
-          <li><a href="#zeilenfortsetzung" data-ziel="zeilenfortsetzung">Lange Zeilen mit \ fortsetzen</a></li>
-        </ul>
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/" aria-current="page"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+          <ul class="halte">
+            <li><a href="#programm" data-ziel="programm">Dein erstes Programm und Kommentare</a></li>
+            <li><a href="#variablen" data-ziel="variablen">Variablen und Zuweisungen</a></li>
+            <li class="frage"><a href="#frage-variablen" data-ziel="frage-variablen" data-ziel-schluessel="erste-schritte/frage-variablen">Frage 1: Variablen kopieren</a></li>
+            <li><a href="#datentypen" data-ziel="datentypen">Datentypen</a></li>
+            <li><a href="#print-input" data-ziel="print-input">Anweisungen: print() und input()</a></li>
+            <li class="aufgabe"><a href="#aufgabe-begruessung" data-ziel="aufgabe-begruessung" data-ziel-schluessel="erste-schritte/aufgabe-begruessung">Aufgabe 1: Begrüßung</a></li>
+            <li><a href="#rechnen" data-ziel="rechnen">Rechnen und Typumwandlung</a></li>
+            <li><a href="#texte-verbinden" data-ziel="texte-verbinden">Texte mit + verbinden</a></li>
+            <li><a href="#f-strings" data-ziel="f-strings">f-Strings: Werte in Text einsetzen</a></li>
+            <li class="frage"><a href="#frage-text-zahl" data-ziel="frage-text-zahl" data-ziel-schluessel="erste-schritte/frage-text-zahl">Frage 2: Text oder Zahl?</a></li>
+            <li class="aufgabe"><a href="#aufgabe-text-oder-zahl" data-ziel="aufgabe-text-oder-zahl" data-ziel-schluessel="erste-schritte/aufgabe-text-oder-zahl">Aufgabe 2: Text oder Zahl?</a></li>
+            <li class="aufgabe"><a href="#aufgabe-vor-und-nachname" data-ziel="aufgabe-vor-und-nachname" data-ziel-schluessel="erste-schritte/aufgabe-vor-und-nachname">Aufgabe 3: Vor- und Nachname</a></li>
+            <li><a href="#if-else" data-ziel="if-else">Verzweigungen: if und else</a></li>
+            <li class="aufgabe"><a href="#aufgabe-wie-gehts" data-ziel="aufgabe-wie-gehts" data-ziel-schluessel="erste-schritte/aufgabe-wie-gehts">Aufgabe 4: Wie geht es dir?</a></li>
+            <li><a href="#elif" data-ziel="elif">Mehr als zwei Fälle: elif</a></li>
+            <li><a href="#vergleichsoperatoren" data-ziel="vergleichsoperatoren">Vergleichsoperatoren</a></li>
+            <li class="frage"><a href="#frage-elif" data-ziel="frage-elif" data-ziel-schluessel="erste-schritte/frage-elif">Frage 3: Welcher Zweig läuft?</a></li>
+            <li><a href="#print-end" data-ziel="print-end">print() mit end=&quot;&quot; und sep=&quot;&quot;</a></li>
+            <li><a href="#input-text" data-ziel="input-text">input() mit Fragetext</a></li>
+            <li><a href="#zeilenumbruch" data-ziel="zeilenumbruch">Zeilenumbruch mit \n</a></li>
+            <li><a href="#zeilenfortsetzung" data-ziel="zeilenfortsetzung">Lange Zeilen mit \ fortsetzen</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
       </li>
-      <li class="station">
-        <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
       </li>
     </ol>
     <div class="leiste-fuss">
       <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
       <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
     </div>
   </nav>
 
   <div class="seite">
     <main id="inhalt" tabindex="-1">
       <header class="kopf">
-        <p class="wegweiser">Python · Lektion 1 von 3</p>
+        <p class="wegweiser">Python · Lektion 1 von 13</p>
         <h1>Erste Schritte</h1>
         <p class="vorspann">Variablen, print() und input(), Rechnen mit Eingaben und die ersten Verzweigungen.</p>
+        <p class="umfang">14 Themen · 4 Aufgaben · 3 Fragen <span class="fortschritt nur-mit-js"><progress data-balken="erste-schritte" max="7" value="0" aria-label="Fortschritt in Lektion 1"></progress><span data-stand="erste-schritte"></span> gelöst</span></p>
       </header>
+      <section class="eintrag" id="programm" aria-labelledby="titel-programm">
+        <h2 id="titel-programm" tabindex="-1"><a href="#programm">Dein erstes Programm und Kommentare</a></h2>
+        <p>Ein Programm ist eine Liste von Anweisungen. Python führt sie von oben nach unten aus, eine Zeile nach der anderen.</p>
+        <p>Alles hinter einem <code>#</code> ist ein Kommentar. Python überliest ihn; er hilft dir und anderen, den Code zu verstehen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-kommentar"># Das ist ein Kommentar</span>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>)   <span class="t-kommentar"># auch am Zeilenende</span></code></pre>
+        <div class="beispiel" data-eintrag="programm">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Mein erstes Programm</span>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo Welt!&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Ich lerne Python.&quot;</span>)
+
+<span class="t-kommentar"># print(&quot;Diese Zeile läuft nicht&quot;)</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="probier"><strong>Probier mal:</strong> Füge eine dritte <code>print()</code>-Zeile hinzu. Lösche dann das <code>#</code> vor der letzten Zeile und führe das Programm erneut aus.</p>
+      </section>
       <section class="eintrag" id="variablen" aria-labelledby="titel-variablen">
-        <h2 id="titel-variablen"><a href="#variablen">Variablen und Zuweisungen</a></h2>
-        <p>Variablen sind Platzhalter, denen du mit <code>=</code> einen Wert zuweist. Die Verknüpfung von Variable und Wert heißt Zuweisung.</p>
-        <p>Üblich ist je ein Leerzeichen vor und hinter dem Gleichheitszeichen.</p>
-        <p class="merke"><strong>Merke:</strong> Groß- und Kleinschreibung zählt: <code>Name</code> und <code>name</code> sind zwei verschiedene Variablen. Ein Variablenname enthält keine Leerzeichen und beginnt nicht mit einer Ziffer.</p>
+        <h2 id="titel-variablen" tabindex="-1"><a href="#variablen">Variablen und Zuweisungen</a></h2>
+        <p>Variablen sind Platzhalter, denen mit <code>=</code> ein Wert zugewiesen wird. Die Verknüpfung von Variable und Wert heißt Zuweisung.</p>
+        <p>Vor und hinter dem Gleichheitszeichen steht eine Leerstelle.</p>
+        <p class="merke"><strong>Merke:</strong> Groß- und Kleinschreibung zählt: <code>Name</code> und <code>name</code> sind zwei verschiedene Variablen. Ein Name enthält keine Leerzeichen und beginnt nicht mit einer Ziffer.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code>Variable <span class="t-operator">=</span> Wert
 
@@ -295,14 +353,33 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
 <span class="t-eingebaut">print</span>(Name)
 <span class="t-eingebaut">print</span>(Zahl)
 
-<span class="t-kommentar"># Eine Variable kann einen neuen Wert bekommen</span>
 Zahl <span class="t-operator">=</span> Zahl <span class="t-operator">+</span> <span class="t-zahl">1</span>
 <span class="t-eingebaut">print</span>(Zahl)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>Name <span class="t-operator">=</span> <span class="t-text">&quot;Horst&quot;</span></code></dt><dd>Der Text Horst wird unter dem Namen <code>Name</code> gespeichert.</dd></div>
+            <div><dt><code><span class="t-eingebaut">print</span>(Name)</code></dt><dd>Ausgegeben wird der gespeicherte Wert, nicht das Wort „Name“.</dd></div>
+            <div><dt><code>Zahl <span class="t-operator">=</span> Zahl <span class="t-operator">+</span> <span class="t-zahl">1</span></code></dt><dd>Erst rechnet Python die rechte Seite aus (5 + 1), dann speichert es das Ergebnis wieder in <code>Zahl</code>.</dd></div>
+          </dl>
+        </details>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>print(&quot;Name&quot;)</code> mit Anführungszeichen gibt das Wort Name aus. Ohne Anführungszeichen bekommst du den Wert der Variable.</p>
+        <p class="probier"><strong>Probier mal:</strong> Lege eine Variable <code>Stadt</code> an und gib sie aus.</p>
+      </section>
+      <section class="eintrag frage" id="frage-variablen" aria-labelledby="titel-frage-variablen">
+        <h2 id="titel-frage-variablen" tabindex="-1"><a href="#frage-variablen">Frage 1: Variablen kopieren</a></h2>
+        <div class="quiz" data-eintrag="frage-variablen">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>a <span class="t-operator">=</span> <span class="t-zahl">3</span>
+b <span class="t-operator">=</span> a
+a <span class="t-operator">=</span> <span class="t-zahl">10</span>
+<span class="t-eingebaut">print</span>(b)</code></pre>
+        </div>
       </section>
       <section class="eintrag" id="datentypen" aria-labelledby="titel-datentypen">
-        <h2 id="titel-datentypen"><a href="#datentypen">Datentypen</a></h2>
+        <h2 id="titel-datentypen" tabindex="-1"><a href="#datentypen">Datentypen</a></h2>
         <p>Jeder Wert hat einen Datentyp. Er bestimmt, was du mit dem Wert machen kannst.</p>
         <div class="tabelle"><table>
           <thead><tr><th scope="col">Datentyp</th><th scope="col">In Python</th><th scope="col">Bedeutung</th><th scope="col">Beispiel</th></tr></thead>
@@ -333,12 +410,13 @@ Fertig <span class="t-operator">=</span> <span class="t-schluessel">True</span>
 <span class="t-eingebaut">print</span>(<span class="t-eingebaut">type</span>(Fertig))</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <p class="probier"><strong>Probier mal:</strong> Was ist der Datentyp von <code>&quot;5&quot;</code>? Sag es erst voraus und prüfe dann mit <code>type()</code>.</p>
       </section>
       <section class="eintrag" id="print-input" aria-labelledby="titel-print-input">
-        <h2 id="titel-print-input"><a href="#print-input">Anweisungen: print() und input()</a></h2>
-        <p>Anweisungen, auch Funktionen genannt, bearbeiten Daten. <code>print()</code> gibt etwas aus, <code>input()</code> liest, was du tippst, bis du Enter drückst.</p>
+        <h2 id="titel-print-input" tabindex="-1"><a href="#print-input">Anweisungen: print() und input()</a></h2>
+        <p>Anweisungen, auch Funktionen genannt, bearbeiten Daten. <code>print()</code> gibt etwas aus. <code>input()</code> liest, was du tippst, bis du Enter drückst.</p>
         <p>Einen Wert kannst du also direkt im Programm zuweisen oder erst beim Ausführen mit <code>input()</code> einlesen.</p>
-        <p class="merke"><strong>Merke:</strong> Stolperstein: <code>input()</code> liefert immer einen string, auch wenn du eine Zahl eintippst.</p>
+        <p class="merke"><strong>Merke:</strong> Stolperstein: <code>input()</code> liefert immer einen string. Auch Zahlen werden zuerst als Text eingelesen.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>)
 <span class="t-eingebaut">print</span>(<span class="t-zahl">7</span>)
@@ -350,19 +428,22 @@ Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
           <div class="editor"><pre class="editor-farbe"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo – wie geht es Dir?&quot;</span>)
 <span class="t-eingebaut">print</span>(<span class="t-zahl">7</span>)
 
-Name <span class="t-operator">=</span> <span class="t-text">&quot;Horst&quot;</span>
-<span class="t-eingebaut">print</span>(Name)
-
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Und wie heißt du?&quot;</span>)
 Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo&quot;</span>)
-<span class="t-eingebaut">print</span>(Name)</code></pre></div>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo&quot;</span>, Name)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code>Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()</code></dt><dd>Das Programm wartet. Erst nach Enter geht es weiter, und das Getippte steht in <code>Name</code>.</dd></div>
+            <div><dt><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo&quot;</span>, Name)</code></dt><dd>Mehrere Werte trennst du mit Kommas; <code>print()</code> setzt ein Leerzeichen dazwischen.</dd></div>
+          </dl>
+        </details>
       </section>
       <section class="eintrag aufgabe" id="aufgabe-begruessung" aria-labelledby="titel-aufgabe-begruessung">
-        <h2 id="titel-aufgabe-begruessung"><a href="#aufgabe-begruessung">Aufgabe 1: Begrüßung</a></h2>
-        <p>Schreibe ein Programm, das nach dem Namen fragt und den Nutzer nach der Eingabe mit seinem Namen begrüßt.</p>
+        <h2 id="titel-aufgabe-begruessung" tabindex="-1"><a href="#aufgabe-begruessung">Aufgabe 1: Begrüßung</a></h2>
+        <p>Erstelle ein Programm, das nach dem Namen fragt und dich nach der Eingabe mit deinem Namen begrüßt.</p>
         <div class="beispiel" data-eintrag="aufgabe-begruessung">
           <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
@@ -370,7 +451,7 @@ Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
         </div>
       </section>
       <section class="eintrag" id="rechnen" aria-labelledby="titel-rechnen">
-        <h2 id="titel-rechnen"><a href="#rechnen">Rechnen und Typumwandlung</a></h2>
+        <h2 id="titel-rechnen" tabindex="-1"><a href="#rechnen">Rechnen und Typumwandlung</a></h2>
         <p>Mit integer und float kannst du rechnen. <code>input()</code> liefert aber immer einen string: Bevor du mit einer Eingabe rechnest, wandelst du sie um, mit <code>int()</code> in eine ganze Zahl oder mit <code>float()</code> in eine Kommazahl.</p>
         <div class="tabelle"><table>
           <thead><tr><th scope="col">Zeichen</th><th scope="col">Bedeutung</th><th scope="col">Beispiel</th><th scope="col">Ergebnis</th></tr></thead>
@@ -379,9 +460,12 @@ Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
             <tr><td><code>-</code></td><td>subtrahieren</td><td><code>7 - 2</code></td><td><code>5</code></td></tr>
             <tr><td><code>*</code></td><td>multiplizieren</td><td><code>7 * 2</code></td><td><code>14</code></td></tr>
             <tr><td><code>/</code></td><td>dividieren</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+            <tr><td><code>//</code></td><td>ganzzahlig teilen</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+            <tr><td><code>%</code></td><td>Rest der Division</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+            <tr><td><code>**</code></td><td>potenzieren</td><td><code>7 ** 2</code></td><td><code>49</code></td></tr>
           </tbody>
         </table></div>
-        <p class="merke"><strong>Merke:</strong> Python schreibt Kommazahlen mit Punkt statt Komma: <code>2.5</code>, nicht <code>2,5</code>.</p>
+        <p class="merke"><strong>Merke:</strong> Stolperstein: Eine Eingabe ist Text. Wandle sie zuerst um. Python nutzt einen Punkt statt eines Kommas.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code>Zahl1 <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
 Zahl2 <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(Zahl1)      <span class="t-kommentar"># ganze Zahl</span>
@@ -389,20 +473,21 @@ Zahl3 <span class="t-operator">=</span> <span class="t-eingebaut">float</span>(Z
         <div class="beispiel" data-eintrag="rechnen">
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-eingebaut">print</span>(<span class="t-zahl">7</span> <span class="t-operator">+</span> <span class="t-zahl">2</span>, <span class="t-zahl">7</span> <span class="t-operator">-</span> <span class="t-zahl">2</span>, <span class="t-zahl">7</span> <span class="t-operator">*</span> <span class="t-zahl">2</span>, <span class="t-zahl">7</span> <span class="t-operator">/</span> <span class="t-zahl">2</span>)
+<span class="t-eingebaut">print</span>(<span class="t-zahl">7</span> <span class="t-operator">//</span> <span class="t-zahl">2</span>, <span class="t-zahl">7</span> <span class="t-operator">%</span> <span class="t-zahl">2</span>, <span class="t-zahl">7</span> <span class="t-operator">**</span> <span class="t-zahl">2</span>)
 
 Alter <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Wie alt bist du? &quot;</span>)
 Alter <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(Alter)
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Nächstes Jahr bist du:&quot;</span>)
-<span class="t-eingebaut">print</span>(Alter <span class="t-operator">+</span> <span class="t-zahl">1</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Nächstes Jahr bist du&quot;</span>, Alter <span class="t-operator">+</span> <span class="t-zahl">1</span>)
 
 Preis <span class="t-operator">=</span> <span class="t-eingebaut">float</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Was kostet ein Eis? (zum Beispiel 1.5) &quot;</span>))
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Drei Eis kosten:&quot;</span>)
-<span class="t-eingebaut">print</span>(Preis <span class="t-operator">*</span> <span class="t-zahl">3</span>)</code></pre></div>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Drei Eis kosten&quot;</span>, Preis <span class="t-operator">*</span> <span class="t-zahl">3</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>int(&quot;2.5&quot;)</code> bricht mit einem <code>ValueError</code> ab, weil das keine ganze Zahl ist. Nimm dafür <code>float()</code>.</p>
+        <p class="probier"><strong>Probier mal:</strong> Rechne aus, wie viele Minuten dein Alter in Stunden wäre: Frag nach Stunden und multipliziere mit 60.</p>
       </section>
       <section class="eintrag" id="texte-verbinden" aria-labelledby="titel-texte-verbinden">
-        <h2 id="titel-texte-verbinden"><a href="#texte-verbinden">Texte mit + verbinden</a></h2>
+        <h2 id="titel-texte-verbinden" tabindex="-1"><a href="#texte-verbinden">Texte mit + verbinden</a></h2>
         <p>Strings verbindest du mit <code>+</code>, auch Text und Variablen. Python setzt dabei kein Leerzeichen dazwischen.</p>
         <p class="merke"><strong>Merke:</strong> Mit <code>+</code> verbindest du nur Text mit Text. Eine Zahl wandelst du vorher mit <code>str()</code> in Text um.</p>
         <h3>Syntax</h3>
@@ -423,15 +508,46 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Die Zahl ist &quot;</span> <span class="t-operator">+</span> <span class="t-eingebaut">str</span>(Zahl))</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> <code>&quot;Alter: &quot; + 17</code> ergibt einen <code>TypeError</code>. Schreibe <code>&quot;Alter: &quot; + str(17)</code>.</p>
+      </section>
+      <section class="eintrag" id="f-strings" aria-labelledby="titel-f-strings">
+        <h2 id="titel-f-strings" tabindex="-1"><a href="#f-strings">f-Strings: Werte in Text einsetzen</a></h2>
+        <p>Ein <code>f</code> vor dem Anführungszeichen macht aus einem Text einen f-String. In geschweiften Klammern stehen Variablen oder Rechnungen, deren Wert eingesetzt wird.</p>
+        <p>Das ist oft bequemer als <code>+</code>, weil du Zahlen nicht umwandeln musst.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-text">f&quot;Text </span><span class="t-feld">{Variable}</span><span class="t-text"> Text&quot;</span>
+<span class="t-text">f&quot;</span><span class="t-feld">{Zahl:.2f}</span><span class="t-text">&quot;</span>      <span class="t-kommentar"># zwei Nachkommastellen</span></code></pre>
+        <div class="beispiel" data-eintrag="f-strings">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>Name <span class="t-operator">=</span> <span class="t-text">&quot;Ada&quot;</span>
+Alter <span class="t-operator">=</span> <span class="t-zahl">17</span>
+Preis <span class="t-operator">=</span> <span class="t-zahl">3.5</span>
+
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{Name}</span><span class="t-text"> ist </span><span class="t-feld">{Alter}</span><span class="t-text"> Jahre alt.&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;In 10 Jahren: </span><span class="t-feld">{Alter + 10}</span><span class="t-text">&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">f&quot;Preis: </span><span class="t-feld">{Preis:.2f}</span><span class="t-text"> Euro&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Ohne das <code>f</code> vor dem Text erscheinen die geschweiften Klammern wörtlich in der Ausgabe.</p>
+        <p class="probier"><strong>Probier mal:</strong> Gib mit einem f-String aus, was drei Eis zu je 1,50 Euro kosten.</p>
+      </section>
+      <section class="eintrag frage" id="frage-text-zahl" aria-labelledby="titel-frage-text-zahl">
+        <h2 id="titel-frage-text-zahl" tabindex="-1"><a href="#frage-text-zahl">Frage 2: Text oder Zahl?</a></h2>
+        <div class="quiz" data-eintrag="frage-text-zahl">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>x <span class="t-operator">=</span> <span class="t-text">&quot;4&quot;</span>
+<span class="t-eingebaut">print</span>(x <span class="t-operator">*</span> <span class="t-zahl">3</span>)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">int</span>(x) <span class="t-operator">*</span> <span class="t-zahl">3</span>)</code></pre>
+        </div>
       </section>
       <section class="eintrag aufgabe" id="aufgabe-text-oder-zahl" aria-labelledby="titel-aufgabe-text-oder-zahl">
-        <h2 id="titel-aufgabe-text-oder-zahl"><a href="#aufgabe-text-oder-zahl">Aufgabe 2: Text oder Zahl?</a></h2>
+        <h2 id="titel-aufgabe-text-oder-zahl" tabindex="-1"><a href="#aufgabe-text-oder-zahl">Aufgabe 2: Text oder Zahl?</a></h2>
         <p>Finde heraus, was <code>+</code> mit Text und was mit Zahlen macht.</p>
         <ul class="punkte">
           <li>Lies mit <code>input()</code> eine Zahl in <code>Zahl1</code> ein.</li>
-          <li>Berechne ohne Umwandlung <code>Ergebnis1 = Zahl1 + Zahl1</code>.</li>
-          <li>Wandle <code>Zahl1</code> mit <code>int()</code> oder <code>float()</code> in <code>Zahl2</code> um und berechne <code>Ergebnis2 = Zahl2 + Zahl2</code>.</li>
-          <li>Gib beide Ergebnisse aus und erkläre den Unterschied in einem Kommentar.</li>
+          <li>Berechne ohne Umwandlung <code>Ergebnis1 = Zahl1 + Zahl1</code> und gib es aus.</li>
+          <li>Wandle <code>Zahl1</code> mit <code>int()</code> oder <code>float()</code> in <code>Zahl2</code> um, berechne <code>Ergebnis2 = Zahl2 + Zahl2</code> und gib es aus.</li>
+          <li>Erkläre den Unterschied in einem Kommentar.</li>
         </ul>
         <div class="beispiel" data-eintrag="aufgabe-text-oder-zahl">
           <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
@@ -440,8 +556,8 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
         </div>
       </section>
       <section class="eintrag aufgabe" id="aufgabe-vor-und-nachname" aria-labelledby="titel-aufgabe-vor-und-nachname">
-        <h2 id="titel-aufgabe-vor-und-nachname"><a href="#aufgabe-vor-und-nachname">Aufgabe 3: Vor- und Nachname</a></h2>
-        <p>Schreibe ein Programm, das nach Vor- und Nachname fragt und so antwortet: „Hallo Vorname Nachname! Schön Dich zu sehen.“</p>
+        <h2 id="titel-aufgabe-vor-und-nachname" tabindex="-1"><a href="#aufgabe-vor-und-nachname">Aufgabe 3: Vor- und Nachname</a></h2>
+        <p>Frage zuerst nach dem Vornamen, dann nach dem Nachnamen, und antworte in dieser Form: „Hallo Vorname Nachname! Schön Dich zu sehen.“</p>
         <div class="beispiel" data-eintrag="aufgabe-vor-und-nachname">
           <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
@@ -449,9 +565,9 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
         </div>
       </section>
       <section class="eintrag" id="if-else" aria-labelledby="titel-if-else">
-        <h2 id="titel-if-else"><a href="#if-else">Verzweigungen: if und else</a></h2>
+        <h2 id="titel-if-else" tabindex="-1"><a href="#if-else">Verzweigungen: if und else</a></h2>
         <p>Eine Verzweigung führt je nach Bedingung unterschiedliche Anweisungen aus. Die Bedingung beginnt mit <code>if</code>, <code>==</code> prüft auf Gleichheit, und die Zeile endet mit einem Doppelpunkt.</p>
-        <p>Die Anweisungen darunter müssen eingerückt sein. Mit <code>else</code> legst du fest, was sonst passiert.</p>
+        <p>Die folgenden Anweisungen müssen eingerückt sein. Mit <code>else</code> legst du die Alternative fest.</p>
         <p class="merke"><strong>Merke:</strong> <code>=</code> weist einen Wert zu, <code>==</code> vergleicht zwei Werte.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung:
@@ -465,46 +581,38 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
 <span class="t-schluessel">if</span> Antwort <span class="t-operator">==</span> <span class="t-text">&quot;gut&quot;</span>:
     <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das freut mich!&quot;</span>)
 <span class="t-schluessel">else</span>:
-    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das tut mir leid&quot;</span>)</code></pre></div>
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das tut mir leid&quot;</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Tschüss!&quot;</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+            <div><dt><code><span class="t-schluessel">if</span> Antwort <span class="t-operator">==</span> <span class="t-text">&quot;gut&quot;</span>:</code></dt><dd>Stimmt der Vergleich, läuft der eingerückte Block darunter.</dd></div>
+            <div><dt><code><span class="t-schluessel">else</span>:</code></dt><dd>Dieser Block läuft nur, wenn die Bedingung nicht stimmt.</dd></div>
+            <div><dt><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Tschüss!&quot;</span>)</code></dt><dd>Nicht eingerückt: Diese Zeile läuft immer.</dd></div>
+          </dl>
+        </details>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Fehlt der Doppelpunkt oder die Einrückung, meldet Python einen <code>SyntaxError</code> oder <code>IndentationError</code>.</p>
       </section>
       <section class="eintrag aufgabe" id="aufgabe-wie-gehts" aria-labelledby="titel-aufgabe-wie-gehts">
-        <h2 id="titel-aufgabe-wie-gehts"><a href="#aufgabe-wie-gehts">Aufgabe 4: Wie geht es dir?</a></h2>
-        <p>Erweitere dein Programm aus der vorherigen Aufgabe „Vor- und Nachname“: Nach der Begrüßung fragt es, wie es dem Nutzer geht, und reagiert passend auf die Antwort.</p>
+        <h2 id="titel-aufgabe-wie-gehts" tabindex="-1"><a href="#aufgabe-wie-gehts">Aufgabe 4: Wie geht es dir?</a></h2>
+        <p>Erweitere die Begrüßung: Das Programm fragt nach dem Namen, begrüßt dich, fragt dann, wie es dir geht, und reagiert passend.</p>
+        <ul class="punkte">
+          <li>Bei der Antwort <code>gut</code> antwortet es mit „Das freut mich!“</li>
+          <li>Bei jeder anderen Antwort mit „Das tut mir leid.“</li>
+        </ul>
         <div class="beispiel" data-eintrag="aufgabe-wie-gehts">
           <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
       </section>
-      <section class="eintrag" id="print-end" aria-labelledby="titel-print-end">
-        <h2 id="titel-print-end"><a href="#print-end">print() mit end=&quot;&quot;</a></h2>
-        <p><code>print()</code> beendet die Ausgabe normalerweise mit einem Zeilenumbruch. Mit <code>end=&quot;&quot;</code> bleibt die nächste Ausgabe in derselben Zeile.</p>
-        <h3>Syntax</h3>
-        <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)</code></pre>
-        <div class="beispiel" data-eintrag="print-end">
-          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
-          <div class="editor"><pre class="editor-farbe"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo Paul! &quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Wie geht es Dir?&quot;</span>)</code></pre></div>
-          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
-        </div>
-      </section>
-      <section class="eintrag" id="input-text" aria-labelledby="titel-input-text">
-        <h2 id="titel-input-text"><a href="#input-text">input() mit Fragetext</a></h2>
-        <p>Gibst du <code>input()</code> einen Text mit, erscheint er direkt vor der Eingabe. So sparst du dir ein eigenes <code>print()</code>.</p>
-        <h3>Syntax</h3>
-        <pre class="syntax" tabindex="0"><code>Antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Frage? &quot;</span>)</code></pre>
-        <div class="beispiel" data-eintrag="input-text">
-          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
-          <div class="editor"><pre class="editor-farbe"><code>Antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Wie geht es Dir? &quot;</span>)
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Du hast gesagt: &quot;</span> <span class="t-operator">+</span> Antwort)</code></pre></div>
-          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
-        </div>
-      </section>
       <section class="eintrag" id="elif" aria-labelledby="titel-elif">
-        <h2 id="titel-elif"><a href="#elif">Mehr als zwei Fälle: elif</a></h2>
+        <h2 id="titel-elif" tabindex="-1"><a href="#elif">Mehr als zwei Fälle: elif</a></h2>
         <p>Mit <code>elif</code> prüfst du einen weiteren Fall, wenn die Bedingungen davor nicht zutreffen. <code>else</code> gilt, wenn keiner passt.</p>
+        <p class="merke"><strong>Merke:</strong> Python prüft von oben nach unten und führt nur den ersten passenden Block aus.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung1:
     Anweisungen
@@ -526,8 +634,8 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
         </div>
       </section>
       <section class="eintrag" id="vergleichsoperatoren" aria-labelledby="titel-vergleichsoperatoren">
-        <h2 id="titel-vergleichsoperatoren"><a href="#vergleichsoperatoren">Vergleichsoperatoren</a></h2>
-        <p>In Bedingungen vergleichst du Werte. Das Ergebnis ist immer wahr oder falsch.</p>
+        <h2 id="titel-vergleichsoperatoren" tabindex="-1"><a href="#vergleichsoperatoren">Vergleichsoperatoren</a></h2>
+        <p>In Bedingungen vergleichst du Werte. Das Ergebnis ist immer <code>True</code> (wahr) oder <code>False</code> (falsch).</p>
         <div class="tabelle"><table>
           <thead><tr><th scope="col">Zeichen</th><th scope="col">Bedeutung</th></tr></thead>
           <tbody>
@@ -554,9 +662,53 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
 <span class="t-eingebaut">print</span>(Zahl <span class="t-operator">!=</span> <span class="t-zahl">10</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
+        <p class="stolperstein"><strong>Typischer Fehler:</strong> Wer die Eingabe nicht mit <code>int()</code> umwandelt, vergleicht Text mit einer Zahl und bekommt einen <code>TypeError</code>.</p>
+      </section>
+      <section class="eintrag frage" id="frage-elif" aria-labelledby="titel-frage-elif">
+        <h2 id="titel-frage-elif" tabindex="-1"><a href="#frage-elif">Frage 3: Welcher Zweig läuft?</a></h2>
+        <div class="quiz" data-eintrag="frage-elif">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>punkte <span class="t-operator">=</span> <span class="t-zahl">75</span>
+<span class="t-schluessel">if</span> punkte <span class="t-operator">&gt;</span> <span class="t-zahl">50</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;bestanden&quot;</span>)
+<span class="t-schluessel">elif</span> punkte <span class="t-operator">&gt;</span> <span class="t-zahl">70</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;gut&quot;</span>)
+<span class="t-schluessel">else</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;leider nein&quot;</span>)</code></pre>
+          <ul class="punkte"><li><code>bestanden</code></li><li><code>gut</code></li><li><code>bestanden</code> und <code>gut</code></li><li><code>leider nein</code></li></ul>
+        </div>
+      </section>
+      <section class="eintrag" id="print-end" aria-labelledby="titel-print-end">
+        <h2 id="titel-print-end" tabindex="-1"><a href="#print-end">print() mit end=&quot;&quot; und sep=&quot;&quot;</a></h2>
+        <p><code>print()</code> beendet die Ausgabe normalerweise mit einem Zeilenumbruch. Mit <code>end=&quot;&quot;</code> bleibt die nächste Ausgabe in derselben Zeile.</p>
+        <p>Mit <code>sep</code> legst du fest, was zwischen mehreren Werten steht.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+<span class="t-eingebaut">print</span>(a, b, sep<span class="t-operator">=</span><span class="t-text">&quot;-&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="print-end">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo Paul! &quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Wie geht es Dir?&quot;</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;2026&quot;</span>, <span class="t-text">&quot;12&quot;</span>, <span class="t-text">&quot;24&quot;</span>, sep<span class="t-operator">=</span><span class="t-text">&quot;-&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="input-text" aria-labelledby="titel-input-text">
+        <h2 id="titel-input-text" tabindex="-1"><a href="#input-text">input() mit Fragetext</a></h2>
+        <p>Gibst du <code>input()</code> einen Text mit, erscheint er direkt vor der Eingabe. So sparst du dir ein eigenes <code>print()</code>.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>Antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Frage? &quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="input-text">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>Antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Wie geht es Dir? &quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Du hast gesagt: &quot;</span> <span class="t-operator">+</span> Antwort)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="probier"><strong>Probier mal:</strong> Lass das Leerzeichen am Ende der Frage weg und sieh dir an, was sich ändert.</p>
       </section>
       <section class="eintrag" id="zeilenumbruch" aria-labelledby="titel-zeilenumbruch">
-        <h2 id="titel-zeilenumbruch"><a href="#zeilenumbruch">Zeilenumbruch mit \n</a></h2>
+        <h2 id="titel-zeilenumbruch" tabindex="-1"><a href="#zeilenumbruch">Zeilenumbruch mit \n</a></h2>
         <p><code>\n</code> innerhalb eines Textes beginnt eine neue Zeile. Steht es am Ende eines <code>print()</code>-Textes, entsteht zusätzlich eine Leerzeile.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Zeile 1\nZeile 2&quot;</span>)
@@ -565,13 +717,13 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
           <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
           <div class="editor"><pre class="editor-farbe"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Erste Zeile\nZweite Zeile&quot;</span>)
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Danach kommt eine Leerzeile\n&quot;</span>)
-<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Ende&quot;</span>)</code></pre></div>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Spalte\tmit\tTabulator&quot;</span>)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
       </section>
       <section class="eintrag" id="zeilenfortsetzung" aria-labelledby="titel-zeilenfortsetzung">
-        <h2 id="titel-zeilenfortsetzung"><a href="#zeilenfortsetzung">Lange Zeilen mit \ fortsetzen</a></h2>
-        <p>Wird eine Codezeile länger als dein Editor breit ist, setzt du sie mit <code>\</code> am Zeilenende fort. Python liest alles davor und danach als eine einzige Zeile.</p>
+        <h2 id="titel-zeilenfortsetzung" tabindex="-1"><a href="#zeilenfortsetzung">Lange Zeilen mit \ fortsetzen</a></h2>
+        <p>Wird eine Codezeile länger, als dein Editor breit ist, setzt du sie mit <code>\</code> am Zeilenende fort. Alles links und rechts davon liest Python als eine durchgehende Zeile.</p>
         <p class="merke"><strong>Merke:</strong> Nach dem <code>\</code> darf in der Zeile nichts mehr stehen, auch kein Leerzeichen.</p>
         <h3>Syntax</h3>
         <pre class="syntax" tabindex="0"><code>Ergebnis <span class="t-operator">=</span> Zahl1 <span class="t-operator">+</span> Zahl2 \
@@ -582,8 +734,8 @@ Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>
 <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo &quot;</span> <span class="t-operator">+</span> Name <span class="t-operator">+</span> <span class="t-text">&quot;, dieser Satz ist so lang, &quot;</span> \
       <span class="t-operator">+</span> <span class="t-text">&quot;dass er im Programm über zwei Zeilen geht.&quot;</span>)
 
-Summe <span class="t-operator">=</span> <span class="t-zahl">1</span> <span class="t-operator">+</span> <span class="t-zahl">2</span> <span class="t-operator">+</span> <span class="t-zahl">3</span> \
-    <span class="t-operator">+</span> <span class="t-zahl">4</span> <span class="t-operator">+</span> <span class="t-zahl">5</span>
+Summe <span class="t-operator">=</span> (<span class="t-zahl">1</span> <span class="t-operator">+</span> <span class="t-zahl">2</span> <span class="t-operator">+</span> <span class="t-zahl">3</span>
+         <span class="t-operator">+</span> <span class="t-zahl">4</span> <span class="t-operator">+</span> <span class="t-zahl">5</span>)   <span class="t-kommentar"># in Klammern geht es auch ohne \</span>
 <span class="t-eingebaut">print</span>(Summe)</code></pre></div>
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>
@@ -599,5 +751,38 @@ Summe <span class="t-operator">=</span> <span class="t-zahl">1</span> <span clas
       <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
     </footer>
   </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
 </body>
 </html>

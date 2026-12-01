@@ -22,6 +22,61 @@
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/texte/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/texte.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/listen-tupel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/listen-tupel.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/funktionen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/funktionen.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/woerterbuecher/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/woerterbuecher.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/module/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/module.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/fehler/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/fehler.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/dateien/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/dateien.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/klassen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/klassen.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/gui-fenster/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/gui-fenster.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/python/gui-projekte/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/gui-projekte.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/pyfad/spickzettel/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/spickzettel.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://thecraftedtech.github.io/pyfad/konsole/</loc>
     <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/konsole.png</image:loc></image:image>

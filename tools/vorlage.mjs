@@ -1,7 +1,8 @@
 // Baut aus den Lektionsdaten fertige HTML-Seiten, damit Suchmaschinen jede Seite vollständig lesen.
-import { adresse, KONSOLE } from '../js/inhalte.js';
+import { abschnitte, adresse, lernziele, KONSOLE } from '../js/inhalte.js';
 import { zerlegen } from '../js/highlight.js';
 import { GEHT_NICHT, MOEGLICH } from '../js/moeglichkeiten.js';
+import { KUERZEL } from '../js/tasten.js';
 import config from './site.config.mjs';
 
 const MARKE = '<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->';
@@ -21,7 +22,9 @@ const gefaerbt = (code) =>
     .map(({ typ, text }) => (typ ? `<span class="t-${typ}">${sicher(text)}</span>` : sicher(text)))
     .join('');
 
+const syntaxBlock = (code) => `<pre class="syntax" tabindex="0"><code>${gefaerbt(code)}</code></pre>`;
 const ohneBackticks = (text) => text.replaceAll('`', '');
+const mehrzahl = (zahl, eins, viele) => `${zahl} ${zahl === 1 ? eins : viele}`;
 
 /** JSON für ein <script>-Element: `<` darf nicht wörtlich vorkommen. */
 const alsJson = (daten) => JSON.stringify(daten, null, 2).replaceAll('<', '\\u003c');
@@ -38,7 +41,9 @@ const THEMA_SKRIPT = `<script>
     })();
   </script>`;
 
-const THEMA_KNOPF = `<button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>`;
+const THEMA_KNOPF = `<button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>`;
+
+const LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg>';
 
 /** Screenshots, die auf Seiten zu sehen sind; sie gehören auch in die Sitemap. */
 const SCREENSHOTS = {
@@ -55,14 +60,7 @@ function strukturierteDaten(seite) {
   const website = { '@id': `${voll()}#website` };
   const autor = { '@type': 'Person', name: config.autor.name, url: config.autor.adresse };
   const graph = [
-    {
-      '@type': 'WebSite',
-      ...website,
-      name: NAME,
-      url: voll(),
-      inLanguage: 'de',
-      author: autor,
-    },
+    { '@type': 'WebSite', ...website, name: NAME, url: voll(), inLanguage: 'de', author: autor },
     {
       '@type': seite.art,
       '@id': `${voll(seite.pfad)}#seite`,
@@ -91,9 +89,10 @@ function strukturierteDaten(seite) {
 }
 
 function kopf(seite, wurzel) {
-  const suchmaschine = seite.pfad === null
-    ? '<meta name="robots" content="noindex">'
-    : `<meta name="robots" content="index, follow, max-image-preview:large">
+  const suchmaschine =
+    seite.pfad === null
+      ? '<meta name="robots" content="noindex">'
+      : `<meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${voll(seite.pfad)}">
 
   <meta property="og:type" content="website">
@@ -140,42 +139,76 @@ ${alsJson(strukturierteDaten(seite))}
 </head>`;
 }
 
+const klasse = (art) => (art === 'theorie' ? '' : ` class="${art}"`);
+
 function seitenleiste(lektionen, wurzel, seite) {
-  const stationen = lektionen
-    .map((lektion) => {
-      const offen = seite.lektion === lektion.id;
-      const halte = offen
-        ? `
-        <ul class="halte">
-${lektion.eintraege.map((e) => `          <li${e.art === 'theorie' ? '' : ` class="${e.art}"`}><a href="#${e.id}" data-ziel="${e.id}">${sicher(e.titel)}</a></li>`).join('\n')}
-        </ul>`
-        : '';
-      return `      <li class="station${offen ? ' offen' : ''}">
-        <a class="station-link" href="${wurzel}${adresse(lektion.id)}"${offen ? ' aria-current="page"' : ''}><span class="marke" aria-hidden="true">${lektion.nummer}</span><span><span class="nur-vorlesen">Lektion ${lektion.nummer}: </span>${sicher(lektion.titel)}</span></a>${halte}
-      </li>`;
-    })
+  const station = (lektion) => {
+    const offen = seite.lektion === lektion.id;
+    const ziele = new Set(lernziele(lektion));
+    const halte = offen
+      ? `
+          <ul class="halte">
+${lektion.eintraege
+  .map((e) => {
+    const schluessel = `${lektion.id}/${e.id}`;
+    const ziel = ziele.has(schluessel) ? ` data-ziel-schluessel="${schluessel}"` : '';
+    return `            <li${klasse(e.art)}><a href="#${e.id}" data-ziel="${e.id}"${ziel}>${sicher(e.titel)}</a></li>`;
+  })
+  .join('\n')}
+          </ul>`
+      : '';
+    return `        <li class="station${offen ? ' offen' : ''}" data-lektion-kasten>
+          <a class="station-link" href="${wurzel}${adresse(lektion.id)}"${offen ? ' aria-current="page"' : ''}><span class="marke" aria-hidden="true">${lektion.nummer}</span><span class="name"><span class="nur-vorlesen">Lektion ${lektion.nummer}: </span>${sicher(lektion.titel)}</span><span class="stand" data-stand="${lektion.id}"></span></a>${halte}
+        </li>`;
+  };
+  const gruppen = abschnitte(lektionen)
+    .map(
+      (g) => `      <li class="gruppe"><p>${sicher(g.name)}</p>
+        <ol>
+${g.lektionen.map(station).join('\n')}
+        </ol>
+      </li>`,
+    )
     .join('\n');
+  const fussLink = (pfad, text) =>
+    `<a class="hilfe-link" href="${wurzel}${pfad}"${seite.pfad === pfad ? ' aria-current="page"' : ''}>${text}</a>`;
 
   return `  <nav id="leiste" class="leiste" aria-label="Lektionen">
     <div class="leiste-kopf">
       <a class="marke-name" href="${wurzel || './'}"><img src="${wurzel}assets/favicon.svg" alt="" width="36" height="36">${NAME}</a>
       ${THEMA_KNOPF}
     </div>
-    <div>
-      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
-      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
-    </div>
-    <p id="treffer-status" class="treffer-status" role="status"></p>
-    <ul id="treffer" class="treffer" hidden></ul>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen>${LUPE}<span>Suchen</span><kbd>Strg F</kbd></button>
     <ol id="pfad" class="pfad">
-${stationen}
+${gruppen}
     </ol>
     <div class="leiste-fuss">
       <a class="konsole-link" href="${wurzel}konsole/"${seite.pfad === 'konsole/' ? ' aria-current="page"' : ''}><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
-      <a class="hilfe-link" href="${wurzel}konsole/moeglichkeiten/"${seite.pfad === 'konsole/moeglichkeiten/' ? ' aria-current="page"' : ''}>Was geht in der Konsole?</a>
+      ${fussLink('spickzettel/', 'Spickzettel: alle Befehle')}
+      ${fussLink('konsole/moeglichkeiten/', 'Was geht in der Konsole?')}
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
     </div>
   </nav>`;
 }
+
+const DIALOGE = `  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+${KUERZEL.map(([tasten, text]) => `      <div><dt>${tasten.map((t) => `<kbd>${sicher(t)}</kbd>`).join(' ')}</dt><dd>${sicher(text)}</dd></div>`).join('\n')}
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>`;
 
 function geruest(lektionen, seite, wurzel, inhalt) {
   return `<!doctype html>
@@ -188,8 +221,9 @@ ${kopf(seite, wurzel)}
   <header class="balken">
     <a class="marke-name" href="${wurzel || './'}"><img src="${wurzel}assets/favicon.svg" alt="" width="32" height="32">${NAME}</a>
     <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen">${LUPE}</button>
       ${THEMA_KNOPF}
-      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
     </div>
   </header>
 
@@ -207,6 +241,8 @@ ${inhalt}
       <noscript><p><a href="${config.autor.adresse}">Powered by ${config.autor.name}</a></p></noscript>
     </footer>
   </div>
+
+${DIALOGE}
 </body>
 </html>
 `;
@@ -225,33 +261,69 @@ const absaetze = (text) =>
     .map((absatz) => `        <p>${mitCode(absatz)}</p>`)
     .join('\n');
 
-const tabelleHtml = ({ kopf, zeilen }) => `        <div class="tabelle"><table>
-          <thead><tr>${kopf.map((z) => `<th scope="col">${mitCode(z)}</th>`).join('')}</tr></thead>
+const tabelleHtml = ({ kopf: spalten, zeilen }) => `        <div class="tabelle"><table>
+          <thead><tr>${spalten.map((z) => `<th scope="col">${mitCode(z)}</th>`).join('')}</tr></thead>
           <tbody>
 ${zeilen.map((zeile) => `            <tr>${zeile.map((z) => `<td>${mitCode(z)}</td>`).join('')}</tr>`).join('\n')}
           </tbody>
         </table></div>`;
 
-/** Theorie-Eintrag, Aufgabe oder Platzhalter, je nach »art«. */
+/** Eine Frage ohne JavaScript: Frage, Code und Auswahl, aber keine Lösung. */
+const frageHtml = (e) => `        <div class="quiz" data-eintrag="${e.id}">
+          <p class="quiz-frage">${mitCode(e.frage)}</p>
+${e.code ? `          ${syntaxBlock(e.code)}\n` : ''}${e.optionen ? `          <ul class="punkte">${e.optionen.map((o) => `<li>${mitCode(o)}</li>`).join('')}</ul>\n` : ''}        </div>`;
+
+/** Theorie-Eintrag, Aufgabe, Frage oder Platzhalter, je nach »art«. */
 function eintragHtml(eintrag) {
   const { id, art = 'theorie' } = eintrag;
+  const schritte =
+    eintrag.schritte?.length &&
+    `        <details class="schritte">
+          <summary>Zeile für Zeile erklärt</summary>
+          <dl>
+${eintrag.schritte.map(([code, text]) => `            <div><dt><code>${gefaerbt(code)}</code></dt><dd>${mitCode(text)}</dd></div>`).join('\n')}
+          </dl>
+        </details>`;
   const teile = [
     art === 'folgt' && '        <p class="folgt">Folgt noch</p>',
-    `        <h2 id="titel-${id}"><a href="#${id}">${sicher(eintrag.titel)}</a></h2>`,
-    absaetze(eintrag.erklaerung),
+    `        <h2 id="titel-${id}" tabindex="-1"><a href="#${id}">${sicher(eintrag.titel)}</a></h2>`,
+    art === 'frage' ? frageHtml(eintrag) : absaetze(eintrag.erklaerung),
     eintrag.punkte?.length &&
       `        <ul class="punkte">\n${eintrag.punkte.map((p) => `          <li>${mitCode(p)}</li>`).join('\n')}\n        </ul>`,
     eintrag.tabelle && tabelleHtml(eintrag.tabelle),
     eintrag.hinweis && `        <p class="merke"><strong>Merke:</strong> ${mitCode(eintrag.hinweis)}</p>`,
-    eintrag.syntax &&
-      `        <h3>Syntax</h3>\n        <pre class="syntax" tabindex="0"><code>${gefaerbt(eintrag.syntax)}</code></pre>`,
-    art !== 'folgt' &&
+    eintrag.syntax && `        <h3>Syntax</h3>\n        ${syntaxBlock(eintrag.syntax)}`,
+    (art === 'theorie' || art === 'aufgabe') &&
       `        ${beispielPlatz(`data-eintrag="${id}"`, art === 'aufgabe' ? 'Deine Lösung' : 'Ausprobieren', eintrag.beispiel)}`,
+    schritte,
+    eintrag.fehler && `        <p class="stolperstein"><strong>Typischer Fehler:</strong> ${mitCode(eintrag.fehler)}</p>`,
+    eintrag.probier && `        <p class="probier"><strong>Probier mal:</strong> ${mitCode(eintrag.probier)}</p>`,
   ];
   return `      <section class="eintrag${art === 'theorie' ? '' : ` ${art}`}" id="${id}" aria-labelledby="titel-${id}">
 ${teile.filter(Boolean).join('\n')}
       </section>`;
 }
+
+const zaehlen = (eintraege, art) => eintraege.filter((e) => e.art === art).length;
+
+function umfang(eintraege) {
+  const aufgaben = zaehlen(eintraege, 'aufgabe');
+  const fragen = zaehlen(eintraege, 'frage');
+  return [
+    mehrzahl(zaehlen(eintraege, 'theorie'), 'Thema', 'Themen'),
+    aufgaben && mehrzahl(aufgaben, 'Aufgabe', 'Aufgaben'),
+    fragen && mehrzahl(fragen, 'Frage', 'Fragen'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+const balken = (lektion) => {
+  const anzahl = lernziele(lektion).length;
+  return anzahl
+    ? `<span class="fortschritt nur-mit-js"><progress data-balken="${lektion.id}" max="${anzahl}" value="0" aria-label="Fortschritt in Lektion ${lektion.nummer}"></progress><span data-stand="${lektion.id}"></span> gelöst</span>`
+    : '';
+};
 
 function lektionsSeite(lektionen, lektion, bild) {
   const wurzel = '../../';
@@ -270,16 +342,18 @@ function lektionsSeite(lektionen, lektion, bild) {
     bild,
     art: 'LearningResource',
     zusatz: {
-      learningResourceType: 'Referenz mit ausführbaren Beispielen',
+      learningResourceType: 'Lektion mit ausführbaren Beispielen, Aufgaben und Fragen',
       isAccessibleForFree: true,
       position: lektion.nummer,
       teaches: lektion.eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel),
-      hasPart: lektion.eintraege.filter((e) => e.art !== 'folgt').map((e) => ({
-        '@type': 'WebPageElement',
-        name: e.titel,
-        url: voll(adresse(lektion.id, e.id)),
-        description: ohneBackticks(e.erklaerung.split(/\n{2,}/)[0]),
-      })),
+      hasPart: lektion.eintraege
+        .filter((e) => e.art === 'theorie')
+        .map((e) => ({
+          '@type': 'WebPageElement',
+          name: e.titel,
+          url: voll(adresse(lektion.id, e.id)),
+          description: ohneBackticks(e.erklaerung.split(/\n{2,}/)[0]),
+        })),
     },
   };
 
@@ -291,6 +365,7 @@ function lektionsSeite(lektionen, lektion, bild) {
         <p class="wegweiser">Python · Lektion ${lektion.nummer} von ${lektionen.length}</p>
         <h1>${sicher(lektion.titel)}</h1>
         <p class="vorspann">${sicher(lektion.beschreibung)}</p>
+        <p class="umfang">${umfang(lektion.eintraege)} ${balken(lektion)}</p>
       </header>
 ${lektion.eintraege.map(eintragHtml).join('\n')}
       <nav class="weiter" aria-label="Benachbarte Lektionen">
@@ -301,12 +376,12 @@ ${lektion.eintraege.map(eintragHtml).join('\n')}
 }
 
 function startSeite(lektionen, bild) {
-  const zaehlen = (art) => lektionen.flatMap((l) => l.eintraege).filter((e) => e.art === art).length;
+  const alle = lektionen.flatMap((l) => l.eintraege);
   const seite = {
     pfad: '',
-    titel: 'Python-Befehle nachschlagen mit Beispielen – Pyfad',
+    titel: 'Python lernen auf Deutsch: Lektionen und Befehle – Pyfad',
     beschreibung:
-      'Deutsche Python-Referenz nach Lektionen: Befehle kurz erklärt, mit Syntax und Beispielen, die du direkt im Browser ändern und ausführen kannst.',
+      'Python Schritt für Schritt lernen und nachschlagen: Lektionen mit Beispielen zum Ausführen, Übungsaufgaben mit Prüfung, Quizfragen und starker Suche.',
     bild,
     art: 'CollectionPage',
     zusatz: {
@@ -321,39 +396,92 @@ function startSeite(lektionen, bild) {
       },
     },
   };
-  const karte = lektionen
-    .map(
-      (l) => `        <li>
+  const karte = (l) => `        <li data-lektion-kasten>
           <span class="marke" aria-hidden="true">${l.nummer}</span>
-          <h2><a href="${adresse(l.id)}">${sicher(l.titel)}</a></h2>
+          <h3><a href="${adresse(l.id)}">${sicher(l.titel)}</a></h3>
           <p>${sicher(l.beschreibung)}</p>
+          <p class="umfang">${umfang(l.eintraege)} ${balken(l)}</p>
           <ul class="schilder">
-${l.eintraege.map((e) => `            <li${e.art === 'theorie' ? '' : ` class="${e.art}"`}><a href="${adresse(l.id, e.id)}">${sicher(e.titel)}</a></li>`).join('\n')}
+${l.eintraege
+  .filter((e) => e.art === 'theorie' || e.art === 'folgt')
+  .map((e) => `            <li${klasse(e.art)}><a href="${adresse(l.id, e.id)}">${sicher(e.titel)}</a></li>`)
+  .join('\n')}
           </ul>
-        </li>`,
-    )
-    .join('\n');
+        </li>`;
 
   return geruest(
     lektionen,
     seite,
     '',
     `      <header class="kopf">
-        <h1>Python nachschlagen, Lektion für Lektion.</h1>
-        <p class="vorspann">${zaehlen('theorie')} Themen und ${zaehlen('aufgabe')} Aufgaben in ${lektionen.length} Lektionen, in der Reihenfolge, in der man sie lernt. Jedes Beispiel kannst du ändern und direkt hier ausführen.</p>
+        <h1>Python lernen, Schritt für Schritt.</h1>
+        <p class="vorspann">${lektionen.length} Lektionen mit ${zaehlen(alle, 'theorie')} Themen, ${zaehlen(alle, 'aufgabe')} Aufgaben und ${zaehlen(alle, 'frage')} Fragen. Lies nach, probier jedes Beispiel direkt hier aus und prüf dein Wissen.</p>
         <div class="aktionen">
-          <a class="knopf knopf-start gross" href="${adresse(lektionen[0].id)}">Bei Lektion 1 anfangen</a>
-          <a class="knopf" href="konsole/">Freie Konsole öffnen</a>
+          <a class="knopf knopf-start gross" id="weiterlernen" href="${adresse(lektionen[0].id)}">Bei Lektion 1 anfangen</a>
+          <button type="button" class="knopf nur-mit-js" data-suche-oeffnen>Befehl suchen</button>
+          <a class="knopf" href="spickzettel/">Spickzettel</a>
+        </div>
+        <div id="gesamtstand" class="gesamtstand" hidden>
+          <progress value="0" max="1" aria-label="Dein Fortschritt"></progress>
+          <span></span>
+          <button type="button" class="hilfe-link">Häkchen löschen</button>
         </div>
       </header>
+${abschnitte(lektionen)
+  .map(
+    (g) => `      <h2 class="abschnitt">${sicher(g.name)}</h2>
       <ol class="karte">
-${karte}
-      </ol>
+${g.lektionen.map(karte).join('\n')}
+      </ol>`,
+  )
+  .join('\n')}
       <section class="teaser">
         <h2>Eigener Code in der freien Konsole</h2>
         <p>Python ohne Installation: Programme schreiben, als <code>.py</code> importieren und herunterladen, mit Live-Eingabe. <a href="konsole/moeglichkeiten/">Was geht in der Konsole?</a></p>
         <a href="konsole/">${screenshot('', SCREENSHOTS.konsole)}</a>
       </section>`,
+  );
+}
+
+function spickzettel(lektionen, bild) {
+  const wurzel = '../';
+  const seite = {
+    pfad: 'spickzettel/',
+    name: 'spickzettel',
+    kurz: 'Spickzettel',
+    titel: 'Python Spickzettel: alle wichtigen Befehle – Pyfad',
+    beschreibung:
+      'Python Cheat Sheet auf Deutsch: die Schreibweise aller wichtigen Befehle auf einer Seite, von print() über Schleifen und Listen bis zu Klassen und tkinter.',
+    bild,
+    art: 'TechArticle',
+    zusatz: { headline: 'Python Spickzettel' },
+  };
+  return geruest(
+    lektionen,
+    seite,
+    wurzel,
+    `      <header class="kopf">
+        <h1>Python-Spickzettel</h1>
+        <p class="vorspann">Alle Schreibweisen auf einen Blick. Ein Klick auf den Titel führt zur Erklärung mit Beispiel.</p>
+      </header>
+${lektionen
+  .map(
+    (l) => `      <section class="zettel" id="${l.id}">
+        <h2><a href="${wurzel}${adresse(l.id)}">${l.nummer}. ${sicher(l.titel)}</a></h2>
+        <div class="zettel-raster">
+${l.eintraege
+  .filter((e) => e.art === 'theorie')
+  .map(
+    (e) => `          <article>
+            <h3><a href="${wurzel}${adresse(l.id, e.id)}">${sicher(e.titel)}</a></h3>
+            ${syntaxBlock(e.syntax)}
+          </article>`,
+  )
+  .join('\n')}
+        </div>
+      </section>`,
+  )
+  .join('\n')}`,
   );
 }
 
@@ -436,7 +564,7 @@ function nichtGefunden(lektionen) {
     wurzel,
     `      <header class="kopf">
         <h1>Diese Seite gibt es nicht</h1>
-        <p class="vorspann">Vielleicht wurde sie umbenannt. Suche den Befehl oder geh zur Übersicht.</p>
+        <p class="vorspann">Vielleicht wurde sie umbenannt. Drück <kbd>Strg</kbd> <kbd>F</kbd> und suche den Befehl, oder geh zur Übersicht.</p>
         <div class="aktionen"><a class="knopf knopf-start gross" href="${wurzel}">Zur Übersicht</a></div>
       </header>`,
   );
@@ -481,7 +609,7 @@ ${eintraege}
 const manifest = () =>
   `${JSON.stringify(
     {
-      name: 'Pyfad – Python-Referenz',
+      name: 'Pyfad – Python lernen',
       short_name: NAME,
       lang: 'de',
       start_url: './',
@@ -506,6 +634,7 @@ export function alleDateien(lektionen, bildVorhanden) {
   return new Map([
     ['index.html', startSeite(lektionen, bild('start'))],
     ...lektionen.map((l) => [`${adresse(l.id)}index.html`, lektionsSeite(lektionen, l, bild(l.id))]),
+    ['spickzettel/index.html', spickzettel(lektionen, bild('spickzettel'))],
     ['konsole/index.html', konsolenSeite(lektionen, bild('konsole'))],
     ['konsole/moeglichkeiten/index.html', moeglichkeitenSeite(lektionen, bild('moeglichkeiten'))],
     ['404.html', nichtGefunden(lektionen)],
@@ -515,6 +644,7 @@ export function alleDateien(lektionen, bildVorhanden) {
       sitemap([
         { pfad: '', bilder: [bild('start'), voll(SCREENSHOTS.konsole.datei)] },
         ...lektionen.map((l) => ({ pfad: adresse(l.id), bilder: [bild(l.id)] })),
+        { pfad: 'spickzettel/', bilder: [bild('spickzettel')] },
         { pfad: 'konsole/', bilder: [bild('konsole')] },
         { pfad: 'konsole/moeglichkeiten/', bilder: [bild('moeglichkeiten'), voll(SCREENSHOTS.konsole.datei)] },
       ]),

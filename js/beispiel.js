@@ -1,9 +1,10 @@
-// Ein ausführbares Beispiel: Code-Feld, Knöpfe und Konsole.
+// Ein ausführbares Beispiel: Code-Feld, Knöpfe, Fenster und Konsole.
 import { el } from './dom.js';
 import { editorErstellen } from './editor.js';
 import { konsoleErstellen } from './konsole.js';
+import { fensterErstellen } from './fenster.js';
 import { dateiWerkzeuge } from './dateien.js';
-import { antworten, ausfuehren, beiBelegung, stoppen, vorbereiten, LIVE } from './python.js';
+import { antworten, ausfuehren, beiBelegung, fensterEreignis, stoppen, vorbereiten, LIVE } from './python.js';
 
 const BRAUCHT_EINGABE = /\binput\s*\(|\bsys\.stdin\b/;
 const HINWEIS_NACH_MS = 10_000;
@@ -13,6 +14,7 @@ const STATUS = {
   laeuft: 'Läuft …',
   lange: 'Läuft noch … Mit »Stoppen« beendest du das Programm.',
   frage: 'Wartet auf deine Eingabe. Tippe in der Konsole und drücke Enter.',
+  fenster: 'Das Fenster ist offen. Klick hinein; »Stoppen« oder × beendet das Programm.',
   ok: 'Fertig.',
   fehler: 'Mit Fehler beendet. Die Meldung steht in der Konsole.',
   gestoppt: 'Gestoppt.',
@@ -27,6 +29,7 @@ const STATUS = {
  * @param {boolean} [optionen.frei] freie Konsole: mit Dateien, und alles wächst mit dem Inhalt
  * @param {string} [optionen.ueberschrift]
  * @param {string} [optionen.nachfrage] Frage, bevor »Zurücksetzen« eigene Arbeit verwirft
+ * @param {Function} [optionen.werkzeuge] zusätzliche Knöpfe, siehe aufgabe.js
  */
 export function beispielErstellen({
   eintrag,
@@ -34,6 +37,7 @@ export function beispielErstellen({
   frei = false,
   ueberschrift = 'Ausprobieren',
   nachfrage = frei ? 'Dein Programm durch das Startbeispiel ersetzen?' : '',
+  werkzeuge,
 }) {
   const original = { code: eintrag.beispiel, eingabe: eintrag.eingabe };
   const stand = { ...original, ...speicher.laden() };
@@ -75,6 +79,7 @@ export function beispielErstellen({
 
   const status = el('p', { class: 'status', role: 'status' });
   const konsole = konsoleErstellen({ seiteMitfuehren: frei });
+  const fenster = fensterErstellen(fensterEreignis);
   const ergebnis = el('div', { class: 'ergebnis', hidden: true }, status, konsole.element);
 
   const zeigen = (zustand, text = STATUS[zustand]) => {
@@ -95,14 +100,21 @@ export function beispielErstellen({
         merken();
         editor.setzen(code);
         eingabePruefen();
-        queueMicrotask(() => (ergebnis.hidden = true));
+        queueMicrotask(verbergen);
       },
     });
+  const zusatz = werkzeuge?.(() => editor.wert());
+
+  const verbergen = () => {
+    ergebnis.hidden = true;
+    fenster.leeren();
+  };
 
   async function starten() {
     if (laeuft || startKnopf.disabled) return;
     laeuft = true;
     konsole.leeren();
+    fenster.leeren();
     ergebnis.hidden = false;
     const hatteFokus = document.activeElement === startKnopf;
     startKnopf.hidden = true;
@@ -115,10 +127,13 @@ export function beispielErstellen({
       beiAusgabe: konsole.schreiben,
       beiStatus: zeigen,
       beiFrage: () => konsole.fragen(antworten),
+      beiFenster: (baum) => fenster.zeigen(baum),
     });
 
     konsole.anzeigen();
     konsole.eingabeEntfernen();
+    // Ein Fenster verschwindet, sobald sein Programm nicht mehr auf Klicks wartet.
+    if (grund !== 'ok') fenster.leeren();
     laeuft = false;
     const stoppHatteFokus = document.activeElement === stoppKnopf;
     stoppKnopf.hidden = true;
@@ -140,7 +155,7 @@ export function beispielErstellen({
     eingabeFeld.value = stand.eingabe;
     eingabePruefen();
     // Erst nach dem Abschluss eines gestoppten Laufs ausblenden.
-    queueMicrotask(() => (ergebnis.hidden = true));
+    queueMicrotask(verbergen);
   }
 
   beiBelegung((belegt) => {
@@ -155,15 +170,38 @@ export function beispielErstellen({
       'div',
       { class: 'beispiel-kopf' },
       dateien ? dateien.titel : el('h3', {}, ueberschrift),
-      el('div', { class: 'knoepfe' }, dateien ? dateien.knoepfe : null, zurueckKnopf, stoppKnopf, startKnopf),
+      el(
+        'div',
+        { class: 'knoepfe' },
+        dateien ? dateien.knoepfe : null,
+        zurueckKnopf,
+        zusatz ? zusatz.knoepfe : null,
+        stoppKnopf,
+        startKnopf,
+      ),
     ),
     dateien ? dateien.meldung : null,
     editor.element,
+    zusatz ? zusatz.bereich : null,
     eingabeBlock,
+    fenster.element,
     ergebnis,
   );
   element.addEventListener('focusin', vorbereiten, { once: true });
   startKnopf.addEventListener('pointerenter', vorbereiten, { once: true });
+  if (zusatz?.pruefen) {
+    element.addEventListener(
+      'keydown',
+      (ereignis) => {
+        if (ereignis.key === 'Enter' && ereignis.shiftKey && (ereignis.ctrlKey || ereignis.metaKey)) {
+          ereignis.preventDefault();
+          ereignis.stopPropagation();
+          zusatz.pruefen();
+        }
+      },
+      true,
+    );
+  }
 
   return element;
 }

@@ -1,0 +1,548 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Fehlermeldungen verstehen und debuggen – Pyfad</title>
+  <meta name="description" content="Python-Fehler verstehen: SyntaxError, NameError, TypeError, Traceback lesen, except, else, finally, raise, assert und Debugging. Mit Aufgaben.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/fehler/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Fehlermeldungen verstehen und debuggen – Pyfad">
+  <meta property="og:description" content="Python-Fehler verstehen: SyntaxError, NameError, TypeError, Traceback lesen, except, else, finally, raise, assert und Debugging. Mit Aufgaben.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/fehler/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/fehler.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Fehlermeldungen verstehen und debuggen – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Fehlermeldungen verstehen und debuggen – Pyfad">
+  <meta name="twitter:description" content="Python-Fehler verstehen: SyntaxError, NameError, TypeError, Traceback lesen, except, else, finally, raise, assert und Debugging. Mit Aufgaben.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/fehler.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/fehler/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/fehler/",
+      "name": "Python Fehlermeldungen verstehen und debuggen – Pyfad",
+      "description": "Python-Fehler verstehen: SyntaxError, NameError, TypeError, Traceback lesen, except, else, finally, raise, assert und Debugging. Mit Aufgaben.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/fehler.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Lektion mit ausführbaren Beispielen, Aufgaben und Fragen",
+      "isAccessibleForFree": true,
+      "position": 9,
+      "teaches": [
+        "Die häufigsten Fehlerarten",
+        "Traceback lesen",
+        "Gezielt abfangen: except mit Typ",
+        "else und finally",
+        "Fehler selbst auslösen: raise",
+        "Eingaben sicher einlesen",
+        "Bugs finden",
+        "Selbsttests mit assert"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Die häufigsten Fehlerarten",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#fehlerarten",
+          "description": "Der Name der Fehlermeldung verrät, wo du suchen musst."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Traceback lesen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#traceback",
+          "description": "Lies eine Fehlermeldung von unten nach oben: Ganz unten stehen Fehlerart und Grund, darüber die Zeile, in der es passiert ist, und der Weg dorthin."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Gezielt abfangen: except mit Typ",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#except-gezielt",
+          "description": "Nenne die Fehlerart, die du erwartest. So bleiben andere Fehler sichtbar. Mit as bekommst du das Fehlerobjekt, mehrere Arten stehen in Klammern."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "else und finally",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#else-finally",
+          "description": "else läuft, wenn kein Fehler auftrat. finally läuft immer, zum Beispiel zum Aufräumen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Fehler selbst auslösen: raise",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#raise",
+          "description": "Mit raise meldest du selbst, dass etwas nicht stimmt. Wer deine Funktion aufruft, kann den Fehler abfangen."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Eingaben sicher einlesen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#eingabe-pruefen",
+          "description": "Das Muster für robuste Programme: In einer Schleife fragen, bis die Eingabe passt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Bugs finden",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#debuggen",
+          "description": "Läuft das Programm, rechnet aber falsch, mach den Ablauf sichtbar: Gib Zwischenwerte aus. f\"{x = }\" zeigt Name und Wert. Teste mit kleinen Eingaben, deren Ergebnis du kennst."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Selbsttests mit assert",
+          "url": "https://thecraftedtech.github.io/pyfad/python/fehler/#assert",
+          "description": "assert prüft eine Annahme. Stimmt sie nicht, bricht das Programm mit einem AssertionError ab. So testest du Funktionen."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fehler verstehen & beheben",
+          "item": "https://thecraftedtech.github.io/pyfad/python/fehler/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="fehler">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station offen" data-lektion-kasten>
+          <a class="station-link" href="../../python/fehler/" aria-current="page"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+          <ul class="halte">
+            <li><a href="#fehlerarten" data-ziel="fehlerarten">Die häufigsten Fehlerarten</a></li>
+            <li><a href="#traceback" data-ziel="traceback">Traceback lesen</a></li>
+            <li><a href="#except-gezielt" data-ziel="except-gezielt">Gezielt abfangen: except mit Typ</a></li>
+            <li><a href="#else-finally" data-ziel="else-finally">else und finally</a></li>
+            <li class="frage"><a href="#frage-except" data-ziel="frage-except" data-ziel-schluessel="fehler/frage-except">Frage 1: Reihenfolge bei Fehlern</a></li>
+            <li><a href="#raise" data-ziel="raise">Fehler selbst auslösen: raise</a></li>
+            <li><a href="#eingabe-pruefen" data-ziel="eingabe-pruefen">Eingaben sicher einlesen</a></li>
+            <li><a href="#debuggen" data-ziel="debuggen">Bugs finden</a></li>
+            <li><a href="#assert" data-ziel="assert">Selbsttests mit assert</a></li>
+            <li class="frage"><a href="#frage-fehlerart" data-ziel="frage-fehlerart" data-ziel-schluessel="fehler/frage-fehlerart">Frage 2: Welcher Fehler?</a></li>
+            <li class="aufgabe"><a href="#aufgabe-sichere-division" data-ziel="aufgabe-sichere-division" data-ziel-schluessel="fehler/aufgabe-sichere-division">Aufgabe 20: Sichere Division</a></li>
+          </ul>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../spickzettel/">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 9 von 13</p>
+        <h1>Fehler verstehen &amp; beheben</h1>
+        <p class="vorspann">Fehlermeldungen lesen, gezielt abfangen, selbst auslösen und Bugs systematisch finden.</p>
+        <p class="umfang">8 Themen · 1 Aufgabe · 2 Fragen <span class="fortschritt nur-mit-js"><progress data-balken="fehler" max="3" value="0" aria-label="Fortschritt in Lektion 9"></progress><span data-stand="fehler"></span> gelöst</span></p>
+      </header>
+      <section class="eintrag" id="fehlerarten" aria-labelledby="titel-fehlerarten">
+        <h2 id="titel-fehlerarten" tabindex="-1"><a href="#fehlerarten">Die häufigsten Fehlerarten</a></h2>
+        <p>Der Name der Fehlermeldung verrät, wo du suchen musst.</p>
+        <div class="tabelle"><table>
+          <thead><tr><th scope="col">Fehler</th><th scope="col">Bedeutung</th><th scope="col">Typische Ursache</th></tr></thead>
+          <tbody>
+            <tr><td><code>SyntaxError</code></td><td>Python versteht die Zeile nicht</td><td>Klammer, Doppelpunkt oder Anführungszeichen fehlt</td></tr>
+            <tr><td><code>IndentationError</code></td><td>Einrückung stimmt nicht</td><td>Leerzeichen vergessen</td></tr>
+            <tr><td><code>NameError</code></td><td>Name unbekannt</td><td>Tippfehler, Variable nicht angelegt</td></tr>
+            <tr><td><code>TypeError</code></td><td>falscher Datentyp</td><td>Text + Zahl</td></tr>
+            <tr><td><code>ValueError</code></td><td>falscher Wert</td><td><code>int(&quot;abc&quot;)</code></td></tr>
+            <tr><td><code>IndexError</code></td><td>Index zu groß</td><td>Liste zu kurz</td></tr>
+            <tr><td><code>KeyError</code></td><td>Schlüssel fehlt</td><td>Wörterbuch</td></tr>
+            <tr><td><code>ZeroDivisionError</code></td><td>durch null geteilt</td><td>leere Liste beim Durchschnitt</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>Traceback (most recent call last):
+  File <span class="t-text">&quot;...&quot;</span>, line <span class="t-zahl">3</span>
+<span class="t-eingebaut">NameError</span>: name <span class="t-text">'x'</span> <span class="t-schluessel">is</span> <span class="t-schluessel">not</span> defined</code></pre>
+        <div class="beispiel" data-eintrag="fehlerarten">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>proben <span class="t-operator">=</span> {
+    <span class="t-text">&quot;ValueError&quot;</span>: <span class="t-schluessel">lambda</span>: <span class="t-eingebaut">int</span>(<span class="t-text">&quot;abc&quot;</span>),
+    <span class="t-text">&quot;TypeError&quot;</span>: <span class="t-schluessel">lambda</span>: <span class="t-text">&quot;a&quot;</span> <span class="t-operator">+</span> <span class="t-zahl">1</span>,
+    <span class="t-text">&quot;IndexError&quot;</span>: <span class="t-schluessel">lambda</span>: [<span class="t-zahl">1</span>, <span class="t-zahl">2</span>][<span class="t-zahl">5</span>],
+    <span class="t-text">&quot;KeyError&quot;</span>: <span class="t-schluessel">lambda</span>: {}[<span class="t-text">&quot;x&quot;</span>],
+    <span class="t-text">&quot;ZeroDivisionError&quot;</span>: <span class="t-schluessel">lambda</span>: <span class="t-zahl">1</span> <span class="t-operator">/</span> <span class="t-zahl">0</span>,
+}
+
+<span class="t-schluessel">for</span> name, probe <span class="t-schluessel">in</span> proben.items():
+    <span class="t-schluessel">try</span>:
+        probe()
+    <span class="t-schluessel">except</span> <span class="t-eingebaut">Exception</span> <span class="t-schluessel">as</span> fehler:
+        <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{type(fehler).__name__}</span><span class="t-text">: </span><span class="t-feld">{fehler}</span><span class="t-text">&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="traceback" aria-labelledby="titel-traceback">
+        <h2 id="titel-traceback" tabindex="-1"><a href="#traceback">Traceback lesen</a></h2>
+        <p>Lies eine Fehlermeldung von unten nach oben: Ganz unten stehen Fehlerart und Grund, darüber die Zeile, in der es passiert ist, und der Weg dorthin.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>... line <span class="t-zahl">2</span>, <span class="t-schluessel">in</span> durchschnitt     <span class="t-operator">&lt;-</span> wo
+<span class="t-eingebaut">ZeroDivisionError</span>: division by zero   <span class="t-operator">&lt;-</span> was</code></pre>
+        <div class="beispiel" data-eintrag="traceback">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">durchschnitt</span>(werte):
+    <span class="t-schluessel">return</span> <span class="t-eingebaut">sum</span>(werte) <span class="t-operator">/</span> <span class="t-eingebaut">len</span>(werte)
+
+<span class="t-eingebaut">print</span>(durchschnitt([<span class="t-zahl">2</span>, <span class="t-zahl">4</span>]))
+<span class="t-schluessel">try</span>:
+    <span class="t-eingebaut">print</span>(durchschnitt([]))
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ZeroDivisionError</span> <span class="t-schluessel">as</span> fehler:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Fehler:&quot;</span>, fehler)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="probier"><strong>Probier mal:</strong> Entferne <code>try</code> und <code>except</code> und lies die vollständige Meldung.</p>
+      </section>
+      <section class="eintrag" id="except-gezielt" aria-labelledby="titel-except-gezielt">
+        <h2 id="titel-except-gezielt" tabindex="-1"><a href="#except-gezielt">Gezielt abfangen: except mit Typ</a></h2>
+        <p>Nenne die Fehlerart, die du erwartest. So bleiben andere Fehler sichtbar. Mit <code>as</code> bekommst du das Fehlerobjekt, mehrere Arten stehen in Klammern.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    ...
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+    ...
+<span class="t-schluessel">except</span> (<span class="t-eingebaut">KeyError</span>, <span class="t-eingebaut">IndexError</span>) <span class="t-schluessel">as</span> fehler:
+    ...</code></pre>
+        <div class="beispiel" data-eintrag="except-gezielt">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">try</span>:
+    a <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Zähler: &quot;</span>))
+    b <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Nenner: &quot;</span>))
+    <span class="t-eingebaut">print</span>(a <span class="t-operator">/</span> b)
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Bitte ganze Zahlen eingeben.&quot;</span>)
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ZeroDivisionError</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Durch null geht nicht.&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="else-finally" aria-labelledby="titel-else-finally">
+        <h2 id="titel-else-finally" tabindex="-1"><a href="#else-finally">else und finally</a></h2>
+        <p><code>else</code> läuft, wenn kein Fehler auftrat. <code>finally</code> läuft immer, zum Beispiel zum Aufräumen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    ...
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+    ...
+<span class="t-schluessel">else</span>:
+    ...      <span class="t-kommentar"># kein Fehler</span>
+<span class="t-schluessel">finally</span>:
+    ...      <span class="t-kommentar"># immer</span></code></pre>
+        <div class="beispiel" data-eintrag="else-finally">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">for</span> text <span class="t-schluessel">in</span> [<span class="t-text">&quot;7&quot;</span>, <span class="t-text">&quot;sieben&quot;</span>]:
+    <span class="t-schluessel">try</span>:
+        zahl <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(text)
+    <span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+        <span class="t-eingebaut">print</span>(text, <span class="t-text">&quot;ist keine Zahl&quot;</span>)
+    <span class="t-schluessel">else</span>:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Gelesen:&quot;</span>, zahl)
+    <span class="t-schluessel">finally</span>:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;-- fertig mit&quot;</span>, text)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-except" aria-labelledby="titel-frage-except">
+        <h2 id="titel-frage-except" tabindex="-1"><a href="#frage-except">Frage 1: Reihenfolge bei Fehlern</a></h2>
+        <div class="quiz" data-eintrag="frage-except">
+          <p class="quiz-frage">Was gibt dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;a&quot;</span>)
+    x <span class="t-operator">=</span> [<span class="t-zahl">1</span>][<span class="t-zahl">3</span>]
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;b&quot;</span>)
+<span class="t-schluessel">except</span> <span class="t-eingebaut">IndexError</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;c&quot;</span>)
+<span class="t-schluessel">finally</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;d&quot;</span>)</code></pre>
+        </div>
+      </section>
+      <section class="eintrag" id="raise" aria-labelledby="titel-raise">
+        <h2 id="titel-raise" tabindex="-1"><a href="#raise">Fehler selbst auslösen: raise</a></h2>
+        <p>Mit <code>raise</code> meldest du selbst, dass etwas nicht stimmt. Wer deine Funktion aufruft, kann den Fehler abfangen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">raise</span> <span class="t-eingebaut">ValueError</span>(<span class="t-text">&quot;Beschreibung&quot;</span>)
+
+<span class="t-schluessel">class</span> <span class="t-name">MeinFehler</span>(<span class="t-eingebaut">Exception</span>):
+    <span class="t-schluessel">pass</span></code></pre>
+        <div class="beispiel" data-eintrag="raise">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">class</span> <span class="t-name">AlterFehler</span>(<span class="t-eingebaut">Exception</span>):
+    <span class="t-schluessel">pass</span>
+
+<span class="t-schluessel">def</span> <span class="t-name">eintritt</span>(alter):
+    <span class="t-schluessel">if</span> alter <span class="t-operator">&lt;</span> <span class="t-zahl">0</span>:
+        <span class="t-schluessel">raise</span> AlterFehler(<span class="t-text">&quot;Alter kann nicht negativ sein&quot;</span>)
+    <span class="t-schluessel">return</span> <span class="t-text">&quot;frei&quot;</span> <span class="t-schluessel">if</span> alter <span class="t-operator">&lt;</span> <span class="t-zahl">6</span> <span class="t-schluessel">else</span> <span class="t-text">&quot;12 €&quot;</span>
+
+<span class="t-schluessel">for</span> a <span class="t-schluessel">in</span> [<span class="t-zahl">4</span>, <span class="t-zahl">30</span>, <span class="t-operator">-</span><span class="t-zahl">1</span>]:
+    <span class="t-schluessel">try</span>:
+        <span class="t-eingebaut">print</span>(eintritt(a))
+    <span class="t-schluessel">except</span> AlterFehler <span class="t-schluessel">as</span> fehler:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Problem:&quot;</span>, fehler)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="eingabe-pruefen" aria-labelledby="titel-eingabe-pruefen">
+        <h2 id="titel-eingabe-pruefen" tabindex="-1"><a href="#eingabe-pruefen">Eingaben sicher einlesen</a></h2>
+        <p>Das Muster für robuste Programme: In einer Schleife fragen, bis die Eingabe passt.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> <span class="t-schluessel">True</span>:
+    <span class="t-schluessel">try</span>:
+        zahl <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Zahl: &quot;</span>))
+        <span class="t-schluessel">break</span>
+    <span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Nochmal.&quot;</span>)</code></pre>
+        <div class="beispiel" data-eintrag="eingabe-pruefen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">zahl_erfragen</span>(frage, minimum, maximum):
+    <span class="t-schluessel">while</span> <span class="t-schluessel">True</span>:
+        <span class="t-schluessel">try</span>:
+            zahl <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(frage))
+        <span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+            <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das ist keine ganze Zahl.&quot;</span>)
+            <span class="t-schluessel">continue</span>
+        <span class="t-schluessel">if</span> minimum <span class="t-operator">&lt;=</span> zahl <span class="t-operator">&lt;=</span> maximum:
+            <span class="t-schluessel">return</span> zahl
+        <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;Bitte zwischen </span><span class="t-feld">{minimum}</span><span class="t-text"> und </span><span class="t-feld">{maximum}</span><span class="t-text">.&quot;</span>)
+
+note <span class="t-operator">=</span> zahl_erfragen(<span class="t-text">&quot;Note (1-6): &quot;</span>, <span class="t-zahl">1</span>, <span class="t-zahl">6</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Gespeichert:&quot;</span>, note)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="debuggen" aria-labelledby="titel-debuggen">
+        <h2 id="titel-debuggen" tabindex="-1"><a href="#debuggen">Bugs finden</a></h2>
+        <p>Läuft das Programm, rechnet aber falsch, mach den Ablauf sichtbar: Gib Zwischenwerte aus. <code>f&quot;{x = }&quot;</code> zeigt Name und Wert. Teste mit kleinen Eingaben, deren Ergebnis du kennst.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{variable = }</span><span class="t-text">&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">repr</span>(text))</code></pre>
+        <div class="beispiel" data-eintrag="debuggen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">summe_bis</span>(n):
+    ergebnis <span class="t-operator">=</span> <span class="t-zahl">0</span>
+    <span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">1</span>, n):      <span class="t-kommentar"># Bug: n fehlt</span>
+        ergebnis <span class="t-operator">+=</span> i
+        <span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{i = }</span><span class="t-text">  </span><span class="t-feld">{ergebnis = }</span><span class="t-text">&quot;</span>)
+    <span class="t-schluessel">return</span> ergebnis
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;summe_bis(4) =&quot;</span>, summe_bis(<span class="t-zahl">4</span>), <span class="t-text">&quot;(erwartet: 10)&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+        <p class="probier"><strong>Probier mal:</strong> Behebe den Fehler, sodass 10 herauskommt.</p>
+      </section>
+      <section class="eintrag" id="assert" aria-labelledby="titel-assert">
+        <h2 id="titel-assert" tabindex="-1"><a href="#assert">Selbsttests mit assert</a></h2>
+        <p><code>assert</code> prüft eine Annahme. Stimmt sie nicht, bricht das Programm mit einem <code>AssertionError</code> ab. So testest du Funktionen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">assert</span> bedingung, <span class="t-text">&quot;Meldung&quot;</span></code></pre>
+        <div class="beispiel" data-eintrag="assert">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">def</span> <span class="t-name">doppelt</span>(x):
+    <span class="t-schluessel">return</span> x <span class="t-operator">*</span> <span class="t-zahl">2</span>
+
+<span class="t-schluessel">assert</span> doppelt(<span class="t-zahl">2</span>) <span class="t-operator">==</span> <span class="t-zahl">4</span>
+<span class="t-schluessel">assert</span> doppelt(<span class="t-text">&quot;ab&quot;</span>) <span class="t-operator">==</span> <span class="t-text">&quot;abab&quot;</span>
+<span class="t-schluessel">assert</span> doppelt(<span class="t-zahl">0</span>) <span class="t-operator">==</span> <span class="t-zahl">0</span>, <span class="t-text">&quot;Null falsch&quot;</span>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Alle Tests bestanden&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag frage" id="frage-fehlerart" aria-labelledby="titel-frage-fehlerart">
+        <h2 id="titel-frage-fehlerart" tabindex="-1"><a href="#frage-fehlerart">Frage 2: Welcher Fehler?</a></h2>
+        <div class="quiz" data-eintrag="frage-fehlerart">
+          <p class="quiz-frage">Welchen Fehler löst dieser Code aus?</p>
+          <pre class="syntax" tabindex="0"><code>punkte <span class="t-operator">=</span> <span class="t-text">&quot;5&quot;</span>
+<span class="t-eingebaut">print</span>(punkte <span class="t-operator">+</span> <span class="t-zahl">1</span>)</code></pre>
+          <ul class="punkte"><li><code>ValueError</code></li><li><code>TypeError</code></li><li><code>NameError</code></li><li>Keinen, er gibt 6 aus</li></ul>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-sichere-division" aria-labelledby="titel-aufgabe-sichere-division">
+        <h2 id="titel-aufgabe-sichere-division" tabindex="-1"><a href="#aufgabe-sichere-division">Aufgabe 20: Sichere Division</a></h2>
+        <p>Lies zwei Zahlen ein und gib das Ergebnis der Division aus. Fange beide Probleme ab, ohne dass das Programm abstürzt.</p>
+        <ul class="punkte">
+          <li>Bei Buchstaben: „Keine Zahl“.</li>
+          <li>Bei Division durch null: „Nicht durch null“.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-sichere-division">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/module/"><span>Vorherige Lektion</span><strong>8. Die Standardbibliothek</strong></a>
+        <a class="nachbar vor" href="../../python/dateien/"><span>Nächste Lektion</span><strong>10. Dateien lesen &amp; schreiben</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>

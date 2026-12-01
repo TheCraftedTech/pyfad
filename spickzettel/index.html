@@ -1,0 +1,982 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Spickzettel: alle wichtigen Befehle – Pyfad</title>
+  <meta name="description" content="Python Cheat Sheet auf Deutsch: die Schreibweise aller wichtigen Befehle auf einer Seite, von print() über Schleifen und Listen bis zu Klassen und tkinter.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/spickzettel/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Spickzettel: alle wichtigen Befehle – Pyfad">
+  <meta property="og:description" content="Python Cheat Sheet auf Deutsch: die Schreibweise aller wichtigen Befehle auf einer Seite, von print() über Schleifen und Listen bis zu Klassen und tkinter.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/spickzettel/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/spickzettel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Spickzettel: alle wichtigen Befehle – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Spickzettel: alle wichtigen Befehle – Pyfad">
+  <meta name="twitter:description" content="Python Cheat Sheet auf Deutsch: die Schreibweise aller wichtigen Befehle auf einer Seite, von print() über Schleifen und Listen bis zu Klassen und tkinter.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/spickzettel.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://thecraftedtech.github.io/pyfad/spickzettel/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/spickzettel/",
+      "name": "Python Spickzettel: alle wichtigen Befehle – Pyfad",
+      "description": "Python Cheat Sheet auf Deutsch: die Schreibweise aller wichtigen Befehle auf einer Seite, von print() über Schleifen und Listen bis zu Klassen und tkinter.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/spickzettel.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "headline": "Python Spickzettel"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Spickzettel",
+          "item": "https://thecraftedtech.github.io/pyfad/spickzettel/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-wurzel="../" data-seite="spickzettel">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="symbol-knopf nur-mit-js" data-suche-oeffnen aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../"><img src="../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf nur-mit-js" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <button type="button" class="such-knopf nur-mit-js" data-suche-oeffnen><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Suchen</span><kbd>Strg F</kbd></button>
+    <ol id="pfad" class="pfad">
+      <li class="gruppe"><p>Grundlagen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span class="name"><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span><span class="stand" data-stand="erste-schritte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span class="name"><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span><span class="stand" data-stand="bedingungen-schleifen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span class="name"><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; boolean-Variablen</span><span class="stand" data-stand="listen-wahrheitswerte"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Aufbauen</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/texte/"><span class="marke" aria-hidden="true">4</span><span class="name"><span class="nur-vorlesen">Lektion 4: </span>Texte bearbeiten</span><span class="stand" data-stand="texte"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/listen-tupel/"><span class="marke" aria-hidden="true">5</span><span class="name"><span class="nur-vorlesen">Lektion 5: </span>Listen meistern &amp; Tupel</span><span class="stand" data-stand="listen-tupel"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/funktionen/"><span class="marke" aria-hidden="true">6</span><span class="name"><span class="nur-vorlesen">Lektion 6: </span>Eigene Funktionen</span><span class="stand" data-stand="funktionen"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/woerterbuecher/"><span class="marke" aria-hidden="true">7</span><span class="name"><span class="nur-vorlesen">Lektion 7: </span>Wörterbücher &amp; Mengen</span><span class="stand" data-stand="woerterbuecher"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/module/"><span class="marke" aria-hidden="true">8</span><span class="name"><span class="nur-vorlesen">Lektion 8: </span>Die Standardbibliothek</span><span class="stand" data-stand="module"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fortgeschritten</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/fehler/"><span class="marke" aria-hidden="true">9</span><span class="name"><span class="nur-vorlesen">Lektion 9: </span>Fehler verstehen &amp; beheben</span><span class="stand" data-stand="fehler"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/dateien/"><span class="marke" aria-hidden="true">10</span><span class="name"><span class="nur-vorlesen">Lektion 10: </span>Dateien lesen &amp; schreiben</span><span class="stand" data-stand="dateien"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/klassen/"><span class="marke" aria-hidden="true">11</span><span class="name"><span class="nur-vorlesen">Lektion 11: </span>Klassen &amp; Objekte</span><span class="stand" data-stand="klassen"></span></a>
+        </li>
+        </ol>
+      </li>
+      <li class="gruppe"><p>Fenster-Programme</p>
+        <ol>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/gui-fenster/"><span class="marke" aria-hidden="true">12</span><span class="name"><span class="nur-vorlesen">Lektion 12: </span>Erste Fenster mit tkinter</span><span class="stand" data-stand="gui-fenster"></span></a>
+        </li>
+        <li class="station" data-lektion-kasten>
+          <a class="station-link" href="../python/gui-projekte/"><span class="marke" aria-hidden="true">13</span><span class="name"><span class="nur-vorlesen">Lektion 13: </span>Layout, Zeichnen &amp; Projekte</span><span class="stand" data-stand="gui-projekte"></span></a>
+        </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../spickzettel/" aria-current="page">Spickzettel: alle Befehle</a>
+      <a class="hilfe-link" href="../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+      <button type="button" class="hilfe-link nur-mit-js" data-hilfe-oeffnen>Tastenkürzel (?)</button>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <h1>Python-Spickzettel</h1>
+        <p class="vorspann">Alle Schreibweisen auf einen Blick. Ein Klick auf den Titel führt zur Erklärung mit Beispiel.</p>
+      </header>
+      <section class="zettel" id="erste-schritte">
+        <h2><a href="../python/erste-schritte/">1. Erste Schritte</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/erste-schritte/#programm">Dein erstes Programm und Kommentare</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-kommentar"># Das ist ein Kommentar</span>
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>)   <span class="t-kommentar"># auch am Zeilenende</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#variablen">Variablen und Zuweisungen</a></h3>
+            <pre class="syntax" tabindex="0"><code>Variable <span class="t-operator">=</span> Wert
+
+Name <span class="t-operator">=</span> <span class="t-text">&quot;Horst&quot;</span>
+Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#datentypen">Datentypen</a></h3>
+            <pre class="syntax" tabindex="0"><code>Zahl <span class="t-operator">=</span> <span class="t-zahl">5</span>            <span class="t-kommentar"># integer</span>
+Preis <span class="t-operator">=</span> <span class="t-zahl">2.5</span>         <span class="t-kommentar"># float</span>
+Name <span class="t-operator">=</span> <span class="t-text">&quot;Horst&quot;</span>      <span class="t-kommentar"># string</span>
+Fertig <span class="t-operator">=</span> <span class="t-schluessel">True</span>       <span class="t-kommentar"># boolean</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#print-input">Anweisungen: print() und input()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-zahl">7</span>)
+
+Name <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
+<span class="t-eingebaut">print</span>(Name)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#rechnen">Rechnen und Typumwandlung</a></h3>
+            <pre class="syntax" tabindex="0"><code>Zahl1 <span class="t-operator">=</span> <span class="t-eingebaut">input</span>()
+Zahl2 <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(Zahl1)      <span class="t-kommentar"># ganze Zahl</span>
+Zahl3 <span class="t-operator">=</span> <span class="t-eingebaut">float</span>(Zahl1)    <span class="t-kommentar"># Kommazahl</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#texte-verbinden">Texte mit + verbinden</a></h3>
+            <pre class="syntax" tabindex="0"><code>Name <span class="t-operator">=</span> Vorname <span class="t-operator">+</span> Nachname
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo &quot;</span> <span class="t-operator">+</span> Name <span class="t-operator">+</span> <span class="t-text">&quot;!&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#f-strings">f-Strings: Werte in Text einsetzen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-text">f&quot;Text </span><span class="t-feld">{Variable}</span><span class="t-text"> Text&quot;</span>
+<span class="t-text">f&quot;</span><span class="t-feld">{Zahl:.2f}</span><span class="t-text">&quot;</span>      <span class="t-kommentar"># zwei Nachkommastellen</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#if-else">Verzweigungen: if und else</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung:
+    Anweisungen
+<span class="t-schluessel">else</span>:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#elif">Mehr als zwei Fälle: elif</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung1:
+    Anweisungen
+<span class="t-schluessel">elif</span> Bedingung2:
+    Anweisungen
+<span class="t-schluessel">else</span>:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#vergleichsoperatoren">Vergleichsoperatoren</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Zahl <span class="t-operator">&gt;=</span> <span class="t-zahl">10</span>:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#print-end">print() mit end=&quot;&quot; und sep=&quot;&quot;</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+<span class="t-eingebaut">print</span>(a, b, sep<span class="t-operator">=</span><span class="t-text">&quot;-&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#input-text">input() mit Fragetext</a></h3>
+            <pre class="syntax" tabindex="0"><code>Antwort <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Frage? &quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#zeilenumbruch">Zeilenumbruch mit \n</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">&quot;Zeile 1\nZeile 2&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Text mit Leerzeile danach\n&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/erste-schritte/#zeilenfortsetzung">Lange Zeilen mit \ fortsetzen</a></h3>
+            <pre class="syntax" tabindex="0"><code>Ergebnis <span class="t-operator">=</span> Zahl1 <span class="t-operator">+</span> Zahl2 \
+    <span class="t-operator">+</span> Zahl3</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="bedingungen-schleifen">
+        <h2><a href="../python/bedingungen-schleifen/">2. Bedingungen, Module &amp; Schleifen</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#and-or">Bedingungen verknüpfen: and und or</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung1 <span class="t-schluessel">and</span> Bedingung2:
+    Anweisungen
+
+<span class="t-schluessel">if</span> Bedingung1 <span class="t-schluessel">or</span> Bedingung2:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#not-in">not und in</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> <span class="t-schluessel">not</span> Bedingung:
+    Anweisungen
+
+<span class="t-schluessel">if</span> Wert <span class="t-schluessel">in</span> Sammlung:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#module-random">Module importieren: random</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> random
+
+Zufallszahl <span class="t-operator">=</span> random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">1000</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#while">while-Schleife</a></h3>
+            <pre class="syntax" tabindex="0"><code>Eingabe <span class="t-operator">=</span> <span class="t-operator">-</span><span class="t-zahl">1</span>
+Zufallszahl <span class="t-operator">=</span> <span class="t-zahl">53</span>
+<span class="t-schluessel">while</span> Eingabe <span class="t-operator">!=</span> Zufallszahl:
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#try-except">Fehler abfangen: try und except</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    Eingabe <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Gib eine ganze Zahl ein! &quot;</span>))
+<span class="t-schluessel">except</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das ist keine ganze Zahl&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#break-continue">break und continue</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> Bedingung:
+    <span class="t-schluessel">if</span> Sonderfall:
+        <span class="t-schluessel">continue</span>    <span class="t-kommentar"># zurück zum Anfang</span>
+    <span class="t-schluessel">if</span> Ende:
+        <span class="t-schluessel">break</span>       <span class="t-kommentar"># Schleife verlassen</span>
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#for-range">for-Schleife und range()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+    Programmblock
+
+<span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(start, ende, schritt):
+    Programmblock</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/bedingungen-schleifen/#verschachtelt">Verschachtelte Schleifen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+    <span class="t-schluessel">for</span> spalte <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+        Programmblock</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="listen-wahrheitswerte">
+        <h2><a href="../python/listen-wahrheitswerte/">3. Listen &amp; boolean-Variablen</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#listen">Listen anlegen und zugreifen</a></h3>
+            <pre class="syntax" tabindex="0"><code>liste <span class="t-operator">=</span> [wert1, wert2, wert3]
+
+liste[<span class="t-zahl">0</span>]      <span class="t-kommentar"># erstes Element</span>
+liste[<span class="t-operator">-</span><span class="t-zahl">1</span>]     <span class="t-kommentar"># letztes Element</span>
+<span class="t-eingebaut">len</span>(liste)    <span class="t-kommentar"># Anzahl</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#listen-aendern">Listen ändern: append() und mehr</a></h3>
+            <pre class="syntax" tabindex="0"><code>liste <span class="t-operator">=</span> []              <span class="t-kommentar"># leere Liste</span>
+liste.append(wert)      <span class="t-kommentar"># anhängen</span>
+liste[<span class="t-zahl">0</span>] <span class="t-operator">=</span> neuer_wert   <span class="t-kommentar"># ersetzen</span>
+liste.remove(wert)      <span class="t-kommentar"># ersten passenden Wert löschen</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#listen-durchlaufen">Listen mit for durchlaufen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> element <span class="t-schluessel">in</span> liste:
+    Anweisungen
+
+<span class="t-schluessel">for</span> nummer, element <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(liste, start<span class="t-operator">=</span><span class="t-zahl">1</span>):
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#time-sleep">Modul time: sleep()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> time
+
+time.sleep(<span class="t-zahl">1</span>)   <span class="t-kommentar"># Programm pausiert für eine Sekunde</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#boolean">boolean-Variablen</a></h3>
+            <pre class="syntax" tabindex="0"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+<span class="t-eingebaut">print</span>(kugel)
+<span class="t-eingebaut">print</span>(<span class="t-schluessel">not</span> kugel)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-wahrheitswerte/#boolean-bedingungen">boolean in Bedingungen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> kugel:
+    Anweisungen
+
+<span class="t-schluessel">if</span> <span class="t-schluessel">not</span> kugel:
+    Anweisungen</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="texte">
+        <h2><a href="../python/texte/">4. Texte bearbeiten</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/texte/#index-slicing">Zeichen und Ausschnitte (Slicing)</a></h3>
+            <pre class="syntax" tabindex="0"><code>text[<span class="t-zahl">0</span>]        <span class="t-kommentar"># erstes Zeichen</span>
+text[<span class="t-operator">-</span><span class="t-zahl">1</span>]       <span class="t-kommentar"># letztes Zeichen</span>
+text[<span class="t-zahl">2</span>:<span class="t-zahl">5</span>]      <span class="t-kommentar"># Zeichen 2 bis 4</span>
+text[:<span class="t-zahl">3</span>]       <span class="t-kommentar"># die ersten drei</span>
+text[::<span class="t-operator">-</span><span class="t-zahl">1</span>]     <span class="t-kommentar"># rückwärts</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/texte/#gross-klein">upper(), lower(), title(), strip()</a></h3>
+            <pre class="syntax" tabindex="0"><code>text.upper()
+text.lower()
+text.strip()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/texte/#suchen-ersetzen">Suchen und ersetzen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-text">&quot;teil&quot;</span> <span class="t-schluessel">in</span> text
+text.find(<span class="t-text">&quot;teil&quot;</span>)
+text.count(<span class="t-text">&quot;teil&quot;</span>)
+text.replace(<span class="t-text">&quot;alt&quot;</span>, <span class="t-text">&quot;neu&quot;</span>)
+text.startswith(<span class="t-text">&quot;Anfang&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/texte/#split-join">split() und join()</a></h3>
+            <pre class="syntax" tabindex="0"><code>liste <span class="t-operator">=</span> text.split(<span class="t-text">&quot; &quot;</span>)
+text <span class="t-operator">=</span> <span class="t-text">&quot;-&quot;</span>.join(liste)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/texte/#zeichen-pruefen">Texte prüfen: isdigit() und Co.</a></h3>
+            <pre class="syntax" tabindex="0"><code>text.isdigit()    <span class="t-kommentar"># nur Ziffern?</span>
+text.isalpha()    <span class="t-kommentar"># nur Buchstaben?</span>
+text.isupper()    <span class="t-kommentar"># alles groß?</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/texte/#formatieren">Ausgaben formatieren</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-text">f&quot;</span><span class="t-feld">{zahl:.2f}</span><span class="t-text">&quot;</span>
+<span class="t-text">f&quot;</span><span class="t-feld">{text:&lt;10}</span><span class="t-feld">{zahl:&gt;5}</span><span class="t-text">&quot;</span></code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="listen-tupel">
+        <h2><a href="../python/listen-tupel/">5. Listen meistern &amp; Tupel</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/listen-tupel/#methoden">insert(), pop(), index(), count()</a></h3>
+            <pre class="syntax" tabindex="0"><code>liste.insert(<span class="t-zahl">0</span>, wert)
+letzter <span class="t-operator">=</span> liste.pop()
+position <span class="t-operator">=</span> liste.index(wert)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#sortieren">Sortieren: sort() und sorted()</a></h3>
+            <pre class="syntax" tabindex="0"><code>liste.sort()
+neu <span class="t-operator">=</span> <span class="t-eingebaut">sorted</span>(liste, reverse<span class="t-operator">=</span><span class="t-schluessel">True</span>)
+<span class="t-eingebaut">sorted</span>(liste, key<span class="t-operator">=</span><span class="t-eingebaut">len</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#min-max-sum">min(), max() und sum()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">min</span>(liste)
+<span class="t-eingebaut">max</span>(liste)
+<span class="t-eingebaut">sum</span>(liste) <span class="t-operator">/</span> <span class="t-eingebaut">len</span>(liste)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#listen-slicing">Listen ausschneiden und kopieren</a></h3>
+            <pre class="syntax" tabindex="0"><code>teil <span class="t-operator">=</span> liste[<span class="t-zahl">1</span>:<span class="t-zahl">4</span>]
+kopie <span class="t-operator">=</span> liste.copy()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#comprehension">List Comprehension</a></h3>
+            <pre class="syntax" tabindex="0"><code>[ausdruck <span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung]
+[ausdruck <span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung <span class="t-schluessel">if</span> bedingung]</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#verschachtelte-listen">Listen in Listen</a></h3>
+            <pre class="syntax" tabindex="0"><code>feld <span class="t-operator">=</span> [[<span class="t-zahl">1</span>, <span class="t-zahl">2</span>], [<span class="t-zahl">3</span>, <span class="t-zahl">4</span>]]
+feld[zeile][spalte]</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/listen-tupel/#tupel">Tupel und Entpacken</a></h3>
+            <pre class="syntax" tabindex="0"><code>punkt <span class="t-operator">=</span> (<span class="t-zahl">3</span>, <span class="t-zahl">5</span>)
+x, y <span class="t-operator">=</span> punkt
+a, b <span class="t-operator">=</span> b, a</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="funktionen">
+        <h2><a href="../python/funktionen/">6. Eigene Funktionen</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/funktionen/#def">Funktionen definieren: def</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    Anweisungen
+
+name()    <span class="t-kommentar"># Aufruf</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#parameter">Parameter: Werte übergeben</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(parameter1, parameter2):
+    Anweisungen
+
+name(wert1, wert2)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#return">Ergebnisse zurückgeben: return</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(x):
+    <span class="t-schluessel">return</span> ergebnis
+
+wert <span class="t-operator">=</span> name(<span class="t-zahl">5</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#standardwerte">Standardwerte und benannte Argumente</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(a, b<span class="t-operator">=</span><span class="t-zahl">10</span>):
+    <span class="t-schluessel">return</span> a <span class="t-operator">+</span> b
+
+name(<span class="t-zahl">1</span>)
+name(b<span class="t-operator">=</span><span class="t-zahl">2</span>, a<span class="t-operator">=</span><span class="t-zahl">3</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#mehrere-rueckgaben">Mehrere Werte zurückgeben</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    <span class="t-schluessel">return</span> a, b
+
+x, y <span class="t-operator">=</span> name()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#gueltigkeit">Gültigkeitsbereich: lokal und global</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>():
+    lokal <span class="t-operator">=</span> <span class="t-zahl">1</span>
+    <span class="t-schluessel">global</span> zaehler    <span class="t-kommentar"># nur wenn wirklich nötig</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#docstring">Funktionen dokumentieren</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(x: <span class="t-eingebaut">int</span>) <span class="t-operator">-&gt;</span> <span class="t-eingebaut">int</span>:
+    <span class="t-text">&quot;&quot;&quot;Kurze Beschreibung.&quot;&quot;&quot;</span>
+    <span class="t-schluessel">return</span> x</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#args-kwargs">Beliebig viele Argumente: *args</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">name</span>(<span class="t-operator">*</span>args, <span class="t-operator">**</span>kwargs):
+    Anweisungen</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#lambda">lambda: kleine Funktionen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">lambda</span> x: ausdruck
+<span class="t-eingebaut">sorted</span>(liste, key<span class="t-operator">=</span><span class="t-schluessel">lambda</span> x: x[<span class="t-zahl">1</span>])</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/funktionen/#rekursion">Rekursion</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">f</span>(n):
+    <span class="t-schluessel">if</span> n <span class="t-operator">==</span> <span class="t-zahl">0</span>:          <span class="t-kommentar"># Abbruch</span>
+        <span class="t-schluessel">return</span> <span class="t-zahl">1</span>
+    <span class="t-schluessel">return</span> n <span class="t-operator">*</span> f(n <span class="t-operator">-</span> <span class="t-zahl">1</span>)</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="woerterbuecher">
+        <h2><a href="../python/woerterbuecher/">7. Wörterbücher &amp; Mengen</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/woerterbuecher/#dict">Wörterbücher (dict)</a></h3>
+            <pre class="syntax" tabindex="0"><code>d <span class="t-operator">=</span> {<span class="t-text">&quot;schluessel&quot;</span>: wert, <span class="t-text">&quot;zweiter&quot;</span>: wert2}
+d[<span class="t-text">&quot;schluessel&quot;</span>]</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#get-in">Sicher nachschlagen: get() und in</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> schluessel <span class="t-schluessel">in</span> d:
+    ...
+wert <span class="t-operator">=</span> d.get(schluessel, ersatz)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#dict-durchlaufen">keys(), values(), items()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> schluessel <span class="t-schluessel">in</span> d:
+    ...
+<span class="t-schluessel">for</span> schluessel, wert <span class="t-schluessel">in</span> d.items():
+    ...</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#dict-loeschen">Einträge löschen und zusammenführen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">del</span> d[schluessel]
+wert <span class="t-operator">=</span> d.pop(schluessel)
+neu <span class="t-operator">=</span> d1 <span class="t-operator">|</span> d2</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#zaehlen">Dinge zählen mit einem dict</a></h3>
+            <pre class="syntax" tabindex="0"><code>zaehler <span class="t-operator">=</span> {}
+<span class="t-schluessel">for</span> x <span class="t-schluessel">in</span> sammlung:
+    zaehler[x] <span class="t-operator">=</span> zaehler.get(x, <span class="t-zahl">0</span>) <span class="t-operator">+</span> <span class="t-zahl">1</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#verschachtelte-dicts">Daten verschachteln</a></h3>
+            <pre class="syntax" tabindex="0"><code>personen <span class="t-operator">=</span> [{<span class="t-text">&quot;name&quot;</span>: <span class="t-text">&quot;Ada&quot;</span>, <span class="t-text">&quot;hobbys&quot;</span>: [<span class="t-text">&quot;Mathe&quot;</span>]}]
+personen[<span class="t-zahl">0</span>][<span class="t-text">&quot;hobbys&quot;</span>][<span class="t-zahl">0</span>]</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#set">Mengen (set)</a></h3>
+            <pre class="syntax" tabindex="0"><code>m <span class="t-operator">=</span> {<span class="t-zahl">1</span>, <span class="t-zahl">2</span>, <span class="t-zahl">3</span>}
+leer <span class="t-operator">=</span> <span class="t-eingebaut">set</span>()
+m.add(<span class="t-zahl">4</span>)
+<span class="t-eingebaut">set</span>(liste)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/woerterbuecher/#mengenoperationen">Schnittmenge, Vereinigung, Differenz</a></h3>
+            <pre class="syntax" tabindex="0"><code>a <span class="t-operator">&amp;</span> b
+a <span class="t-operator">|</span> b
+a <span class="t-operator">-</span> b</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="module">
+        <h2><a href="../python/module/">8. Die Standardbibliothek</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/module/#import">import, from und as</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> modul
+<span class="t-schluessel">from</span> modul <span class="t-schluessel">import</span> funktion
+<span class="t-schluessel">import</span> modul <span class="t-schluessel">as</span> kurz</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#math">math: Mathematik</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> math
+
+math.sqrt(x)
+math.pi</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#random-mehr">random: auswählen und mischen</a></h3>
+            <pre class="syntax" tabindex="0"><code>random.choice(liste)
+random.sample(liste, k)
+random.shuffle(liste)
+random.random()          <span class="t-kommentar"># 0.0 bis unter 1.0</span>
+random.uniform(a, b)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#zeit-messen">time: Zeit messen</a></h3>
+            <pre class="syntax" tabindex="0"><code>start <span class="t-operator">=</span> time.perf_counter()
+...
+dauer <span class="t-operator">=</span> time.perf_counter() <span class="t-operator">-</span> start</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#datetime">datetime: Datum und Uhrzeit</a></h3>
+            <pre class="syntax" tabindex="0"><code>datetime.date.today()
+datum.strftime(<span class="t-text">&quot;%d.%m.%Y&quot;</span>)
+datum <span class="t-operator">+</span> datetime.timedelta(days<span class="t-operator">=</span><span class="t-zahl">7</span>)
+(datum2 <span class="t-operator">-</span> datum1).days</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#statistics">statistics: Mittelwert und Median</a></h3>
+            <pre class="syntax" tabindex="0"><code>statistics.mean(daten)
+statistics.median(daten)
+statistics.mode(daten)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#collections-itertools">collections und itertools</a></h3>
+            <pre class="syntax" tabindex="0"><code>Counter(sammlung).most_common(<span class="t-zahl">2</span>)
+itertools.combinations(liste, <span class="t-zahl">2</span>)
+itertools.product(a, b)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/module/#eigene-module">Eigene Module</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-kommentar"># werkzeug.py</span>
+<span class="t-schluessel">def</span> <span class="t-name">hallo</span>():
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Hallo&quot;</span>)
+
+<span class="t-schluessel">if</span> __name__ <span class="t-operator">==</span> <span class="t-text">&quot;__main__&quot;</span>:
+    hallo()</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="fehler">
+        <h2><a href="../python/fehler/">9. Fehler verstehen &amp; beheben</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/fehler/#fehlerarten">Die häufigsten Fehlerarten</a></h3>
+            <pre class="syntax" tabindex="0"><code>Traceback (most recent call last):
+  File <span class="t-text">&quot;...&quot;</span>, line <span class="t-zahl">3</span>
+<span class="t-eingebaut">NameError</span>: name <span class="t-text">'x'</span> <span class="t-schluessel">is</span> <span class="t-schluessel">not</span> defined</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#traceback">Traceback lesen</a></h3>
+            <pre class="syntax" tabindex="0"><code>... line <span class="t-zahl">2</span>, <span class="t-schluessel">in</span> durchschnitt     <span class="t-operator">&lt;-</span> wo
+<span class="t-eingebaut">ZeroDivisionError</span>: division by zero   <span class="t-operator">&lt;-</span> was</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#except-gezielt">Gezielt abfangen: except mit Typ</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    ...
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+    ...
+<span class="t-schluessel">except</span> (<span class="t-eingebaut">KeyError</span>, <span class="t-eingebaut">IndexError</span>) <span class="t-schluessel">as</span> fehler:
+    ...</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#else-finally">else und finally</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    ...
+<span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+    ...
+<span class="t-schluessel">else</span>:
+    ...      <span class="t-kommentar"># kein Fehler</span>
+<span class="t-schluessel">finally</span>:
+    ...      <span class="t-kommentar"># immer</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#raise">Fehler selbst auslösen: raise</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">raise</span> <span class="t-eingebaut">ValueError</span>(<span class="t-text">&quot;Beschreibung&quot;</span>)
+
+<span class="t-schluessel">class</span> <span class="t-name">MeinFehler</span>(<span class="t-eingebaut">Exception</span>):
+    <span class="t-schluessel">pass</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#eingabe-pruefen">Eingaben sicher einlesen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> <span class="t-schluessel">True</span>:
+    <span class="t-schluessel">try</span>:
+        zahl <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Zahl: &quot;</span>))
+        <span class="t-schluessel">break</span>
+    <span class="t-schluessel">except</span> <span class="t-eingebaut">ValueError</span>:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Nochmal.&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#debuggen">Bugs finden</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-eingebaut">print</span>(<span class="t-text">f&quot;</span><span class="t-feld">{variable = }</span><span class="t-text">&quot;</span>)
+<span class="t-eingebaut">print</span>(<span class="t-eingebaut">repr</span>(text))</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/fehler/#assert">Selbsttests mit assert</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">assert</span> bedingung, <span class="t-text">&quot;Meldung&quot;</span></code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="dateien">
+        <h2><a href="../python/dateien/">10. Dateien lesen &amp; schreiben</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/dateien/#schreiben">Dateien schreiben: open() und with</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, <span class="t-text">&quot;w&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    datei.write(<span class="t-text">&quot;Text\n&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#lesen">Zeilenweise lesen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    <span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> datei:
+        <span class="t-eingebaut">print</span>(zeile.strip())</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#anhaengen">An eine Datei anhängen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>, <span class="t-text">&quot;a&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>) <span class="t-schluessel">as</span> datei:
+    datei.write(<span class="t-text">&quot;neue Zeile\n&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#pathlib">pathlib: prüfen und kurz schreiben</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">from</span> pathlib <span class="t-schluessel">import</span> Path
+
+p <span class="t-operator">=</span> Path(<span class="t-text">&quot;datei.txt&quot;</span>)
+p.exists()
+p.write_text(<span class="t-text">&quot;Inhalt&quot;</span>, encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)
+p.read_text(encoding<span class="t-operator">=</span><span class="t-text">&quot;utf-8&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#fehlende-datei">Fehlende Dateien abfangen</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    <span class="t-schluessel">with</span> <span class="t-eingebaut">open</span>(<span class="t-text">&quot;datei.txt&quot;</span>) <span class="t-schluessel">as</span> f:
+        ...
+<span class="t-schluessel">except</span> FileNotFoundError:
+    ...</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#csv">CSV-Tabellen</a></h3>
+            <pre class="syntax" tabindex="0"><code>csv.writer(datei, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>).writerow(liste)
+<span class="t-schluessel">for</span> zeile <span class="t-schluessel">in</span> csv.DictReader(datei, delimiter<span class="t-operator">=</span><span class="t-text">&quot;;&quot;</span>):
+    ...</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/dateien/#json">JSON: Daten speichern</a></h3>
+            <pre class="syntax" tabindex="0"><code>json.dump(daten, datei)
+daten <span class="t-operator">=</span> json.load(datei)
+text <span class="t-operator">=</span> json.dumps(daten)</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="klassen">
+        <h2><a href="../python/klassen/">11. Klassen &amp; Objekte</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/klassen/#class">Klasse und Objekt</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">pass</span>
+
+objekt <span class="t-operator">=</span> Name()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#init">__init__ und self</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, wert):
+        self.wert <span class="t-operator">=</span> wert</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#methoden">Methoden</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">methode</span>(self):
+        <span class="t-schluessel">return</span> self.wert
+
+objekt.methode()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#str">__str__: lesbar ausgeben</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">__str__</span>(self):
+    <span class="t-schluessel">return</span> <span class="t-text">f&quot;...&quot;</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#klassenattribute">Klassenattribute</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    gemeinsam <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self):
+        Name.gemeinsam <span class="t-operator">+=</span> <span class="t-zahl">1</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#vererbung">Vererbung und super()</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Kind</span>(Eltern):
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, a, b):
+        <span class="t-eingebaut">super</span>().__init__(a)
+        self.b <span class="t-operator">=</span> b</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/klassen/#dataclass">dataclass: weniger Schreibarbeit</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-dekorator">@dataclass</span>
+<span class="t-schluessel">class</span> <span class="t-name">Name</span>:
+    feld: <span class="t-eingebaut">str</span>
+    zahl: <span class="t-eingebaut">int</span> <span class="t-operator">=</span> <span class="t-zahl">0</span></code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="gui-fenster">
+        <h2><a href="../python/gui-fenster/">12. Erste Fenster mit tkinter</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/gui-fenster/#fenster">Das erste Fenster</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> tkinter <span class="t-schluessel">as</span> tk
+
+fenster <span class="t-operator">=</span> tk.Tk()
+fenster.title(<span class="t-text">&quot;Titel&quot;</span>)
+fenster.geometry(<span class="t-text">&quot;300x200&quot;</span>)
+fenster.mainloop()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#label">Label: Text anzeigen</a></h3>
+            <pre class="syntax" tabindex="0"><code>label <span class="t-operator">=</span> tk.Label(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;...&quot;</span>, font<span class="t-operator">=</span>(<span class="t-text">&quot;Arial&quot;</span>, <span class="t-zahl">16</span>), fg<span class="t-operator">=</span><span class="t-text">&quot;blue&quot;</span>, bg<span class="t-operator">=</span><span class="t-text">&quot;white&quot;</span>)
+label.pack()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#button">Button: auf Klicks reagieren</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">def</span> <span class="t-name">beim_klick</span>():
+    ...
+
+tk.Button(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;Los&quot;</span>, command<span class="t-operator">=</span>beim_klick).pack()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#config">Elemente ändern: config()</a></h3>
+            <pre class="syntax" tabindex="0"><code>label.config(text<span class="t-operator">=</span><span class="t-text">&quot;neu&quot;</span>, fg<span class="t-operator">=</span><span class="t-text">&quot;green&quot;</span>)
+button.config(state<span class="t-operator">=</span><span class="t-text">&quot;disabled&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#entry">Entry: Eingabefeld</a></h3>
+            <pre class="syntax" tabindex="0"><code>feld <span class="t-operator">=</span> tk.Entry(fenster)
+feld.pack()
+text <span class="t-operator">=</span> feld.get()
+feld.delete(<span class="t-zahl">0</span>, tk.END)
+feld.insert(<span class="t-zahl">0</span>, <span class="t-text">&quot;Text&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#stringvar">StringVar und IntVar</a></h3>
+            <pre class="syntax" tabindex="0"><code>wert <span class="t-operator">=</span> tk.IntVar(value<span class="t-operator">=</span><span class="t-zahl">0</span>)
+tk.Label(fenster, textvariable<span class="t-operator">=</span>wert).pack()
+wert.set(wert.get() <span class="t-operator">+</span> <span class="t-zahl">1</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-fenster/#messagebox">Meldungsfenster: messagebox</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">from</span> tkinter <span class="t-schluessel">import</span> messagebox
+
+messagebox.showinfo(<span class="t-text">&quot;Titel&quot;</span>, <span class="t-text">&quot;Text&quot;</span>)
+<span class="t-schluessel">if</span> messagebox.askyesno(<span class="t-text">&quot;Frage&quot;</span>, <span class="t-text">&quot;Sicher?&quot;</span>):
+    ...</code></pre>
+          </article>
+        </div>
+      </section>
+      <section class="zettel" id="gui-projekte">
+        <h2><a href="../python/gui-projekte/">13. Layout, Zeichnen &amp; Projekte</a></h2>
+        <div class="zettel-raster">
+          <article>
+            <h3><a href="../python/gui-projekte/#pack">Anordnen mit pack()</a></h3>
+            <pre class="syntax" tabindex="0"><code>element.pack(side<span class="t-operator">=</span><span class="t-text">&quot;left&quot;</span>, padx<span class="t-operator">=</span><span class="t-zahl">5</span>, pady<span class="t-operator">=</span><span class="t-zahl">5</span>, fill<span class="t-operator">=</span><span class="t-text">&quot;x&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#grid">Anordnen mit grid()</a></h3>
+            <pre class="syntax" tabindex="0"><code>element.grid(row<span class="t-operator">=</span><span class="t-zahl">0</span>, column<span class="t-operator">=</span><span class="t-zahl">1</span>, sticky<span class="t-operator">=</span><span class="t-text">&quot;w&quot;</span>, padx<span class="t-operator">=</span><span class="t-zahl">4</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#frame">Frame: Bereiche bilden</a></h3>
+            <pre class="syntax" tabindex="0"><code>leiste <span class="t-operator">=</span> tk.Frame(fenster)
+leiste.pack()
+tk.Button(leiste, text<span class="t-operator">=</span><span class="t-text">&quot;A&quot;</span>).pack(side<span class="t-operator">=</span><span class="t-text">&quot;left&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#checkbutton-scale">Checkbutton und Scale</a></h3>
+            <pre class="syntax" tabindex="0"><code>an <span class="t-operator">=</span> tk.BooleanVar()
+tk.Checkbutton(fenster, text<span class="t-operator">=</span><span class="t-text">&quot;...&quot;</span>, variable<span class="t-operator">=</span>an).pack()
+regler <span class="t-operator">=</span> tk.Scale(fenster, from_<span class="t-operator">=</span><span class="t-zahl">0</span>, to<span class="t-operator">=</span><span class="t-zahl">100</span>, orient<span class="t-operator">=</span><span class="t-text">&quot;horizontal&quot;</span>)
+regler.get()</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#after">after(): Zeit in Fenstern</a></h3>
+            <pre class="syntax" tabindex="0"><code>fenster.after(<span class="t-zahl">1000</span>, funktion)    <span class="t-kommentar"># in 1 Sekunde</span></code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#canvas">Canvas: zeichnen</a></h3>
+            <pre class="syntax" tabindex="0"><code>flaeche <span class="t-operator">=</span> tk.Canvas(fenster, width<span class="t-operator">=</span><span class="t-zahl">300</span>, height<span class="t-operator">=</span><span class="t-zahl">200</span>, bg<span class="t-operator">=</span><span class="t-text">&quot;white&quot;</span>)
+flaeche.pack()
+flaeche.create_rectangle(<span class="t-zahl">10</span>, <span class="t-zahl">10</span>, <span class="t-zahl">100</span>, <span class="t-zahl">60</span>, fill<span class="t-operator">=</span><span class="t-text">&quot;red&quot;</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#animation">Bewegen und animieren</a></h3>
+            <pre class="syntax" tabindex="0"><code>ball <span class="t-operator">=</span> c.create_oval(...)
+c.move(ball, dx, dy)
+x1, y1, x2, y2 <span class="t-operator">=</span> c.coords(ball)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#klicks-tasten">Mausklicks und Tasten</a></h3>
+            <pre class="syntax" tabindex="0"><code>canvas.bind(<span class="t-text">&quot;&lt;Button-1&gt;&quot;</span>, funktion)
+fenster.bind(<span class="t-text">&quot;&lt;Return&gt;&quot;</span>, funktion)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#projekt-taschenrechner">Projekt: Taschenrechner</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> nr, zeichen <span class="t-schluessel">in</span> <span class="t-eingebaut">enumerate</span>(tasten):
+    tk.Button(fenster, text<span class="t-operator">=</span>zeichen,
+              command<span class="t-operator">=</span><span class="t-schluessel">lambda</span> z<span class="t-operator">=</span>zeichen: druecken(z)
+              ).grid(row<span class="t-operator">=</span>nr <span class="t-operator">//</span> <span class="t-zahl">4</span> <span class="t-operator">+</span> <span class="t-zahl">1</span>, column<span class="t-operator">=</span>nr <span class="t-operator">%</span> <span class="t-zahl">4</span>)</code></pre>
+          </article>
+          <article>
+            <h3><a href="../python/gui-projekte/#projekt-ratespiel">Projekt: Ratespiel mit Fenster</a></h3>
+            <pre class="syntax" tabindex="0"><code><span class="t-schluessel">class</span> <span class="t-name">Spiel</span>:
+    <span class="t-schluessel">def</span> <span class="t-name">__init__</span>(self, fenster):
+        self.geheim <span class="t-operator">=</span> random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">100</span>)
+    <span class="t-schluessel">def</span> <span class="t-name">raten</span>(self):
+        ...</code></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+
+  <dialog id="suchdialog" class="suchdialog" aria-label="Suche">
+    <div class="such-kopf">
+      <input type="search" role="combobox" aria-expanded="true" aria-controls="trefferliste" aria-autocomplete="list" aria-label="Befehl oder Begriff suchen" placeholder="Befehl oder Begriff, z. B. Schleife" autocomplete="off" spellcheck="false">
+      <button type="button" class="knopf" data-schliessen>Esc</button>
+    </div>
+    <p role="status" class="such-status"></p>
+    <div class="vorschlaege"></div>
+    <ul id="trefferliste" role="listbox" aria-label="Treffer"></ul>
+    <p class="such-fuss">↑ ↓ wählen · Enter öffnen · Strg F nochmal öffnet die Suche des Browsers</p>
+  </dialog>
+
+  <dialog id="hilfedialog" class="hilfedialog" aria-labelledby="hilfe-titel">
+    <div class="such-kopf"><h2 id="hilfe-titel">Tastenkürzel</h2><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+    <dl>
+      <div><dt><kbd>Strg</kbd> <kbd>F</kbd></dt><dd>Suchen (nochmal drücken: Suche des Browsers)</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Suchen, auch mit Strg + K</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Treffer wählen und öffnen</dd></div>
+      <div><dt><kbd>J</kbd></dt><dd>Nächster Eintrag</dd></div>
+      <div><dt><kbd>K</kbd></dt><dd>Voriger Eintrag</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weiter zur nächsten Lektion</dd></div>
+      <div><dt><kbd>Z</kbd></dt><dd>Zurück zur vorigen Lektion</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Übersicht</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Freie Konsole</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Spickzettel</dd></div>
+      <div><dt><kbd>D</kbd></dt><dd>Hell oder dunkel</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>Enter</kbd></dt><dd>Code ausführen (im Code-Feld)</dd></div>
+      <div><dt><kbd>Strg</kbd> <kbd>⇧</kbd> <kbd>Enter</kbd></dt><dd>Lösung prüfen (im Code-Feld einer Aufgabe)</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Fenster schließen; im Code-Feld: mit Tab verlassen</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Diese Hilfe</dd></div>
+    </dl>
+    <p class="such-fuss">Einzelne Buchstaben wirken nur, wenn du gerade in kein Feld tippst. Am Mac gilt Cmd statt Strg.</p>
+  </dialog>
+</body>
+</html>
