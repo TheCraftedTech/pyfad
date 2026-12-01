@@ -52,7 +52,9 @@ const ohne = { skip: python ? false : 'kein Python gefunden' };
 
 test('alle Beispiele laufen fehlerfrei', ohne, () => {
   const alle = aufbereiten(rohdaten).lektionen.flatMap((l) =>
-    l.eintraege.map((e) => ({ name: `${l.id}/${e.id}`, code: e.beispiel, eingabe: e.eingabe })),
+    l.eintraege
+      .filter((e) => e.art === 'theorie')
+      .map((e) => ({ name: `${l.id}/${e.id}`, code: e.beispiel, eingabe: e.eingabe })),
   );
   alle.push({ name: 'konsole', code: KONSOLE.beispiel, eingabe: KONSOLE.eingabe });
   // Pakete und Netz gibt es nur im Browser.
@@ -63,6 +65,15 @@ test('alle Beispiele laufen fehlerfrei', ohne, () => {
     assert.ok(ergebnis.ok, `${alle[i].name}\n${text(ergebnis, 'stderr')}`);
     assert.ok(text(ergebnis, 'stdout'), `${alle[i].name} gibt nichts aus`);
   });
+});
+
+test('das Startgerüst jeder Aufgabe läuft ohne Fehler', ohne, () => {
+  const aufgaben = aufbereiten(rohdaten)
+    .lektionen.flatMap((l) => l.eintraege)
+    .filter((e) => e.art === 'aufgabe');
+  laufen(aufgaben.map((e) => ({ code: e.beispiel, eingabe: '' }))).forEach((ergebnis, i) =>
+    assert.ok(ergebnis.ok, aufgaben[i].id),
+  );
 });
 
 test('Vorab-Eingaben, Fehlermeldungen und Grenzen', ohne, () => {

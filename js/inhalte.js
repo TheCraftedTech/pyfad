@@ -1,7 +1,13 @@
 // Prüft die Lektionsdaten und bereitet sie auf. Wird beim Erzeugen der Seiten und im Browser genutzt.
 
 const KENNUNG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const PFLICHT_EINTRAG = ['titel', 'erklaerung', 'syntax', 'beispiel'];
+/** Welche Felder jede Art von Eintrag braucht. Ohne »art« ist es ein Theorie-Eintrag. */
+const PFLICHT = {
+  theorie: ['titel', 'erklaerung', 'syntax', 'beispiel'],
+  aufgabe: ['titel', 'erklaerung'],
+  folgt: ['titel', 'erklaerung'],
+};
+const AUFGABE_START = '# Schreibe hier dein Programm.\n';
 /** Diese Namen sind schon für Teile der Seite vergeben. */
 const RESERVIERT = new Set(['inhalt', 'leiste', 'menue', 'pfad', 'schleier', 'suche', 'treffer', 'treffer-status']);
 
@@ -44,6 +50,7 @@ export function aufbereiten(rohdaten) {
   const fehler = [];
   const lektionen = [];
   const lektionsIds = new Set();
+  let aufgaben = 0; // Aufgaben zählen über alle Lektionen weiter
 
   rohdaten.forEach((roh, index) => {
     const ort = `Lektion ${index + 1}${roh?.id ? ` (${roh.id})` : ''}`;
@@ -73,19 +80,39 @@ export function aufbereiten(rohdaten) {
         fehler.push(`${wo}: »id« ist doppelt vergeben.`);
         return;
       }
-      const fehlt = PFLICHT_EINTRAG.filter((feld) => !istText(eintrag[feld]));
+      const art = eintrag.art ?? 'theorie';
+      if (!Object.hasOwn(PFLICHT, art)) {
+        fehler.push(`${wo}: unbekannte »art«.`);
+        return;
+      }
+      const fehlt = PFLICHT[art].filter((feld) => !istText(eintrag[feld]));
+      if (eintrag.tabelle && !eintrag.tabelle.zeilen?.every((z) => z.length === eintrag.tabelle.kopf?.length)) {
+        fehler.push(`${wo}: jede Zeile der »tabelle« braucht so viele Felder wie der »kopf«.`);
+        return;
+      }
       if (fehlt.length) {
         fehler.push(`${wo}: es fehlt ${fehlt.map((f) => `»${f}«`).join(', ')}.`);
         return;
       }
       eintragsIds.add(eintrag.id);
+      const nummer = art === 'aufgabe' ? ++aufgaben : null;
       eintraege.push({
+        art,
         id: eintrag.id,
-        titel: eintrag.titel,
+        nummer,
+        titel: nummer ? `Aufgabe ${nummer}: ${eintrag.titel}` : eintrag.titel,
         erklaerung: eintrag.erklaerung,
+        punkte: eintrag.punkte ?? [],
+        tabelle: eintrag.tabelle ?? null,
+        hinweis: eintrag.hinweis ?? '',
         stichworte: eintrag.stichworte ?? [],
-        syntax: codeSaeubern(eintrag.syntax),
-        beispiel: codeSaeubern(eintrag.beispiel),
+        syntax: art === 'theorie' ? codeSaeubern(eintrag.syntax) : '',
+        beispiel:
+          art === 'theorie'
+            ? codeSaeubern(eintrag.beispiel)
+            : art === 'aufgabe'
+              ? codeSaeubern(eintrag.start ?? AUFGABE_START)
+              : '',
         eingabe: eintrag.eingabe ?? '',
       });
     });
@@ -101,7 +128,7 @@ export function aufbereiten(rohdaten) {
         titel: roh.seo?.titel ?? `Python ${roh.titel} mit Beispielen – Pyfad`,
         beschreibung:
           roh.seo?.beschreibung ??
-          `${beschreibung} Mit Beispielen zum Ausführen im Browser: ${eintraege.map((e) => e.titel).join(', ')}.`.trim(),
+          `${beschreibung} Mit Beispielen zum Ausführen im Browser: ${eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel).join(', ')}.`.trim(),
       },
       eintraege,
     });

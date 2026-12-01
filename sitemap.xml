@@ -2,33 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://thecraftedtech.github.io/pyfad/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/start.png</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/screenshots/konsole.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://thecraftedtech.github.io/pyfad/python/variablen-datentypen/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/variablen-datentypen.png</image:loc></image:image>
+    <loc>https://thecraftedtech.github.io/pyfad/python/erste-schritte/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/erste-schritte.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://thecraftedtech.github.io/pyfad/python/operatoren/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/operatoren.png</image:loc></image:image>
+    <loc>https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/bedingungen-schleifen.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://thecraftedtech.github.io/pyfad/python/schleifen/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/schleifen.png</image:loc></image:image>
+    <loc>https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://thecraftedtech.github.io/pyfad/konsole/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/konsole.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://thecraftedtech.github.io/pyfad/konsole/moeglichkeiten/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/social/moeglichkeiten.png</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/pyfad/assets/screenshots/konsole.png</image:loc></image:image>
   </url>

@@ -13,6 +13,12 @@ export function normalisieren(text) {
     .replace(/\p{M}/gu, '');
 }
 
+/** Alles Geschriebene eines Eintrags: Erklärung, Aufgabenpunkte, Hinweis und Tabelle. */
+const fliesstext = ({ erklaerung, punkte, hinweis, tabelle }) =>
+  [erklaerung, ...punkte, hinweis, ...(tabelle ? [tabelle.kopf, ...tabelle.zeilen].flat() : [])]
+    .join(' ')
+    .replaceAll('`', '');
+
 export function indexBauen(lektionen) {
   return lektionen.flatMap((lektion) =>
     lektion.eintraege.map((eintrag) => ({
@@ -21,7 +27,7 @@ export function indexBauen(lektionen) {
       felder: [
         { gewicht: 50, text: normalisieren(eintrag.titel) },
         { gewicht: 20, text: normalisieren(eintrag.stichworte.join(' ')) },
-        { gewicht: 10, text: normalisieren(eintrag.erklaerung.replaceAll('`', '')) },
+        { gewicht: 10, text: normalisieren(fliesstext(eintrag)) },
         { gewicht: 3, text: normalisieren(`${eintrag.syntax}\n${eintrag.beispiel}`) },
         { gewicht: 1, text: normalisieren(lektion.titel) },
       ],

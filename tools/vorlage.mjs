@@ -147,7 +147,7 @@ function seitenleiste(lektionen, wurzel, seite) {
       const halte = offen
         ? `
         <ul class="halte">
-${lektion.eintraege.map((e) => `          <li><a href="#${e.id}" data-ziel="${e.id}">${sicher(e.titel)}</a></li>`).join('\n')}
+${lektion.eintraege.map((e) => `          <li${e.art === 'theorie' ? '' : ` class="${e.art}"`}><a href="#${e.id}" data-ziel="${e.id}">${sicher(e.titel)}</a></li>`).join('\n')}
         </ul>`
         : '';
       return `      <li class="station${offen ? ' offen' : ''}">
@@ -219,16 +219,37 @@ const beispielPlatz = (attribut, titel, code) => `<div class="beispiel" ${attrib
           <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
         </div>`;
 
+const absaetze = (text) =>
+  text
+    .split(/\n{2,}/)
+    .map((absatz) => `        <p>${mitCode(absatz)}</p>`)
+    .join('\n');
+
+const tabelleHtml = ({ kopf, zeilen }) => `        <div class="tabelle"><table>
+          <thead><tr>${kopf.map((z) => `<th scope="col">${mitCode(z)}</th>`).join('')}</tr></thead>
+          <tbody>
+${zeilen.map((zeile) => `            <tr>${zeile.map((z) => `<td>${mitCode(z)}</td>`).join('')}</tr>`).join('\n')}
+          </tbody>
+        </table></div>`;
+
+/** Theorie-Eintrag, Aufgabe oder Platzhalter, je nach »art«. */
 function eintragHtml(eintrag) {
-  return `      <section class="eintrag" id="${eintrag.id}" aria-labelledby="titel-${eintrag.id}">
-        <h2 id="titel-${eintrag.id}"><a href="#${eintrag.id}">${sicher(eintrag.titel)}</a></h2>
-${eintrag.erklaerung
-  .split(/\n{2,}/)
-  .map((absatz) => `        <p>${mitCode(absatz)}</p>`)
-  .join('\n')}
-${eintrag.syntax ? `        <h3>Syntax</h3>
-        <pre class="syntax" tabindex="0"><code>${gefaerbt(eintrag.syntax)}</code></pre>
-` : ''}        ${beispielPlatz(`data-eintrag="${eintrag.id}"`, 'Ausprobieren', eintrag.beispiel)}
+  const { id, art = 'theorie' } = eintrag;
+  const teile = [
+    art === 'folgt' && '        <p class="folgt">Folgt noch</p>',
+    `        <h2 id="titel-${id}"><a href="#${id}">${sicher(eintrag.titel)}</a></h2>`,
+    absaetze(eintrag.erklaerung),
+    eintrag.punkte?.length &&
+      `        <ul class="punkte">\n${eintrag.punkte.map((p) => `          <li>${mitCode(p)}</li>`).join('\n')}\n        </ul>`,
+    eintrag.tabelle && tabelleHtml(eintrag.tabelle),
+    eintrag.hinweis && `        <p class="merke"><strong>Merke:</strong> ${mitCode(eintrag.hinweis)}</p>`,
+    eintrag.syntax &&
+      `        <h3>Syntax</h3>\n        <pre class="syntax" tabindex="0"><code>${gefaerbt(eintrag.syntax)}</code></pre>`,
+    art !== 'folgt' &&
+      `        ${beispielPlatz(`data-eintrag="${id}"`, art === 'aufgabe' ? 'Deine Lösung' : 'Ausprobieren', eintrag.beispiel)}`,
+  ];
+  return `      <section class="eintrag${art === 'theorie' ? '' : ` ${art}`}" id="${id}" aria-labelledby="titel-${id}">
+${teile.filter(Boolean).join('\n')}
       </section>`;
 }
 
@@ -252,8 +273,8 @@ function lektionsSeite(lektionen, lektion, bild) {
       learningResourceType: 'Referenz mit ausführbaren Beispielen',
       isAccessibleForFree: true,
       position: lektion.nummer,
-      teaches: lektion.eintraege.map((e) => e.titel),
-      hasPart: lektion.eintraege.map((e) => ({
+      teaches: lektion.eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel),
+      hasPart: lektion.eintraege.filter((e) => e.art !== 'folgt').map((e) => ({
         '@type': 'WebPageElement',
         name: e.titel,
         url: voll(adresse(lektion.id, e.id)),
@@ -280,7 +301,7 @@ ${lektion.eintraege.map(eintragHtml).join('\n')}
 }
 
 function startSeite(lektionen, bild) {
-  const anzahl = lektionen.reduce((summe, l) => summe + l.eintraege.length, 0);
+  const zaehlen = (art) => lektionen.flatMap((l) => l.eintraege).filter((e) => e.art === art).length;
   const seite = {
     pfad: '',
     titel: 'Python-Befehle nachschlagen mit Beispielen – Pyfad',
@@ -307,7 +328,7 @@ function startSeite(lektionen, bild) {
           <h2><a href="${adresse(l.id)}">${sicher(l.titel)}</a></h2>
           <p>${sicher(l.beschreibung)}</p>
           <ul class="schilder">
-${l.eintraege.map((e) => `            <li><a href="${adresse(l.id, e.id)}">${sicher(e.titel)}</a></li>`).join('\n')}
+${l.eintraege.map((e) => `            <li${e.art === 'theorie' ? '' : ` class="${e.art}"`}><a href="${adresse(l.id, e.id)}">${sicher(e.titel)}</a></li>`).join('\n')}
           </ul>
         </li>`,
     )
@@ -319,7 +340,7 @@ ${l.eintraege.map((e) => `            <li><a href="${adresse(l.id, e.id)}">${sic
     '',
     `      <header class="kopf">
         <h1>Python nachschlagen, Lektion für Lektion.</h1>
-        <p class="vorspann">${anzahl} Einträge in ${lektionen.length} Lektionen, in der Reihenfolge, in der man sie lernt. Jedes Beispiel kannst du ändern und direkt hier ausführen.</p>
+        <p class="vorspann">${zaehlen('theorie')} Themen und ${zaehlen('aufgabe')} Aufgaben in ${lektionen.length} Lektionen, in der Reihenfolge, in der man sie lernt. Jedes Beispiel kannst du ändern und direkt hier ausführen.</p>
         <div class="aktionen">
           <a class="knopf knopf-start gross" href="${adresse(lektionen[0].id)}">Bei Lektion 1 anfangen</a>
           <a class="knopf" href="konsole/">Freie Konsole öffnen</a>
@@ -421,6 +442,25 @@ function nichtGefunden(lektionen) {
   );
 }
 
+/** Kleine Seite unter einer alten Adresse. Suchmaschinen werten sie als dauerhafte Weiterleitung. */
+function weiterleitung(alt, neu) {
+  const relativ = '../'.repeat(alt.split('/').length - 1) + neu;
+  return `<!doctype html>
+${MARKE}
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Diese Seite ist umgezogen – Pyfad</title>
+  <link rel="canonical" href="${voll(neu.split('#')[0])}">
+  <meta http-equiv="refresh" content="0; url=${relativ}">
+</head>
+<body>
+  <p>Diese Seite ist umgezogen: <a href="${relativ}">weiter zu Pyfad</a></p>
+</body>
+</html>
+`;
+}
+
 function sitemap(seiten) {
   const eintraege = seiten
     .map(
@@ -469,6 +509,7 @@ export function alleDateien(lektionen, bildVorhanden) {
     ['konsole/index.html', konsolenSeite(lektionen, bild('konsole'))],
     ['konsole/moeglichkeiten/index.html', moeglichkeitenSeite(lektionen, bild('moeglichkeiten'))],
     ['404.html', nichtGefunden(lektionen)],
+    ...Object.entries(config.weiterleitungen).map(([alt, neu]) => [`${alt}index.html`, weiterleitung(alt, neu)]),
     [
       'sitemap.xml',
       sitemap([

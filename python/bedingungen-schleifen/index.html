@@ -1,0 +1,420 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Schleifen: while, for, break, try/except – Pyfad</title>
+  <meta name="description" content="Python lernen: and und or, das Modul random, while- und for-Schleifen mit range(), try/except, break und continue. Mit Beispielen und Ratespiel-Aufgaben.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python Schleifen: while, for, break, try/except – Pyfad">
+  <meta property="og:description" content="Python lernen: and und or, das Modul random, while- und for-Schleifen mit range(), try/except, break und continue. Mit Beispielen und Ratespiel-Aufgaben.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/bedingungen-schleifen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python Schleifen: while, for, break, try/except – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python Schleifen: while, for, break, try/except – Pyfad">
+  <meta name="twitter:description" content="Python lernen: and und or, das Modul random, while- und for-Schleifen mit range(), try/except, break und continue. Mit Beispielen und Ratespiel-Aufgaben.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/bedingungen-schleifen.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/",
+      "name": "Python Schleifen: while, for, break, try/except – Pyfad",
+      "description": "Python lernen: and und or, das Modul random, while- und for-Schleifen mit range(), try/except, break und continue. Mit Beispielen und Ratespiel-Aufgaben.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/bedingungen-schleifen.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Referenz mit ausführbaren Beispielen",
+      "isAccessibleForFree": true,
+      "position": 2,
+      "teaches": [
+        "Bedingungen verknüpfen: and und or",
+        "Module importieren: random",
+        "while-Schleife",
+        "Fehler abfangen: try und except",
+        "break und continue",
+        "for-Schleife und range()"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Bedingungen verknüpfen: and und or",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#and-or",
+          "description": "Mehrere Bedingungen verknüpfst du mit and, wenn alle erfüllt sein müssen, und mit or, wenn eine davon reicht."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Module importieren: random",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#module-random",
+          "description": "Module sind fertige Bausteine, die du bei Bedarf mit import einbindest. Das Modul random erzeugt Zufallswerte."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "while-Schleife",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#while",
+          "description": "Schleifen wiederholen Programmabschnitte. while führt die eingerückten Anweisungen so lange aus, wie die Bedingung zutrifft."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Aufgabe 5: Zahlen raten",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#aufgabe-zahlen-raten",
+          "description": "Programmiere ein Ratespiel."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Fehler abfangen: try und except",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#try-except",
+          "description": "Eine falsche Eingabe kann dein Programm abstürzen lassen. Mit try und except fängst du solche Fehler ab."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "break und continue",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#break-continue",
+          "description": "break beendet eine Schleife sofort."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Aufgabe 6: Ratespiel erweitern",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#aufgabe-ratespiel-erweitern",
+          "description": "Mache dein Ratespiel aus der Aufgabe „Zahlen raten“ robuster."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "for-Schleife und range()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#for-range",
+          "description": "Die for-Schleife ist eine Zählschleife: Sie läuft eine festgelegte Anzahl von Durchläufen. Eine while-Schleife läuft dagegen, solange eine Bedingung gilt."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Aufgabe 7: Drei Versuche",
+          "url": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/#aufgabe-drei-versuche",
+          "description": "Eine Variante des Ratespiels mit begrenzten Versuchen. Tipp: eine for-Schleife über range(3)."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bedingungen, Module & Schleifen",
+          "item": "https://thecraftedtech.github.io/pyfad/python/bedingungen-schleifen/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="bedingungen-schleifen">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <div>
+      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
+      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
+    </div>
+    <p id="treffer-status" class="treffer-status" role="status"></p>
+    <ul id="treffer" class="treffer" hidden></ul>
+    <ol id="pfad" class="pfad">
+      <li class="station">
+        <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
+      </li>
+      <li class="station offen">
+        <a class="station-link" href="../../python/bedingungen-schleifen/" aria-current="page"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+        <ul class="halte">
+          <li><a href="#and-or" data-ziel="and-or">Bedingungen verknüpfen: and und or</a></li>
+          <li><a href="#module-random" data-ziel="module-random">Module importieren: random</a></li>
+          <li><a href="#while" data-ziel="while">while-Schleife</a></li>
+          <li class="aufgabe"><a href="#aufgabe-zahlen-raten" data-ziel="aufgabe-zahlen-raten">Aufgabe 5: Zahlen raten</a></li>
+          <li><a href="#try-except" data-ziel="try-except">Fehler abfangen: try und except</a></li>
+          <li><a href="#break-continue" data-ziel="break-continue">break und continue</a></li>
+          <li class="aufgabe"><a href="#aufgabe-ratespiel-erweitern" data-ziel="aufgabe-ratespiel-erweitern">Aufgabe 6: Ratespiel erweitern</a></li>
+          <li><a href="#for-range" data-ziel="for-range">for-Schleife und range()</a></li>
+          <li class="aufgabe"><a href="#aufgabe-drei-versuche" data-ziel="aufgabe-drei-versuche">Aufgabe 7: Drei Versuche</a></li>
+        </ul>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../../python/listen-wahrheitswerte/"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 2 von 3</p>
+        <h1>Bedingungen, Module &amp; Schleifen</h1>
+        <p class="vorspann">Bedingungen verknüpfen, Zufallszahlen nutzen, Code wiederholen und Fehler abfangen.</p>
+      </header>
+      <section class="eintrag" id="and-or" aria-labelledby="titel-and-or">
+        <h2 id="titel-and-or"><a href="#and-or">Bedingungen verknüpfen: and und or</a></h2>
+        <p>Mehrere Bedingungen verknüpfst du mit <code>and</code>, wenn alle erfüllt sein müssen, und mit <code>or</code>, wenn eine davon reicht.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">if</span> Bedingung1 <span class="t-schluessel">and</span> Bedingung2:
+    Anweisungen
+
+<span class="t-schluessel">if</span> Bedingung1 <span class="t-schluessel">or</span> Bedingung2:
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="and-or">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>Zahl <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Gib eine Zahl zwischen 1 und 10 ein: &quot;</span>))
+
+<span class="t-schluessel">if</span> Zahl <span class="t-operator">&lt;</span> <span class="t-zahl">1</span> <span class="t-schluessel">or</span> Zahl <span class="t-operator">&gt;</span> <span class="t-zahl">10</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;falscher Zahlenbereich&quot;</span>)
+
+<span class="t-schluessel">if</span> Zahl <span class="t-operator">&gt;=</span> <span class="t-zahl">1</span> <span class="t-schluessel">and</span> Zahl <span class="t-operator">&lt;=</span> <span class="t-zahl">5</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Die Zahl liegt in der unteren Hälfte.&quot;</span>)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Fertig&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="module-random" aria-labelledby="titel-module-random">
+        <h2 id="titel-module-random"><a href="#module-random">Module importieren: random</a></h2>
+        <p>Module sind fertige Bausteine, die du bei Bedarf mit <code>import</code> einbindest. Das Modul <code>random</code> erzeugt Zufallswerte.</p>
+        <p>Die Funktion <code>randint()</code> liefert eine ganze Zufallszahl in einem Bereich. Den Funktionsnamen hängst du mit einem Punkt an den Modulnamen.</p>
+        <p class="merke"><strong>Merke:</strong> Bei <code>randint(1, 6)</code> gehören beide Grenzen dazu: Möglich sind 1 bis 6.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> random
+
+Zufallszahl <span class="t-operator">=</span> random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">1000</span>)</code></pre>
+        <div class="beispiel" data-eintrag="module-random">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> random
+
+Wuerfel <span class="t-operator">=</span> random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">6</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Gewürfelt:&quot;</span>, Wuerfel)
+
+Zufallszahl <span class="t-operator">=</span> random.randint(<span class="t-zahl">1</span>, <span class="t-zahl">1000</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Zufallszahl:&quot;</span>, Zufallszahl)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="while" aria-labelledby="titel-while">
+        <h2 id="titel-while"><a href="#while">while-Schleife</a></h2>
+        <p>Schleifen wiederholen Programmabschnitte. <code>while</code> führt die eingerückten Anweisungen so lange aus, wie die Bedingung zutrifft.</p>
+        <p class="merke"><strong>Merke:</strong> Ändert sich in der Schleife nichts an der Bedingung, läuft sie endlos. Mit »Stoppen« brichst du sie ab.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> Bedingung:
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="while">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>Eingabe <span class="t-operator">=</span> <span class="t-text">&quot;&quot;</span>
+
+<span class="t-schluessel">while</span> Eingabe <span class="t-operator">!=</span> <span class="t-text">&quot;stop&quot;</span>:
+    Eingabe <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Tippe etwas (stop beendet): &quot;</span>)
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Du hast getippt:&quot;</span>, Eingabe)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Die Schleife ist beendet.&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-zahlen-raten" aria-labelledby="titel-aufgabe-zahlen-raten">
+        <h2 id="titel-aufgabe-zahlen-raten"><a href="#aufgabe-zahlen-raten">Aufgabe 5: Zahlen raten</a></h2>
+        <p>Programmiere ein Ratespiel.</p>
+        <ul class="punkte">
+          <li>Der Computer denkt sich eine Zufallszahl zwischen 1 und 1000 aus.</li>
+          <li>Der Spieler gibt so lange Zahlen ein, bis er die Zahl erraten hat.</li>
+          <li>Nach jeder Eingabe antwortet der Computer mit „Zahl ist kleiner“, „Zahl ist größer“ oder „Gewonnen, Du hast die Zahl erraten.“</li>
+          <li>Das Programm zählt die Versuche mit und gibt sie am Ende aus.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-zahlen-raten">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="try-except" aria-labelledby="titel-try-except">
+        <h2 id="titel-try-except"><a href="#try-except">Fehler abfangen: try und except</a></h2>
+        <p>Eine falsche Eingabe kann dein Programm abstürzen lassen. Mit <code>try</code> und <code>except</code> fängst du solche Fehler ab.</p>
+        <p>Python führt den eingerückten Code unter <code>try:</code> aus. Tritt dabei ein Fehler auf, springt das Programm zu <code>except:</code> und macht dort weiter.</p>
+        <p class="merke"><strong>Merke:</strong> <code>except:</code> ohne Zusatz fängt jeden Fehler ab. Genauer ist <code>except ValueError:</code>, wenn es nur um eine Eingabe geht, die keine Zahl ist.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">try</span>:
+    Anweisungen
+<span class="t-schluessel">except</span>:
+    Anweisungen bei einem Fehler</code></pre>
+        <div class="beispiel" data-eintrag="try-except">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">try</span>:
+    Eingabe <span class="t-operator">=</span> <span class="t-eingebaut">int</span>(<span class="t-eingebaut">input</span>(<span class="t-text">&quot;Gib eine ganze Zahl ein! &quot;</span>))
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das Doppelte ist&quot;</span>, Eingabe <span class="t-operator">*</span> <span class="t-zahl">2</span>)
+<span class="t-schluessel">except</span>:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das ist keine ganze Zahl&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="break-continue" aria-labelledby="titel-break-continue">
+        <h2 id="titel-break-continue"><a href="#break-continue">break und continue</a></h2>
+        <p><code>break</code> beendet eine Schleife sofort.</p>
+        <p><code>continue</code> springt direkt zurück an den Anfang der Schleife, zum Beispiel um nach einer falschen Eingabe neu zu fragen, ohne den Rest auszuführen.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> Bedingung:
+    <span class="t-schluessel">if</span> Sonderfall:
+        <span class="t-schluessel">continue</span>    <span class="t-kommentar"># zurück zum Anfang</span>
+    <span class="t-schluessel">if</span> Ende:
+        <span class="t-schluessel">break</span>       <span class="t-kommentar"># Schleife verlassen</span>
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="break-continue">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">while</span> <span class="t-schluessel">True</span>:
+    Eingabe <span class="t-operator">=</span> <span class="t-eingebaut">input</span>(<span class="t-text">&quot;Tippe ein Wort (ende beendet): &quot;</span>)
+
+    <span class="t-schluessel">if</span> Eingabe <span class="t-operator">==</span> <span class="t-text">&quot;ende&quot;</span>:
+        <span class="t-schluessel">break</span>
+
+    <span class="t-schluessel">if</span> Eingabe <span class="t-operator">==</span> <span class="t-text">&quot;&quot;</span>:
+        <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Du hast nichts eingegeben.&quot;</span>)
+        <span class="t-schluessel">continue</span>
+
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Dein Wort:&quot;</span>, Eingabe)
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Programm beendet&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-ratespiel-erweitern" aria-labelledby="titel-aufgabe-ratespiel-erweitern">
+        <h2 id="titel-aufgabe-ratespiel-erweitern"><a href="#aufgabe-ratespiel-erweitern">Aufgabe 6: Ratespiel erweitern</a></h2>
+        <p>Mache dein Ratespiel aus der Aufgabe „Zahlen raten“ robuster.</p>
+        <ul class="punkte">
+          <li>Gibt der Spieler Buchstaben ein, erscheint „Das ist keine ganze Zahl“ und das Spiel läuft weiter.</li>
+          <li>Die Eingabe <code>0</code> beendet das Spiel, auch wenn die Zahl noch nicht erraten ist.</li>
+          <li>Bei einer negativen Zahl oder einer Zahl über 1000 erscheint „Die Zahl liegt außerhalb des Zahlenbereichs!“</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-ratespiel-erweitern">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="for-range" aria-labelledby="titel-for-range">
+        <h2 id="titel-for-range"><a href="#for-range">for-Schleife und range()</a></h2>
+        <p>Die <code>for</code>-Schleife ist eine Zählschleife: Sie läuft eine festgelegte Anzahl von Durchläufen. Eine <code>while</code>-Schleife läuft dagegen, solange eine Bedingung gilt.</p>
+        <p><code>range()</code> legt die Anzahl fest. Die Zählvariable, meist <code>i</code>, beginnt bei 0.</p>
+        <div class="tabelle"><table>
+          <thead><tr><th scope="col">Durchlauf bei <code>range(3)</code></th><th scope="col">Wert von <code>i</code></th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td><code>0</code></td></tr>
+            <tr><td>2.</td><td><code>1</code></td></tr>
+            <tr><td>3.</td><td><code>2</code></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+    Programmblock</code></pre>
+        <div class="beispiel" data-eintrag="for-range">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">3</span>):
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Durchlauf mit i =&quot;</span>, i)
+
+<span class="t-schluessel">for</span> i <span class="t-schluessel">in</span> <span class="t-eingebaut">range</span>(<span class="t-zahl">10</span>):
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;*&quot;</span>, end<span class="t-operator">=</span><span class="t-text">&quot;&quot;</span>)
+<span class="t-eingebaut">print</span>()</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-drei-versuche" aria-labelledby="titel-aufgabe-drei-versuche">
+        <h2 id="titel-aufgabe-drei-versuche"><a href="#aufgabe-drei-versuche">Aufgabe 7: Drei Versuche</a></h2>
+        <p>Eine Variante des Ratespiels mit begrenzten Versuchen. Tipp: eine <code>for</code>-Schleife über <code>range(3)</code>.</p>
+        <ul class="punkte">
+          <li>Die Zufallszahl liegt zwischen 1 und 10, der Spieler hat genau 3 Versuche.</li>
+          <li>Vor jeder Eingabe zeigt das Programm, der wievielte Versuch es ist.</li>
+          <li>Bei einer falschen Zahl erscheint „Daneben!“, bei der richtigen „Gewonnen“.</li>
+          <li>Ist die Zahl erraten, endet die Schleife sofort mit <code>break</code>, auch wenn noch Versuche übrig sind.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-drei-versuche">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/erste-schritte/"><span>Vorherige Lektion</span><strong>1. Erste Schritte</strong></a>
+        <a class="nachbar vor" href="../../python/listen-wahrheitswerte/"><span>Nächste Lektion</span><strong>3. Listen &amp; Wahrheitswerte</strong></a>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+</body>
+</html>

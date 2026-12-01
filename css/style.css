@@ -120,7 +120,9 @@ main:focus, h1:focus, h2:focus { outline: none; }
 
 .station { position: relative; padding-bottom: 6px; }
 /* der Weg zwischen den Stationen */
-.station:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 20px; bottom: -8px; width: 4px; background: var(--weg); }
+.station:not(:last-child)::before, .station.offen:last-child::before { content: ''; position: absolute; left: 13px; top: 20px; bottom: -8px; width: 4px; background: var(--weg); }
+/* In der letzten Lektion endet der Weg beim letzten Eintrag. */
+.station.offen:last-child::before { bottom: 28px; }
 .marke {
   position: relative; z-index: 1; flex: none;
   display: grid; place-items: center; width: 30px; height: 30px;
@@ -134,10 +136,12 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .halte { padding: 2px 0 8px; }
 .halte a { position: relative; display: block; margin-left: 34px; padding: 5px 10px; border-radius: 6px; color: var(--leise); font-size: 14px; line-height: 1.35; text-decoration: none; }
 .halte a::before { content: ''; position: absolute; left: -24px; top: 50%; width: 10px; height: 10px; margin-top: -5px; z-index: 1; border: 2px solid var(--tinte); border-radius: 50%; background: var(--flaeche); }
-.station:last-child .halte a::before { display: none; }
 .halte a:hover { color: var(--tinte); background: var(--grund); }
 .halte a[aria-current] { color: var(--tinte); background: var(--weg-hell); font-weight: 600; }
 .halte a[aria-current]::before { background: var(--tinte); }
+/* Aufgaben sind eckige, gelbe Stationen, Platzhalter gestrichelte. */
+.halte .aufgabe a::before { border-color: var(--weg); border-radius: 2px; background: var(--weg); }
+.halte .folgt a::before { border-style: dashed; border-color: var(--leise); }
 
 .leiste-fuss { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
 .hilfe-link { padding: 2px 12px; color: var(--leise); font-size: 14px; }
@@ -177,6 +181,25 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .eintrag p + p { margin-top: 10px; }
 .eintrag p code { padding: 1px 6px; border-radius: 5px; background: var(--weg-hell); font-size: .9em; overflow-wrap: anywhere; }
 .eintrag h3 { margin: 22px 0 8px; font-size: 14px; font-weight: 700; color: var(--leise); }
+
+/* Aufzählung, Tabelle und Merksatz */
+.punkte { max-width: 66ch; margin-top: 12px; padding-left: 22px; list-style: disc; }
+.punkte li { margin-top: 6px; }
+.punkte li::marker { color: var(--weg); }
+.punkte code, .merke code, .tabelle code { padding: 1px 6px; border-radius: 5px; background: var(--weg-hell); font-size: .9em; }
+.tabelle { margin-top: 18px; overflow-x: auto; border: 1px solid var(--linie); border-radius: 10px; background: var(--flaeche); }
+.tabelle table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+.tabelle th, .tabelle td { padding: 9px 14px; text-align: left; vertical-align: top; }
+.tabelle th { color: var(--leise); font-size: 13.5px; font-weight: 700; }
+.tabelle td { border-top: 1px solid var(--linie); }
+.tabelle td code { white-space: nowrap; }
+.eintrag .merke { margin-top: 18px; padding: 10px 16px; border-left: 5px solid var(--weg); border-radius: 4px 10px 10px 4px; background: var(--flaeche); }
+
+/* Aufgaben heben sich als gelb gerahmter Kasten ab. */
+.eintrag.aufgabe { margin: 8px 0 44px; padding: 26px clamp(16px, 3vw, 28px) 28px; border: 2px solid var(--weg); border-radius: 14px; background: var(--flaeche); }
+.eintrag.aufgabe + .eintrag { border-top: 0; padding-top: 0; }
+.eintrag.aufgabe + .eintrag.aufgabe { margin-top: -20px; padding-top: 26px; border-top: 2px solid var(--weg); }
+.eintrag .folgt { display: inline-block; margin-bottom: 10px; padding: 2px 10px; border: 1px dashed var(--leise); border-radius: 6px; color: var(--leise); font: 500 13px/1.7 var(--mono); }
 
 .syntax { margin: 0; padding: 14px 18px; overflow-x: auto; border: 1px solid var(--linie); border-left: 5px solid var(--weg); border-radius: 4px 10px 10px 4px; background: var(--flaeche); font-size: 14px; line-height: 1.65; tab-size: 4; }
 
@@ -264,6 +287,8 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
 .schilder { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .schilder a { display: block; padding: 5px 11px; border: 1px solid var(--linie); border-radius: 6px; background: var(--flaeche); color: var(--tinte); font-size: 14px; text-decoration: none; }
 .schilder a:hover { border-color: var(--weg); background: var(--weg-hell); }
+.schilder .aufgabe a { border: 2px solid var(--weg); padding: 4px 10px; font-weight: 600; }
+.schilder .folgt a { border-style: dashed; color: var(--leise); }
 
 .weiter { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 28px 0 12px; border-top: 1px solid var(--linie); }
 .nachbar { padding: 14px 18px; border: 1px solid var(--linie); border-radius: 10px; background: var(--flaeche); color: var(--tinte); text-decoration: none; line-height: 1.4; }
@@ -287,6 +312,9 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.12; let
   .seite { margin-left: 0; padding: 0 16px; }
   .kopf { padding: 34px 0 28px; }
   .eintrag { scroll-margin-top: 64px; }
+  .tabelle table { font-size: 14px; }
+  .tabelle th, .tabelle td { padding: 8px 8px; }
+  .tabelle th { font-size: 12.5px; }
   /* unter 16px zoomt iOS beim Antippen */
   .suche, .eingaben textarea, .konsole-feld, .dateiname input { font-size: 16px; }
   .leiste-fuss { margin-top: 0; }

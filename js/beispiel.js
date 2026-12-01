@@ -25,8 +25,16 @@ const STATUS = {
  * @param {{ titel: string, beispiel: string, eingabe: string }} optionen.eintrag Ausgangszustand
  * @param {{ laden: () => ({ code: string, eingabe: string } | null), sichern: (stand: object | null) => void }} optionen.speicher
  * @param {boolean} [optionen.frei] freie Konsole: mit Dateien, und alles wächst mit dem Inhalt
+ * @param {string} [optionen.ueberschrift]
+ * @param {string} [optionen.nachfrage] Frage, bevor »Zurücksetzen« eigene Arbeit verwirft
  */
-export function beispielErstellen({ eintrag, speicher, frei = false }) {
+export function beispielErstellen({
+  eintrag,
+  speicher,
+  frei = false,
+  ueberschrift = 'Ausprobieren',
+  nachfrage = frei ? 'Dein Programm durch das Startbeispiel ersetzen?' : '',
+}) {
   const original = { code: eintrag.beispiel, eingabe: eintrag.eingabe };
   const stand = { ...original, ...speicher.laden() };
   const merken = () =>
@@ -122,10 +130,8 @@ export function beispielErstellen({ eintrag, speicher, frei = false }) {
   }
 
   function zuruecksetzen() {
-    // In der freien Konsole steckt eigene Arbeit: erst nachfragen.
-    if (frei && stand.code !== original.code) {
-      if (!window.confirm('Dein Programm durch das Startbeispiel ersetzen?')) return;
-    }
+    // Steckt eigene Arbeit im Code-Feld, erst nachfragen.
+    if (nachfrage && stand.code !== original.code && !window.confirm(nachfrage)) return;
     if (laeuft) stoppen();
     if (dateien) dateien.zuruecksetzen();
     Object.assign(stand, original);
@@ -148,7 +154,7 @@ export function beispielErstellen({ eintrag, speicher, frei = false }) {
     el(
       'div',
       { class: 'beispiel-kopf' },
-      dateien ? dateien.titel : el('h3', {}, 'Ausprobieren'),
+      dateien ? dateien.titel : el('h3', {}, ueberschrift),
       el('div', { class: 'knoepfe' }, dateien ? dateien.knoepfe : null, zurueckKnopf, stoppKnopf, startKnopf),
     ),
     dateien ? dateien.meldung : null,

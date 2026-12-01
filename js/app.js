@@ -39,9 +39,18 @@ const bereich = lektion?.id ?? seitenArt;
 
 for (const platz of document.querySelectorAll('.beispiel[data-eintrag]')) {
   const eintrag = eintraege.find((e) => e.id === platz.dataset.eintrag);
-  if (eintrag) {
-    platz.replaceWith(beispielErstellen({ eintrag, speicher: speicherFuer(`${bereich}/${eintrag.id}`) }));
-  }
+  if (!eintrag) continue;
+  const schluessel = `${bereich}/${eintrag.id}`;
+  const optionen =
+    eintrag.art === 'aufgabe'
+      ? {
+          // Lösungen sollen auch beim nächsten Besuch noch da sein.
+          speicher: speicherFuer(schluessel, () => localStorage),
+          ueberschrift: 'Deine Lösung',
+          nachfrage: 'Deine Lösung löschen und neu beginnen?',
+        }
+      : { speicher: speicherFuer(schluessel) };
+  platz.replaceWith(beispielErstellen({ eintrag, ...optionen }));
 }
 
 const konsolenPlatz = document.querySelector('.beispiel[data-konsole]');

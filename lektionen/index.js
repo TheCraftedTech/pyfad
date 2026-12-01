@@ -1,6 +1,6 @@
 // Reihenfolge = Lernreihenfolge. Neue Lektion: Datei anlegen, hier importieren und eintragen.
-import variablenDatentypen from './01-variablen-datentypen.js';
-import operatoren from './02-operatoren.js';
-import schleifen from './03-schleifen.js';
+import ersteSchritte from './01-erste-schritte.js';
+import bedingungenSchleifen from './02-bedingungen-schleifen.js';
+import listenWahrheitswerte from './03-listen-wahrheitswerte.js';
 
-export default [variablenDatentypen, operatoren, schleifen];
+export default [ersteSchritte, bedingungenSchleifen, listenWahrheitswerte];

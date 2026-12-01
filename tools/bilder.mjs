@@ -112,7 +112,7 @@ try {
         {
           zeile: `Python · Lektion ${l.nummer}`,
           titel: l.titel,
-          schilder: l.eintraege.map((e) => e.titel),
+          schilder: l.eintraege.filter((e) => e.art === 'theorie').map((e) => e.titel),
         },
       ]),
     ),
@@ -124,6 +124,8 @@ try {
   // Screenshots, zum Beispiel für die Landingpage
   const oeffnen = async (pfad) => {
     await browser.senden('Page.navigate', { url: 'about:blank' });
+    // Erst weiter, wenn die leere Seite da ist; sonst kann sie die nächste Adresse überholen.
+    await browser.bisWahr('location.href === "about:blank"');
     await browser.senden('Page.navigate', { url: server.adresse + pfad });
     await browser.bisWahr('document.documentElement.classList.contains("bereit") && document.fonts.status === "loaded"');
     await browser.js('sessionStorage.clear(); localStorage.clear()');
@@ -140,9 +142,15 @@ try {
   await oeffnen('');
   await foto('uebersicht');
 
-  await oeffnen(adresse(lektionen[0].id));
-  await browser.js(`document.querySelector('.knopf-start').click()`);
-  await fertig('ok');
+  /** Führt in einer Lektion das erste Beispiel aus, das ohne Eingabe durchläuft. */
+  const beispielZeigen = async (lektion) => {
+    const eintrag = lektion.eintraege.find((x) => x.art === 'theorie' && !x.beispiel.includes('input('));
+    await oeffnen(adresse(lektion.id, eintrag.id));
+    await browser.js(`document.querySelector('#${eintrag.id} .knopf-start').click()`);
+    await fertig('ok');
+  };
+
+  await beispielZeigen(lektionen[0]);
   await foto('lektion');
 
   await oeffnen('konsole/');
@@ -154,9 +162,7 @@ try {
   await foto('konsole');
 
   await browser.schema('dark');
-  await oeffnen(adresse(lektionen.at(-1).id));
-  await browser.js(`document.querySelector('.knopf-start').click()`);
-  await fertig('ok');
+  await beispielZeigen(lektionen[1]);
   await foto('dunkel');
 
   await browser.schema('light');

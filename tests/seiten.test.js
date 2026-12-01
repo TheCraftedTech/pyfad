@@ -8,7 +8,8 @@ import config from '../tools/site.config.mjs';
 
 const wurzel = new URL('..', import.meta.url);
 const dateien = erzeugen();
-const seiten = [...dateien].filter(([pfad]) => pfad.endsWith('index.html'));
+const istWeiterleitung = (html) => html.includes('http-equiv="refresh"');
+const seiten = [...dateien].filter(([pfad, html]) => pfad.endsWith('index.html') && !istWeiterleitung(html));
 const lesen = (pfad) => readFileSync(new URL(pfad, wurzel), 'utf8').replace(/\r\n/g, '\n');
 const eins = (html, muster) => html.match(muster)?.[1];
 
@@ -67,14 +68,14 @@ test('keine internen Links ins Leere', () => {
 });
 
 test('Beispielcode steht auch ohne JavaScript in der Seite', () => {
-  const html = dateien.get('python/schleifen/index.html');
-  assert.ok(html.includes('countdown'));
+  const html = dateien.get('python/bedingungen-schleifen/index.html');
+  assert.ok(html.includes('Zufallszahl'));
   assert.ok(html.includes('<span class="t-schluessel">while</span>'));
 });
 
 test('jede Seite setzt das Design vor dem Zeichnen und hat den Umschalter', () => {
   for (const [pfad, html] of dateien) {
-    if (!pfad.endsWith('.html')) continue;
+    if (!pfad.endsWith('.html') || istWeiterleitung(html)) continue;
     assert.ok(html.indexOf('data-thema') < html.indexOf('rel="stylesheet"'), pfad);
     assert.ok(html.includes('class="thema-knopf"'), pfad);
   }
@@ -92,4 +93,16 @@ test('Bilder haben Beschreibung und Größe', () => {
 test('auf der Konsolen-Seite ist jede Kennung eindeutig', () => {
   const ids = [...dateien.get('konsole/moeglichkeiten/index.html').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('alte Adressen leiten auf vorhandene Seiten und Einträge weiter', () => {
+  for (const [alt, neu] of Object.entries(config.weiterleitungen)) {
+    const html = dateien.get(`${alt}index.html`);
+    const [seite, anker] = neu.split('#');
+    assert.ok(html.includes(`<link rel="canonical" href="${config.adresse}${seite}">`), alt);
+    const ziel = dateien.get(`${seite}index.html`);
+    assert.ok(ziel && !istWeiterleitung(ziel), `${alt}: Ziel fehlt`);
+    if (anker) assert.ok(ziel.includes(`id="${anker}"`), `${alt}: Sprungziel fehlt`);
+    assert.ok(!dateien.get('sitemap.xml').includes(`${config.adresse}${alt}<`), alt);
+  }
 });

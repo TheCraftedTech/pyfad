@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- Erzeugt von tools/build.mjs. Nicht hier ändern, sondern in lektionen/ oder tools/. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python boolean und time.sleep() mit Beispielen – Pyfad</title>
+  <meta name="description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="theme-color" content="#10232a">
+  <script>
+    (function () {
+      var wahl;
+      try { wahl = localStorage.getItem('pyfad:thema'); } catch (e) {}
+      if (wahl !== 'hell' && wahl !== 'dunkel') wahl = matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell';
+      document.documentElement.setAttribute('data-thema', wahl);
+    })();
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pyfad">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
+  <meta property="og:description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python boolean und time.sleep() mit Beispielen – Pyfad">
+  <meta name="twitter:description" content="Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.">
+  <meta name="twitter:image" content="https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thecraftedtech.github.io/pyfad/#website",
+      "name": "Pyfad",
+      "url": "https://thecraftedtech.github.io/pyfad/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#seite",
+      "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/",
+      "name": "Python boolean und time.sleep() mit Beispielen – Pyfad",
+      "description": "Wahrheitswerte in Python: True, False, not und Kurzschreibweisen in Bedingungen, dazu time.sleep() für Pausen. Mit Beispielen und einer Aufgabe.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://thecraftedtech.github.io/pyfad/#website"
+      },
+      "image": "https://thecraftedtech.github.io/pyfad/assets/social/listen-wahrheitswerte.png",
+      "author": {
+        "@type": "Person",
+        "name": "TheCraftedTech",
+        "url": "https://thecraftedtech.github.io/"
+      },
+      "learningResourceType": "Referenz mit ausführbaren Beispielen",
+      "isAccessibleForFree": true,
+      "position": 3,
+      "teaches": [
+        "Modul time: sleep()",
+        "boolean-Variablen",
+        "boolean in Bedingungen"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Modul time: sleep()",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#time-sleep",
+          "description": "Das Modul time stellt Funktionen rund um die Zeit bereit. sleep() fügt eine Pause in den Programmablauf ein. Die Zahl in der Klammer ist die Dauer in Sekunden."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "boolean-Variablen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#boolean",
+          "description": "Eine boolean-Variable kennt nur zwei Werte: True (wahr) oder False (falsch). Mit not erhältst du den jeweils anderen Wert."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "boolean in Bedingungen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#boolean-bedingungen",
+          "description": "In Bedingungen prüfst du mit == oder !=, ob eine boolean-Variable True oder False ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Aufgabe 8: Zeit schätzen",
+          "url": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/#aufgabe-zeit-schaetzen",
+          "description": "Programmiere ein Spiel, bei dem man eine Zeitspanne schätzt."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pyfad",
+          "item": "https://thecraftedtech.github.io/pyfad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Listen & Wahrheitswerte",
+          "item": "https://thecraftedtech.github.io/pyfad/python/listen-wahrheitswerte/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preload" href="../../assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="module" src="../../js/app.js"></script>
+</head>
+<body data-wurzel="../../" data-lektion="listen-wahrheitswerte">
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="balken">
+    <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="32" height="32">Pyfad</a>
+    <div class="balken-knoepfe">
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+      <button type="button" class="knopf" id="menue" aria-expanded="false" aria-controls="leiste">Lektionen &amp; Suche</button>
+    </div>
+  </header>
+
+  <div id="schleier" class="schleier" hidden></div>
+
+  <nav id="leiste" class="leiste" aria-label="Lektionen">
+    <div class="leiste-kopf">
+      <a class="marke-name" href="../../"><img src="../../assets/favicon.svg" alt="" width="36" height="36">Pyfad</a>
+      <button type="button" class="thema-knopf" aria-label="Design wechseln"><svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+    </div>
+    <div>
+      <label class="nur-vorlesen" for="suche">Alle Einträge durchsuchen</label>
+      <input id="suche" class="suche" type="search" placeholder="Suchen (Taste /)" autocomplete="off">
+    </div>
+    <p id="treffer-status" class="treffer-status" role="status"></p>
+    <ul id="treffer" class="treffer" hidden></ul>
+    <ol id="pfad" class="pfad">
+      <li class="station">
+        <a class="station-link" href="../../python/erste-schritte/"><span class="marke" aria-hidden="true">1</span><span><span class="nur-vorlesen">Lektion 1: </span>Erste Schritte</span></a>
+      </li>
+      <li class="station">
+        <a class="station-link" href="../../python/bedingungen-schleifen/"><span class="marke" aria-hidden="true">2</span><span><span class="nur-vorlesen">Lektion 2: </span>Bedingungen, Module &amp; Schleifen</span></a>
+      </li>
+      <li class="station offen">
+        <a class="station-link" href="../../python/listen-wahrheitswerte/" aria-current="page"><span class="marke" aria-hidden="true">3</span><span><span class="nur-vorlesen">Lektion 3: </span>Listen &amp; Wahrheitswerte</span></a>
+        <ul class="halte">
+          <li class="folgt"><a href="#listen" data-ziel="listen">Listen</a></li>
+          <li><a href="#time-sleep" data-ziel="time-sleep">Modul time: sleep()</a></li>
+          <li><a href="#boolean" data-ziel="boolean">boolean-Variablen</a></li>
+          <li><a href="#boolean-bedingungen" data-ziel="boolean-bedingungen">boolean in Bedingungen</a></li>
+          <li class="aufgabe"><a href="#aufgabe-zeit-schaetzen" data-ziel="aufgabe-zeit-schaetzen">Aufgabe 8: Zeit schätzen</a></li>
+        </ul>
+      </li>
+    </ol>
+    <div class="leiste-fuss">
+      <a class="konsole-link" href="../../konsole/"><span aria-hidden="true">&gt;_</span>Freie Konsole</a>
+      <a class="hilfe-link" href="../../konsole/moeglichkeiten/">Was geht in der Konsole?</a>
+    </div>
+  </nav>
+
+  <div class="seite">
+    <main id="inhalt" tabindex="-1">
+      <header class="kopf">
+        <p class="wegweiser">Python · Lektion 3 von 3</p>
+        <h1>Listen &amp; Wahrheitswerte</h1>
+        <p class="vorspann">Pausen mit dem Modul time und boolean-Variablen. Der Teil zu Listen folgt noch.</p>
+      </header>
+      <section class="eintrag folgt" id="listen" aria-labelledby="titel-listen">
+        <p class="folgt">Folgt noch</p>
+        <h2 id="titel-listen"><a href="#listen">Listen</a></h2>
+        <p>Dieser Abschnitt wird noch ausgearbeitet. Vorgesehen sind: Listen erstellen, auf einzelne Elemente zugreifen, Elemente mit <code>append()</code> anhängen und die Länge mit <code>len()</code> bestimmen.</p>
+      </section>
+      <section class="eintrag" id="time-sleep" aria-labelledby="titel-time-sleep">
+        <h2 id="titel-time-sleep"><a href="#time-sleep">Modul time: sleep()</a></h2>
+        <p>Das Modul <code>time</code> stellt Funktionen rund um die Zeit bereit. <code>sleep()</code> fügt eine Pause in den Programmablauf ein. Die Zahl in der Klammer ist die Dauer in Sekunden.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">import</span> time
+
+time.sleep(<span class="t-zahl">1</span>)   <span class="t-kommentar"># eine Sekunde Pause</span></code></pre>
+        <div class="beispiel" data-eintrag="time-sleep">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-schluessel">import</span> time
+
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Start&quot;</span>)
+time.sleep(<span class="t-zahl">2</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Zwei Sekunden später&quot;</span>)
+time.sleep(<span class="t-zahl">0.5</span>)
+<span class="t-eingebaut">print</span>(<span class="t-text">&quot;Und noch eine halbe Sekunde&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="boolean" aria-labelledby="titel-boolean">
+        <h2 id="titel-boolean"><a href="#boolean">boolean-Variablen</a></h2>
+        <p>Eine boolean-Variable kennt nur zwei Werte: <code>True</code> (wahr) oder <code>False</code> (falsch). Mit <code>not</code> erhältst du den jeweils anderen Wert.</p>
+        <p class="merke"><strong>Merke:</strong> Der erste Buchstabe ist groß, der Rest klein: <code>True</code> und <code>False</code>, nicht <code>true</code> oder <code>FALSE</code>.</p>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+<span class="t-eingebaut">print</span>(<span class="t-schluessel">not</span> kugel)</code></pre>
+        <div class="beispiel" data-eintrag="boolean">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+<span class="t-eingebaut">print</span>(kugel)
+<span class="t-eingebaut">print</span>(<span class="t-schluessel">not</span> kugel)
+
+<span class="t-kommentar"># not ändert die Variable erst durch eine Zuweisung</span>
+kugel <span class="t-operator">=</span> <span class="t-schluessel">not</span> kugel
+<span class="t-eingebaut">print</span>(kugel)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag" id="boolean-bedingungen" aria-labelledby="titel-boolean-bedingungen">
+        <h2 id="titel-boolean-bedingungen"><a href="#boolean-bedingungen">boolean in Bedingungen</a></h2>
+        <p>In Bedingungen prüfst du mit <code>==</code> oder <code>!=</code>, ob eine boolean-Variable <code>True</code> oder <code>False</code> ist. Meist geht es kürzer, weil die Variable selbst schon wahr oder falsch ist.</p>
+        <div class="tabelle"><table>
+          <thead><tr><th scope="col">Ausführlich</th><th scope="col">Kurz</th></tr></thead>
+          <tbody>
+            <tr><td><code>while kugel == True:</code></td><td><code>while kugel:</code></td></tr>
+            <tr><td><code>while kugel == False:</code></td><td><code>while not kugel:</code></td></tr>
+            <tr><td><code>if kugel != True:</code></td><td><code>if not kugel:</code></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Syntax</h3>
+        <pre class="syntax" tabindex="0"><code><span class="t-schluessel">while</span> kugel:
+    Anweisungen
+
+<span class="t-schluessel">if</span> <span class="t-schluessel">not</span> kugel:
+    Anweisungen</code></pre>
+        <div class="beispiel" data-eintrag="boolean-bedingungen">
+          <div class="beispiel-kopf"><h3>Ausprobieren</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code>kugel <span class="t-operator">=</span> <span class="t-schluessel">True</span>
+Runde <span class="t-operator">=</span> <span class="t-zahl">0</span>
+
+<span class="t-schluessel">while</span> kugel:
+    Runde <span class="t-operator">=</span> Runde <span class="t-operator">+</span> <span class="t-zahl">1</span>
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Runde&quot;</span>, Runde)
+    <span class="t-schluessel">if</span> Runde <span class="t-operator">==</span> <span class="t-zahl">3</span>:
+        kugel <span class="t-operator">=</span> <span class="t-schluessel">False</span>
+
+<span class="t-schluessel">if</span> <span class="t-schluessel">not</span> kugel:
+    <span class="t-eingebaut">print</span>(<span class="t-text">&quot;Das Spiel ist vorbei.&quot;</span>)</code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="eintrag aufgabe" id="aufgabe-zeit-schaetzen" aria-labelledby="titel-aufgabe-zeit-schaetzen">
+        <h2 id="titel-aufgabe-zeit-schaetzen"><a href="#aufgabe-zeit-schaetzen">Aufgabe 8: Zeit schätzen</a></h2>
+        <p>Programmiere ein Spiel, bei dem man eine Zeitspanne schätzt.</p>
+        <ul class="punkte">
+          <li>Der Computer legt zufällig eine Dauer zwischen 1 und 10 Sekunden fest.</li>
+          <li>Er zeigt „Start“ und nach Ablauf dieser Zeit „Stop“.</li>
+          <li>Der Spieler schätzt, wie lang die Zeit war. Erst danach zeigt das Programm das Ergebnis.</li>
+          <li>Dann fragt es, ob eine weitere Runde gespielt werden soll. Das Spiel läuft, bis der Spieler „n“ eingibt.</li>
+          <li>Steuere die Fortsetzung mit einer boolean-Variable.</li>
+        </ul>
+        <div class="beispiel" data-eintrag="aufgabe-zeit-schaetzen">
+          <div class="beispiel-kopf"><h3>Deine Lösung</h3></div>
+          <div class="editor"><pre class="editor-farbe"><code><span class="t-kommentar"># Schreibe hier dein Programm.</span></code></pre></div>
+          <noscript><p class="status">Zum Ausführen braucht Pyfad JavaScript.</p></noscript>
+        </div>
+      </section>
+      <nav class="weiter" aria-label="Benachbarte Lektionen">
+        <a class="nachbar zurueck" href="../../python/bedingungen-schleifen/"><span>Vorherige Lektion</span><strong>2. Bedingungen, Module &amp; Schleifen</strong></a>
+        <span></span>
+      </nav>
+    </main>
+    <footer class="fuss">
+      <p><a href="https://github.com/TheCraftedTech/pyfad">Quellcode</a> unter MIT-Lizenz. Python läuft im Browser mit <a href="https://pyodide.org/">Pyodide</a>. Kein offizielles Projekt der Python Software Foundation.</p>
+      <iframe data-karte="https://thecraftedtech.github.io/business-card.html?powered" title="Powered by TheCraftedTech" loading="lazy" allow="clipboard-write"></iframe>
+      <noscript><p><a href="https://thecraftedtech.github.io/">Powered by TheCraftedTech</a></p></noscript>
+    </footer>
+  </div>
+</body>
+</html>
